@@ -1,0 +1,29 @@
+﻿# Large or generated files
+*.7z
+*.zip
+*.rar
+*.bik
+*.bk2
+*.pcc
+*.u
+*.upk
+*.tlk
+*.afc
+*.wem
+*.bnk
+*.mem
+*.bak
+*.log
+
+# Local scratch/output
+scratch/
+tmp/
+temp/
+extracted/
+backups/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
