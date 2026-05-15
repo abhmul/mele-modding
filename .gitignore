@@ -2,16 +2,21 @@
 *.7z
 *.zip
 *.rar
+*.sfar
 *.bik
 *.bk2
 *.pcc
 *.u
 *.upk
 *.tlk
+*.tfc
+*.dds
 *.afc
 *.wem
 *.bnk
 *.mem
+*.bin
+*.toc
 *.bak
 *.log
 
