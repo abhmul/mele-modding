@@ -195,6 +195,28 @@ after base death/squad handling had already started.
 
 ## Next Experiments
 
+### Current User Plan
+
+As of 2026-05-16, the user plans to keep `LE1FunctionLogger-v4.asi` enabled
+and continue normal play rather than running more controlled isolation tests
+immediately.
+
+Interpretation rules for this path:
+
+- If a combat-drone crash or hang occurs while Function Logger is active, inspect
+  the current ASI logs first, especially `FunctionLogger.log`, before relaunching
+  or overwriting logs.
+- If the game hangs while `MassEffect1.exe` remains alive, a live dump before
+  killing the process is still the highest-value artifact.
+- If normal play remains stable with Function Logger active, treat that as a
+  practical workaround and stronger evidence for diagnostic timing masking, not
+  as proof that PTO's package/script behavior is fixed.
+- Treat exit-time `LE1FunctionLogger-v4.asi` `APPCRASH` events as known logger
+  detach noise unless they occur during active gameplay or line up with a new
+  player-visible failure.
+- Watch log size: E10's `FunctionLogger.log` reached about `4.3 GB` in one
+  short session. Do not commit raw Function Logger output or dumps.
+
 ### Active Game Stack
 
 The first ASI isolation pass has been performed. Further ASI changes or dump
