@@ -1,0 +1,1420 @@
+﻿<html>
+
+<head>
+    <title> Mass Effect 3: Camera Modding, From Noob to Not So Noob - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding%2C-From-Noob-to-Not-So-Noob"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mass Effect 3: Camera Modding, From Noob to Not So Noob - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mass-Effect-3:-Camera-Modding%2C-From-Noob-to-Not-So-Noob</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 05 Jul 2021 05:09:03 GMT</p></aside>
+        <article id="content">
+            <h1>Mass Effect 3: Camera Modding, From Noob to Not So Noob - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <p>Hello there,<br>
+The goal of this guide is to help you understand the basics and not so basics of camera modding for Mass Effect 3.</p>
+<p>This guide has been written and tested with Mass Effect 3, but it's probably also applicable to the Legendary Edition version, and for the other games as well. However, more testing is required.</p>
+<div class="markdown-heading"><h2 class="heading-element">Content</h2><a aria-label="Permalink: Content" class="anchor" href="#content" id="user-content-content"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#the-basic-concepts" rel="nofollow ugc">The Basic Concepts</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#types-of-cameras" rel="nofollow ugc">Types of Cameras</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#opening-the-interpdata" rel="nofollow ugc">Opening the InterpData</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#addremovereorder-keysitems-in-a-track" rel="nofollow ugc">Add/Remove/Reorder Keys/Items in a Track</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#changing-values" rel="nofollow ugc">Changing Values</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#the-interpgroupdirector" rel="nofollow ugc">The InterpGroupDirector</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#camera-switching" rel="nofollow ugc">Camera Switching</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#depth-of-field" rel="nofollow ugc">Depth of Field</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#switch-cameras" rel="nofollow ugc">Switch Cameras</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#what-is-a-biostage" rel="nofollow ugc">What is a BioStage?</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#choosing-a-switch-camera" rel="nofollow ugc">Choosing a Switch Camera</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#matinee-cameras" rel="nofollow ugc">Matinee Cameras</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#position-and-rotation" rel="nofollow ugc">Position and Rotation</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#getting-precise-camera-position-and-rotation" rel="nofollow ugc">Getting Precise Camera Position and Rotation</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#field-of-view" rel="nofollow ugc">Field of View</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#other-topics" rel="nofollow ugc">Other Topics</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#controlling-interpolation" rel="nofollow ugc">Controlling Interpolation</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#identifying-available-matinee-cameras" rel="nofollow ugc">Identifying Available Matinee Cameras</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#adding-a-new-matinee-camera" rel="nofollow ugc">Adding a New Matinee Camera</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#adding-the-InterpGroupDirector" rel="nofollow ugc">Adding the InterpGroupDirector</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#adding-the-conversation-interpgroup" rel="nofollow ugc">Adding the Conversation InterpGroup</a></li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#controlling-dialogue-wheel-cameras" rel="nofollow ugc">Controlling Dialogue Wheel Cameras</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#dialogue-wheel-with-switch-camera" rel="nofollow ugc">Dialogue Wheel with Switch Camera</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#dialogue-wheel-with-matinee-camera" rel="nofollow ugc">Dialogue Wheel with Matinee Camera</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#dealing-with-camera-clipping" rel="nofollow ugc">Dealing with Camera Clipping</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#clipping-during-matinee-cameras" rel="nofollow ugc">Clipping During Matinee Cameras</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#clipping-during-switch-cameras" rel="nofollow ugc">Clipping During Switch Cameras</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#adding-a-biostage" rel="nofollow ugc">Adding a BioStage</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#disabling-blocking-volumes" rel="nofollow ugc">Disabling Blocking Volumes</a></li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#creating-linear-camera-motion-across-multiple-interpdatas" rel="nofollow ugc">Creating Linear Camera Motion Across Multiple InterpDatas</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#linear-camera-motion-with-dedicated-tool" rel="nofollow ugc">Linear Camera Motion with Dedicated Tool</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#linear-camera-motion-with-remote-camera" rel="nofollow ugc">Linear Camera Motion with Remote Camera</a></li>
+</ul>
+</li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#alternate-method-for-targeting-matinee-cameras" rel="nofollow ugc">Alternate Method for Targeting Matinee Cameras</a></li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#experimental-biostage-editing" rel="nofollow ugc">EXPERIMENTAL: BioStage Editing</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#making-it-unique" rel="nofollow ugc">Making It Unique</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#moving-nodes-and-switch-cameras" rel="nofollow ugc">Moving Nodes and Switch Cameras</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#refining-the-switch-cameras" rel="nofollow ugc">Refining the Switch Cameras</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#miscellaneous" rel="nofollow ugc">Miscellaneous</a>
+<ul>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#setting-up-the-coalesced-for-camera-editing" rel="nofollow ugc">Setting up the Coalesced for Camera Editing</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#editing-while-the-game-is-running" rel="nofollow ugc">Editing While the Game is Running</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#loading-a-save-while-in-a-conversation" rel="nofollow ugc">Loading a Save While in a Conversation</a></li>
+</ul>
+</li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#related-guides" rel="nofollow ugc">Related Guides</a></li>
+<li><a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#final-words" rel="nofollow ugc">Final Words</a></li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">The Basic Concepts</h1><a aria-label="Permalink: The Basic Concepts" class="anchor" href="#the-basic-concepts" id="user-content-the-basic-concepts"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Before we begin, let's clear some basic concepts to get a general idea of what is what.</p>
+<div class="markdown-heading"><h2 class="heading-element">Types of Cameras</h2><a aria-label="Permalink: Types of Cameras" class="anchor" href="#types-of-cameras" id="user-content-types-of-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>In the games, cameras appear in two types of situations: <em>Animcutscenes</em> and <em>BioConversations</em>.<br>
+<em>Animcutscenes</em> are cinematic situations, done in-game, where the player has no control or interaction. Editing them is not covered by this guide.<br>
+<em>BioConversations</em>, on the other hand, are cinematic situations where conversations happen and the user may have input either in the form of dialogue choices or paragon/renegade interrupts. Sometimes no interaction happens, but generally this a sign of them. These can be <em>Ambient conversations</em>, where no camera work happens, or enter into <em>Conversation mode</em>, where camera work does happen.</p>
+<p>In <em>BioConversations</em> there are three types of cameras:</p>
+<ol>
+<li>
+<strong>Switch Cameras:</strong> These are pre-built cameras with their position and other values already set in the <em>BioStage</em>. Think of them as premade cameras you can choose from. These can not be directly manipulated, but you can select which "angles" to use, so they provide a quick and simple solution for camera work.</li>
+<li>
+<strong>Matinee Cameras:</strong> These are cameras for which you can control their position, rotation, and FOV. Given that you can control them manually, these are the ones you can get the most out of, but take the most effort out of the cameras we've discussed.</li>
+<li>
+<strong>Behavior cameras:</strong> If in a conversation there is no <em>BioStage</em> (more on them later), or the <em>BioStage</em> has no valid <em>Switch Camera</em>, or there is no <em>BioStage</em> nor <em>Matinee Camera</em>, <em>Behavior cameras</em> will be used. These are cameras automatically created by the game to show the appropriate things. We have no control over them at all.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element">Opening the <em>InterpData</em>
+</h2><a aria-label="Permalink: Opening the InterpData" class="anchor" href="#opening-the-interpdata" id="user-content-opening-the-interpdata"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>To do anything with the <em>switch</em> or <em>matinee</em> cameras you need to open the <em>InterpData</em> that is played during the piece of dialogue you want to edit. To put it in simple terms, an <em>InterpData</em> is a container that can hold the controls for stuff related to the dialogue, cameras included.</p>
+<p>To know which file contains the dialogue, start the conversation, then type <code>profile conversation</code> into the console. This will display information related to the conversation. Then take a note of the first piece of text after <code>Kismet Action</code>:</p>
+<p><img alt="Figure 0" data-canonical-src="https://i.imgur.com/vpsaOcd.jpg" src="https://camo.githubusercontent.com/6921c3c895b1fdf221db119cf7aa66aa9840bf71aab3014aba5ca3d9bb554adc/68747470733a2f2f692e696d6775722e636f6d2f767073614f63642e6a7067"><br>
+<em>Figure 0</em></p>
+<p>That is the name of the file that triggers the dialogue sequence. The actual dialogue is in a file of that name, plus <code>LOC_INT</code> at the end. In our case, the dialogue will be in <code>BioD_End001_481HubGeth_LOC_INT.pcc</code>.
+Now open this file with the <strong>Dialogue Editor</strong> tool, and you'll find a screen like the following:</p>
+<p><img alt="Figure 1" data-canonical-src="https://i.imgur.com/AD8L6Ln.jpg" src="https://camo.githubusercontent.com/87955c574b4ad183d9677c7a272f5b2984cd8baf5291ffe99e40858cf3ba09ae/68747470733a2f2f692e696d6775722e636f6d2f4144384c364c6e2e6a7067">
+<em>Figure 1</em><br>
+<em>A more in-depth explanation of the Dialogue Editor can be found in the <a href="Overview-of-the-Dialogue-Editor.html" rel="nofollow ugc">Overview of the Dialogue Editor</a> guide, by beccatoria.</em></p>
+<p>From there, select the dialogue node you want to edit, and then click on the marked icon in the image above, which will open its associated <em>InterpData</em> in the <strong>Interp Viewer</strong> tool. You'll end up with a window that will look like the following, minus or plus some extra elements:</p>
+<p><img alt="Figure 2" data-canonical-src="https://i.imgur.com/eGIiNPR.jpg" src="https://camo.githubusercontent.com/95c41ca31529bfdd92118a1f34a230be073e70b24679879595370f6d1c29f0bb/68747470733a2f2f692e696d6775722e636f6d2f654749694e50522e6a7067">
+<em>Figure 2</em></p>
+<p>There you can see the following:</p>
+<ol>
+<li>
+<strong>The InterpGroups area.</strong> This area displays the <em>InterpGroups</em> that the <em>InterpData</em> references. An <em>InterpGroup</em> is like a sub-container inside the <em>InterpData</em> for different related <em>InterpTracks</em>.</li>
+<li>
+<strong>The Conversation InterpGroup.</strong> For our purposes, this <em>InterpGroup</em> is where you'll be able to switch between <em>switch cameras</em>, but it's also used to play audio lines, and/or control actor animations and related things.</li>
+<li>
+<strong>The InterpGroupDirector.</strong> This group is responsible for controlling which <em>matinee camera</em> is active, switching between <em>matinee cameras</em> and the <em>Conversation</em> group, and controlling the <em>Depth of Field (DOF)</em>.</li>
+<li>
+<strong>The Camera InterpGroup.</strong> Every one of these (there can be multiple) controls one camera actor, which is what we call a <em>matinee camera</em>. Inside this group, you can control the position, movement, and <em>Field of View (FOV)</em> of the <em>matinee camera</em>.</li>
+<li>
+<strong>The Interpreter.</strong> This area displays the <em>InterpDatas</em>, <em>InterpGroups</em>, and <em>Tracks'</em> properties. What is displayed depends on what you have selected. When launching from the <strong>Dialogue Editor</strong>, you'll see the <em>InterpData's</em> properties.</li>
+<li>
+<strong>The InterpData list.</strong> A list of all the <em>InterpDatas</em> contained in the file, which you can use to quickly switch between them if you know their number.</li>
+</ol>
+<p><strong>UPDATE:</strong> In the newest versions of the tools the <code>Interpreter</code> tab has been renamed to <code>Properties</code>, but I ain't taking literally around 100 new screenshots, so keep that change in mind xD.</p>
+<p>A lot of the time, <em>InterpDatas</em> will only have the <em>Conversation</em> group, which means that only <em>switch cameras</em> are being used in them. You can go to the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#other-topics" rel="nofollow ugc">Other Topics</a> section to learn how to add the <em>InterpGroupDirector</em> and <em>matinee camera</em> groups if you don't want to just rely on <em>switch cameras</em>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Add/Remove/Reorder Keys/Items in a Track</h2><a aria-label="Permalink: Add/Remove/Reorder Keys/Items in a Track" class="anchor" href="#addremovereorder-keysitems-in-a-track" id="user-content-addremovereorder-keysitems-in-a-track"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Through this guide we'll find multiple arrays that hold the <em>Items</em> that control things like which camera is active, their position, rotation, and other similar things, like these:</p>
+<p><img alt="Figure 3" data-canonical-src="https://i.imgur.com/PtSkgzJ.png" src="https://camo.githubusercontent.com/77c3a8de77d92fd324289d412860e1ab6a933b30411af44be3b50a4dd5a63cba/68747470733a2f2f692e696d6775722e636f6d2f5074536b677a4a2e706e67"><br>
+<em>Figure 3</em></p>
+<p>In order to not repeat the same concept multiple times, let's learn how to add, remove, and reorder array items. If you don't completely understand this right now don't worry, you can always come back later to take another look.</p>
+<p>To add a key, click on your desired array, and then in the <em>Interpreter's</em> toolbar, you should see an option that says "Add Array Element", click on it.</p>
+<p><img alt="Figure 4" data-canonical-src="https://i.imgur.com/K9BiuCf.png" src="https://camo.githubusercontent.com/8c7d0d3d3620ebbda9dcb6139985d0efb0fda50491444f93dce603c9928942d2/68747470733a2f2f692e696d6775722e636f6d2f4b3942697543662e706e67"><br>
+<em>Figure 4</em></p>
+<p>This will add a new array element to the end of the array, with the same values as the last element. You can then edit it to the values you want it to have.</p>
+<p>To reorder the array items, click on the element, and then on the toolbar click on the up and down arrows.<br>
+To remove an item, click on the item, and from the toolbar click on "Remove Array Element".</p>
+<p><img alt="Figure 5" data-canonical-src="https://i.imgur.com/YnbJdlX.png" src="https://camo.githubusercontent.com/317c22c0a13768397c86717a7102d14b789a574434856d756e9396811d789759/68747470733a2f2f692e696d6775722e636f6d2f596e624a646c582e706e67"><br>
+<em>Figure 5</em></p>
+<div class="markdown-heading"><h2 class="heading-element">Changing Values</h2><a aria-label="Permalink: Changing Values" class="anchor" href="#changing-values" id="user-content-changing-values"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>If you find a value that you want to tweak, changing it is pretty simple.</p>
+<p><img alt="Figure 6" data-canonical-src="https://i.imgur.com/VsDBosT.jpg" src="https://camo.githubusercontent.com/43e540d294541f99ec802a705299b348b5f91293dfecaccbf234aea4f6674957/68747470733a2f2f692e696d6775722e636f6d2f567344426f73542e6a7067"><br>
+<em>Figure 6</em></p>
+<ol>
+<li>Click on the property you want to change.</li>
+<li>Input the new value in the toolbar, or select it from the dropdown.</li>
+<li>Click on set.</li>
+</ol>
+<p>Pay special attention to the <em>Index</em>. In this example, a camera group named <code>Cam1</code> is not the same as <code>Cam</code>, with index 2, which is displayed as <code>Cam_1</code> (the index is 0-based).</p>
+<div class="markdown-heading"><h1 class="heading-element">The InterpGroupDirector</h1><a aria-label="Permalink: The InterpGroupDirector" class="anchor" href="#the-interpgroupdirector" id="user-content-the-interpgroupdirector"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This is the <em>InterpGroup</em> where you switch between <em>matinee cameras</em>, go back and forth between them and the <em>Conversation</em> group, and control the <em>DOF</em>.</p>
+<p>If you expand this group, the following <em>InterpTracks</em> will be displayed:</p>
+<p><img alt="Figure 7" data-canonical-src="https://i.imgur.com/ecJY2IR.png" src="https://camo.githubusercontent.com/d02a47e23da9d287f9d0ca1a6783a448040af53eafb28f632ea38bd2829be356/68747470733a2f2f692e696d6775722e636f6d2f65634a593249522e706e67"><br>
+<em>Figure 7</em></p>
+<ol>
+<li>
+<strong>The InterpTrackDirector track:</strong> This is where you control which camera is active and when.</li>
+<li>
+<strong>The BioEvtSysTrackDOF track:</strong> Here is where the Depth of Field (DOF) is controlled.</li>
+<li>
+<strong>The track's keys:</strong> These are the points in the timeline where values are set to happen. Multiple keys allow for different values to be set.</li>
+<li>
+<strong>The InterpTrackEvent:</strong> These, along with other tracks, are tracks that may or may not be present in your group. They allow for more specific effects like fades, rumbles, opening doors, and others.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element">Camera Switching</h2><a aria-label="Permalink: Camera Switching" class="anchor" href="#camera-switching" id="user-content-camera-switching"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Clicking on the <em>InterpTrackDirector</em> track will reveal the following properties in the interpreter area:</p>
+<p><img alt="Figure 8" data-canonical-src="https://i.imgur.com/49ggVWo.png" src="https://camo.githubusercontent.com/c9ee3d41c64248cf7155cb00dad4ed34fa066415119b98380dd300e634345085/68747470733a2f2f692e696d6775722e636f6d2f3439676756576f2e706e67"><br>
+<em>Figure 8</em></p>
+<p>The important part here the <code>CutTrack</code> array, which is where you can set the keys to control the camera switching. Inside an <code>Item</code> of the <code>CutTrack</code> you'll find:</p>
+<ol>
+<li>
+<strong>TargetCamGroup:</strong> Here you have to input the exact name of the <em>matinee camera</em> group that you want to be active at that key in time (the group should be in the same <em>InterpData</em>). Alternatively, if you want to display the <em>switch camera</em> selected in the <em>Conversation</em> group, you can set the property to "Conversation".</li>
+<li>
+<strong>Time:</strong> Controls when the game is gonna switch to the given camera.</li>
+<li>
+<strong>TransitionTime:</strong> This sets the length of the transition between the previous camera and the current one. A value of 0 seconds makes the change instantaneous, while a higher number of seconds makes the transition longer. This transition is done by moving the previous position of the camera until it matches the current one, rather than by a fade in/out or a blend.</li>
+<li>
+<strong>bSkipcameraReset:</strong> Setting this property to true makes it so that the camera actor won't return to its default position once the <em>InterpData</em> is over. Most of the time it's better to leave this as false to avoid weird bugs or not knowing why the camera is in X or Y position.</li>
+</ol>
+<p>Now you can change or add new items and the game will activate those cameras at the appropriate times.</p>
+<div class="markdown-heading"><h2 class="heading-element">Depth of Field</h2><a aria-label="Permalink: Depth of Field" class="anchor" href="#depth-of-field" id="user-content-depth-of-field"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The Depth of Field controls the area in focus and the area out of focus.<br>
+This can be edited from the <em>BioEvtSysTrackDOF</em> track.</p>
+<p><img alt="Figure 9" data-canonical-src="https://i.imgur.com/W0XwaR4.png" src="https://camo.githubusercontent.com/0520610d82638f9d121c93327ee526c0fb3113c7dd3ecb2f56e1df6bc35bc011/68747470733a2f2f692e696d6775722e636f6d2f573058776152342e706e67"><br>
+<em>Figure 9</em></p>
+<p>From here you can add and edit any of the DOF items inside the <code>m_aDOFData</code> array.<br>
+The properties you can control are the following:</p>
+<p><img alt="Figure 10" data-canonical-src="https://i.imgur.com/4qAojBQ.png" src="https://camo.githubusercontent.com/e4a7d6508593c61221ff3752ea0ac8e448aec4917edd629e11419f6539f9ab89/68747470733a2f2f692e696d6775722e636f6d2f3471416f6a42512e706e67"><br>
+<em>Figure 10</em></p>
+<ol>
+<li>
+<strong>fFocusDistance:</strong> The distance from the camera to the center of the focused area. A higher value pushes the focused area away from the camera.</li>
+<li>
+<strong>fFocusInnerRadius:</strong> The radius of the area in focus. A higher value makes the area bigger.</li>
+<li>
+<strong>fFallofExponent:</strong> In theory it controls how abrupt or gradual the focused area extends/ends at the edge of its area. However, its effects are either not entirely clear or a bit too subtle, but lower values seem to reduce the focused area.</li>
+<li>
+<strong>fMaxNearBlurAmount:</strong> The amount of blur between the center of the focused area and the camera. It can go from 0 to 1, where 0 is no blur and 1 is max blur.</li>
+<li>
+<strong>fMaxFarBlurAmount:</strong> Similar to <code>fMaxNearBlurAmount</code>, but it affects the area from the center of the focused area and away from the camera.</li>
+<li>
+<strong>fBlurKernelSize:</strong> Controls how strong the blur is in the affected areas.</li>
+<li>
+<strong>fInterpolateSeconds:</strong> Controls how long it takes for the item's values to be at full effect. It serves as a transition from the previous DOF item to the current one. A value of 0 seconds will make the change instantaneous, while a bigger number of seconds allows for a transition. Keep in mind that the transition will begin before the item, and end at the item's time. So a value of 2 seconds will start transitioning 2 seconds before the item.</li>
+<li>
+<strong>bEnableDOF:</strong> Enables/disables the DOF for that key.</li>
+<li>
+<strong>vFocusPosition:</strong> In theory it should control the position, in the <code>X</code>, <code>Y</code>, and <code>Z-axis</code>, of the focused area from the center of it. However, changes to these don't seem to show any change.</li>
+<li>
+<strong>cModulateBlurColor:</strong> Its effects are unknown.</li>
+</ol>
+<p>Here's a visual help for the effects of these values:</p>
+<p><img alt="Figure 11" data-canonical-src="https://i.imgur.com/ATVkrqF.png" src="https://camo.githubusercontent.com/62f9a02aba86bb1117cff376ab392f450eeb8354db9cd6af4215ab46814b2f2b/68747470733a2f2f692e696d6775722e636f6d2f4154566b7271462e706e67"><br>
+<em>Figure 11</em></p>
+<p><img alt="Figure 12" data-canonical-src="https://i.imgur.com/YaG1Htm.jpg" src="https://camo.githubusercontent.com/f6df28235ce29a859d70d8408ff6d6e871b9a1052d40d90015b3e5764372a967/68747470733a2f2f692e696d6775722e636f6d2f5961473148746d2e6a7067"><br>
+<em>Figure 12</em></p>
+<div class="markdown-heading"><h1 class="heading-element">Switch Cameras</h1><a aria-label="Permalink: Switch Cameras" class="anchor" href="#switch-cameras" id="user-content-switch-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>These are the easiest cameras to use because their information is already set, and all you need to do is select the proper one. However, this advantage is also their drawback, they are already prebuilt in the <em>BioStage</em>, so you can't change their values. But, in order to truly get all of this, let's first understand what a <em>BioStage</em> is.</p>
+<div class="markdown-heading"><h2 class="heading-element">What is a BioStage?</h2><a aria-label="Permalink: What is a BioStage?" class="anchor" href="#what-is-a-biostage" id="user-content-what-is-a-biostage"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>When dialogue occurs between actors, either in an <em>ambient conversation</em> or in <em>conversation mode</em>, the game can have them perform the dialogue where they stand, and create automatic <em>behavior cameras</em> (in <em>conversation mode</em>), or it can have a <em>BioStage</em>.<br>
+This, like the name suggests, is a sort of stage that contains <em>Nodes</em> and <em>switch cameras</em>. These nodes are predetermined locations where actors can stand and be set at. The <em>switch cameras</em> are cameras set at specific angles to focus on the nodes.<br>
+In-game we do not have a way of visualizing where the nodes or <em>switch cameras</em> are, aside from trial and error, but here is how a <em>BioStage</em> looks like when exported and viewed in a 3D modeling program like Blender:</p>
+<p><img alt="Figure 13" data-canonical-src="https://i.imgur.com/c1hmuKM.jpg" src="https://camo.githubusercontent.com/a742d6c7f0bd6d0929161f59d1726c3d5704f6bee61a5e9ae99126471390e5cd/68747470733a2f2f692e696d6775722e636f6d2f6331686d754b4d2e6a7067"><br>
+<em>Figure 13</em></p>
+<p>The <strong>blue triangles</strong> are a representation of the <em>nodes</em> (not all nodes have them), and the <strong>brown bones</strong> are the <em>nodes</em> themselves and <em>switch cameras</em>. A <em>BioStage</em> can contain more than two nodes, either to have more actors set at specific places or because through an animation you want the actors to reach those nodes and be set in them with <em>switch cameras</em> ready to focus on them.<br>
+The <strong>red rectangle</strong> is the boundary area of the stage, which can sometimes lead to collision issues if it clashes with a <em>blocking volume</em>, but more on that in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#adding-a-biostage" rel="nofollow ugc">Adding a BioStage</a> section.</p>
+<p>To figure out what <em>BioStage</em> your dialogue is using and what nodes your actors are into, in-game start the conversation you want to edit, open the console and input the <code>playersonly</code> command to freeze the game (this is not really required, but it is helpful to have things frozen). Then open the console again and input <code>profile conversation</code>. This will display on-screen information related to the conversation like the following:</p>
+<p><img alt="Figure 14" data-canonical-src="https://i.imgur.com/WAWY3nd.jpg" src="https://camo.githubusercontent.com/4ead8aa87e0f671d728cb6b3135f75ba5870bec614032875129e137b1cf98300/68747470733a2f2f692e696d6775722e636f6d2f57415759336e642e6a7067"><br>
+<em>Figure 14</em></p>
+<p>The information we care about is the one surrounded in colored boxes after <code>Kismet Action</code>:</p>
+<ol>
+<li>
+<strong>Light-blue box:</strong> This is the name of the file that contains the <em>BioStage</em>. Most of the time it's the "base" file of the conversation, meaning that if the conversation is in the <code>BioD_Something_LOC_INT.pcc</code> file, then the <em>BioStage</em> will be in <code>BioD_Something.pcc</code> one.</li>
+<li>
+<strong>Green box:</strong> The location of the sequence in the file. If you open it with the <strong>Package Editor</strong> tool this is the exact package path, but if you open it via the <strong>Sequence Editor</strong> you can ignore the <code>TheWorld.PersistentLevel</code> part.</li>
+<li>
+<strong>Blue box:</strong> The nested sequence that has the relevant elements.</li>
+<li>
+<strong>Purple box:</strong> The name of the sequence object that starts the conversation.</li>
+<li>
+<strong>Red box:</strong> The nodes in which the actors are placed. Keep these in mind for choosing which cameras to use, which we'll talk about in the next point.</li>
+</ol>
+<p>Now that you know in what sequence your <em>BioStage</em> is, search for it in the <strong>Package Editor</strong> and then open it in the <strong>Sequence Editor</strong>, or more easily, open the file with it directly and look for the <em>StartConversation</em> object.<br>
+Once you find it you will have something like the following:</p>
+<p><img alt="Figure 15" data-canonical-src="https://i.imgur.com/HYUbL98.jpg" src="https://camo.githubusercontent.com/5f585949e1ef5978bd335812992c2939e570efa9a7cb4fd75fe4324fcb582010/68747470733a2f2f692e696d6775722e636f6d2f485955624c39382e6a7067"><br>
+<em>Figure 15</em></p>
+<p>The colored boxes are referring to the same things as in <em>Figure 14</em>. And surrounded by black and numbered are:</p>
+<ol>
+<li>The <em>BioStage's</em> tag name. <code>ST_citpres_tali_talk1_d</code> in this case.</li>
+<li>The <em>BioStage's</em> object name (click on the object from <strong>point 1</strong> to get this). The previous thing was the tag name, which we'll use later, but this is the name of <em>BioStage</em> object itself.</li>
+</ol>
+<p>After getting this information, open the file in the <strong>Package Editor</strong> and go into the <code>Tree View</code> tab.</p>
+<p>Let's first take a look at the <em>BioStage</em> object, which is located inside <code>TheWorld.PeristentLevel</code>, so find it and then click on it. You should see something like this:</p>
+<p><img alt="Figure 16" data-canonical-src="https://i.imgur.com/4jPfGhF.jpg" src="https://camo.githubusercontent.com/a653bb5fb7fe448e6031e15e582d9c5c8a12fc8c2ce463e41e17cc5b34e39ea7/68747470733a2f2f692e696d6775722e636f6d2f346a50664768462e6a7067"><br>
+<em>Figure 16</em></p>
+<p>On the <em>Interpreter</em>, you can see the <em>BioStage's</em> location and rotation. This dictates where it is located in the level. You can also see the <code>tag</code>, which is what was used in the <strong>Sequence Editor</strong>.</p>
+<p>Now let's take a look at the <em>BioStage</em> itself. The easiest way to find it is, from the Tree View, to type the tag's name into the search box and click "Search". This should directly take you to the <em>BioStage</em>.</p>
+<p><img alt="Figure 17" data-canonical-src="https://i.imgur.com/3oGMCAW.jpg" src="https://camo.githubusercontent.com/83ef0872fd5c85299d6c1248b5962b74f39c8d7125af1dcca2e27a9052071cfa/68747470733a2f2f692e696d6775722e636f6d2f336f474d4341572e6a7067"><br>
+<em>Figure 17</em></p>
+<p>On the <em>Interpreter</em> you can see the <em>BioStage's</em> properties. From which <em>m_aCameraList</em> is the one we care about since it contains the list of available <em>switch cameras</em> and their properties. You can safely ignore any other properties since we won't be messing with them.</p>
+<p>Also, on the left, right under <code>(Exp) 780 ST_citprs_tali_talk1(BioStage)</code> is the <em>SkeletalMesh</em>, which is the 3D mesh that has the nodes and bones that were shown in <em>Figure 13</em>. If you click on it, go to the <em>Binary Interpreter</em> tab, and expand its <code>RefSkeleton</code> part, you can see the name of the nodes and cameras it contains.</p>
+<p><img alt="Figure 17.5" data-canonical-src="https://i.imgur.com/X7QTIYv.jpg" src="https://camo.githubusercontent.com/d41ea2c46e688dab39ceb3a9883cdf8cb60e9ec65a3a240e863fc22f79eca7f6/68747470733a2f2f692e696d6775722e636f6d2f583751544959762e6a7067"><br>
+<em>Figure 17.5</em></p>
+<p>Now that you know what the <em>BioStage</em> elements look like, in the future, you can look for it directly in the <strong>Package Editor</strong> without having to go into the <strong>Sequence Editor</strong>, but we've gone through the longer route to show all the basics.</p>
+<div class="markdown-heading"><h2 class="heading-element">Choosing a Switch Camera</h2><a aria-label="Permalink: Choosing a Switch Camera" class="anchor" href="#choosing-a-switch-camera" id="user-content-choosing-a-switch-camera"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Having learned what a <em>BioStage</em> is, we can talk about how to choose the <em>switch cameras</em> and switch between them.</p>
+<p>Operations on <em>switch cameras</em> are done in the <em>BioEvtSysTrackSwitchCamera</em> track inside the <em>Conversation InterpGroup</em>. Expanding one and clicking on the proper track will reveal its properties:</p>
+<p><img alt="Figure 18" data-canonical-src="https://i.imgur.com/Cy4TL0p.jpg" src="https://camo.githubusercontent.com/cbfea344baf55b2b81d396a82b58d72d8bc8d20c4049c3a4061810194101afd8/68747470733a2f2f692e696d6775722e636f6d2f437934544c30702e6a7067"><br>
+<em>Figure 18</em></p>
+<ol>
+<li>
+<strong>The m_aCameras array:</strong> An array that contains the Items that decide which <em>switch camera</em> is used.</li>
+<li>**The m_aTrackKeys<code>array:** An array whose items control when the items in the</code>m_aCameras`array occur in time. The number of items in this array must correspond to the one in the previous one, in the same order.</li>
+<li>
+<strong>nmStageSpecificCam:</strong> Here's where you write which <em>switch camera</em> to use for that item.</li>
+<li>
+<strong>bForceCrossingLineOfAction:</strong> Setting this to true should, in theory, allow the camera to cross the action line between the characters, but its exact behavior is unknown to me at the time of writing this guide.</li>
+<li>
+<strong>bUseForNextCamera:</strong> Setting this to true will queue the <em>switch camera</em> to take effect after the <em>InterpData</em> ends. Why would one want to enable this behavior is covered in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#controlling-dialogue-wheel-cameras" rel="nofollow ugc">Controlling Dialogue Wheel Cameras</a> section.</li>
+</ol>
+<p>You may be wondering how can you know which <em>switch cameras</em> you have available, what do their names mean, and how to know how they look.</p>
+<p>To know which ones are available you have to check the items in the <code>m_aCameraList</code> array, which are part <em>BioStage</em> object. After getting to the object and expanding the list in the <strong>Package Editor</strong>, as seen in the <em>BioStage</em> section, you'll see their following properties:</p>
+<p><img alt="Figure 19" data-canonical-src="https://i.imgur.com/PjIsaM5.jpg" src="https://camo.githubusercontent.com/05369addc3a865053684153df07cc09933b4eb13ff066c50fec414f760540b8c/68747470733a2f2f692e696d6775722e636f6d2f506a4973614d352e6a7067"><br>
+<em>Figure 19</em></p>
+<ol>
+<li>
+<strong>tDOFData:</strong> The DOF values for this camera. Inside of it, you can find the <code>fFocusInnerRadius</code> and <code>fFocusDistance</code> values.</li>
+<li>
+<strong>nmCameraTag:</strong> The name tag of the camera. This is what you want to input into the <em>BioEvtSysTrackSwitchCamera</em>. Do note that the last number of the tag is set via the index, rather than the name itself.<br>
+<img alt="Figure 19a" data-canonical-src="https://i.imgur.com/zdkVT8W.jpg" src="https://camo.githubusercontent.com/a6e3e59f70f178ce5e69c8691c3168f4d633a8b01fa6af1c62f0c60038457fbe/68747470733a2f2f692e696d6775722e636f6d2f7a646b565438572e6a7067">
+</li>
+<li>
+<strong>fFov:</strong> The FOV value of the camera.</li>
+<li>
+<strong>fNearPlane:</strong> Determines the radius around the camera that will erode (clips) other objects that may obstruct it. The lower the value the fewer objects that will be affected. Usually, this value will be set to 0 or a very low value, but if it has a higher one and it's affecting your scene in undesired ways, check the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#dealing-with-camera-clipping" rel="nofollow ugc">Dealing with Camera Clipping</a> section. By the way, actors are also affected by this setting, including Shepard.</li>
+<li>
+<strong>bDisableHeightAdjustment</strong>: Usually <em>switch cameras</em> adjust for the height of the actors, but you can use this property to disable that behavior.</li>
+</ol>
+<p><strong>An important note:</strong> While it's certainly possible to edit all of these properties, due to how the game handles memory and clones of the same object, it's better to leave them as-is if you don't want to be surprised by the changes affecting other conversations as well unless you change the name of the <em>BioStage</em> in all of its occurrences in the file, which would make it unique. We won't be covering this since for the situations where you'd want to edit them, it's probably better to just use a <em>matinee camera</em>.</p>
+<p>Knowing which <em>switch cameras</em> are available, let's proceed to understand what their name means.<br>
+A <em>switch camera'</em> name follows a name pattern of <code>camX_Y_Z</code>, where <code>X</code> is the node number at which the camera is looking, <code>Y</code> is the node number from which the camera is looking, and <code>Z</code> is a number (set by the index) to differentiate between multiple cameras looking at the same node from the same node.<br>
+To give an example, <code>cam2_1_4</code> would be a camera looking at node 2 from node 1, and possibly being the fourth one set with this configuration. We say possibly because sometimes for some reason you'll have non-consecutive numbers, like <code>cam2_1_1</code>, <code>cam2_1_2</code>, <code>cam2_1_3</code>, and <code>cam2_1_21</code>.</p>
+<p>So far we know which <em>switch cameras</em> area available, and how to know which ones you may be interested in based on their name and the nodes your actors are set into. However, to know how the angles will actually look like there's no other option than to try them in-game.<br>
+A very simple way to do this is to set keys for all the available <em>switch cameras</em> in a single <em>InterpData</em>, and then run it in-game and take screenshots/videos of how they look.</p>
+<p>Before concluding this section, one last thing that you need to know is that if you just want to use one <em>switch camera</em>, your <em>InterpData</em> does not have a <code>BioEvtSysTrackSwitchCamera</code> in the conversation group, and you don't want to bother adding one, you can choose a <em>switch camera</em> by using the <code>Camera Intimacy</code> setting of the dialogue nodes in the <strong>Dialogue Editor</strong>:</p>
+<p><img alt="Figure 20" data-canonical-src="https://i.imgur.com/nrsjyfS.jpg" src="https://camo.githubusercontent.com/067b0b509f8a7f3b34873029f4839cdf101528bda783a93a3699a1538e03a308/68747470733a2f2f692e696d6775722e636f6d2f6e72736a7966532e6a7067"><br>
+<em>Figure 20</em></p>
+<p>Here you have to set the last number of the <em>switch camera</em> name, with the caveat that the node from which it looks and the one it looks at (the first two numbers in the <em>switch camera</em>) will be decided by what node the dialogue bit happens in.<br>
+Usually, a <em>Reply Node</em> will look from the <em>BioStage</em> node of whoever is the owner of the conversation, to the <em>BioStage</em> node of whoever is the listener (usually the Player); while an <em>Entry Node</em> will usually look from the <em>BioStage</em> node of whoever is the listener (usually the Player), to the <em>BioStage</em> node of whoever is the owner.</p>
+<div class="markdown-heading"><h1 class="heading-element">Matinee Cameras</h1><a aria-label="Permalink: Matinee Cameras" class="anchor" href="#matinee-cameras" id="user-content-matinee-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This type of camera is the one for which you can control their position, rotation, and FOV.<br>
+To get a bit more of a technical understanding, <em>matinee cameras</em> are actors, just like the player or any of the actors that appear in a conversation, but without a visible mesh. So, you can control their position and rotation and then "look through their eyes".<br>
+What we're gonna explore is how to control them from and during our <em>InterpDatas</em> (their position, rotation, and FOV, get reset after the <em>InterpData</em> ends).</p>
+<p>While you can switch to different <em>switch cameras</em> (pun intended) from a single track in the <em>Conversation InterpGroup</em>, for each <em>matinee camera</em> you want to use you'll need a new <em>Camera InterpGroup</em>. We'll cover how to add new ones in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#adding-a-new-matinee-camera" rel="nofollow ugc">Ading a new Matinee Camera</a> section, and right now will limit ourselves to work with only existing <em>Camera InterpGroups</em>.</p>
+<p>Opening an <em>InterpData</em> that contains a <em>matinee camera</em> and its group, the following elements will be displayed:</p>
+<p><img alt="Figure 21" data-canonical-src="https://i.imgur.com/ubQEX70.jpg" src="https://camo.githubusercontent.com/4fbdd7854a7e30691133acff4fa5b390358773a88265f965416b8e3d82d8bf62/68747470733a2f2f692e696d6775722e636f6d2f756251455837302e6a7067"><br>
+<em>Figure 21</em></p>
+<ol>
+<li>
+<strong>m_nmSFXFindActor:</strong> The <em>matinee camera</em> actor's tag name. In simple words, the name of the <em>matinee camera</em> to control.</li>
+<li>
+<strong>GroupName:</strong> The name of the <em>InterpGroup</em>. It's good practice to keep it the same as the <em>matinee camera</em> name to avoid future confusion, but it can be different from the actor.</li>
+<li>
+<strong>The InterpTrackMove track:</strong> The track that controls the position and rotation of the camera.</li>
+<li>
+<strong>The FOVAngle track:</strong> The track that controls the Field of View <em>(FOV)</em> of the camera.</li>
+</ol>
+<p>Remember that both the <code>m_nmSFXFindActor</code> and the <code>GroupName</code> can have indexes reflected in the name, so <strong>Cam1</strong> is not the same as <strong>Cam</strong>, with index 2.</p>
+<div class="markdown-heading"><h2 class="heading-element">Position and Rotation</h2><a aria-label="Permalink: Position and Rotation" class="anchor" href="#position-and-rotation" id="user-content-position-and-rotation"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Click on the <em>InterpTrackMove</em> track of your chosen camera, and you'll see the following:</p>
+<p><img alt="Figure 22" data-canonical-src="https://i.imgur.com/zlRPmOO.png" src="https://camo.githubusercontent.com/0441c05133ff4d094b373a05be7592b4780a775815fd3664340a512cbd66742a/68747470733a2f2f692e696d6775722e636f6d2f7a6c52506d4f4f2e706e67"><br>
+<em>Figure 22</em></p>
+<ol>
+<li>
+<strong>PosTrack:</strong> This track contains the controls for the camera's position.</li>
+</ol>
+<p><img alt="Figure 23" data-canonical-src="https://i.imgur.com/9ApDo68.png" src="https://camo.githubusercontent.com/c41d3b416c53d147ab9864d48db869b5f1edd72db26c29e5e79ddf2d7ed88b76/68747470733a2f2f692e696d6775722e636f6d2f394170446f36382e706e67"><br>
+<em>Figure 23</em></p>
+<p>As with most other arrays, each key in the timeline maps to an item in the <em>Points</em> array. Expanding an <em>Item</em> reveals the controls for the camera's position:</p>
+<ul>
+<li>The <code>InVal</code> controls when the item happens on the timeline.</li>
+<li>The <code>OutVal</code> contains the <code>X, Y, and Z</code> positional values. <code>X</code> or <code>Y</code> control the position to the right or to the left, while the other controls how far or near the camera is; which is which depends on the point you're looking at the plane at, but using the <code>profile camera</code> command (more on that later) and looking at the value changes in-game will give you the answer. The <code>Z</code> value controls the vertical position of the camera.<br>
+We'll discuss the <code>ArriveTangent</code>, <code>LeaveTangent</code>, and  <code>InterpMode</code> in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#controlling-interpolation" rel="nofollow ugc">Controlling Interpolation</a> section, but these control how change between values happens.</li>
+</ul>
+<ol start="2">
+<li>
+<strong>EulerTrack:</strong> This track controls the camera's rotation.</li>
+</ol>
+<p><img alt="Figure 24" data-canonical-src="https://i.imgur.com/knKY489.png" src="https://camo.githubusercontent.com/8af2811e8bef982c0f4c815734e104dd614fb3faa0d0eee2616cef2a402a38a2/68747470733a2f2f692e696d6775722e636f6d2f6b6e4b593438392e706e67"><br>
+<em>Figure 24</em></p>
+<ul>
+<li>The <code>InVal</code> controls when the Item happens in the timeline.</li>
+<li>The <code>Outval</code> contains the <code>X, Y, and Z</code> rotational values. The <code>X</code> value is the rotation along the <strong>Roll</strong> axis, the <code>Y</code> value is the rotation along the <strong>Pitch</strong> axis, and the <code>Z</code> value is the rotation along the <strong>Yaw</strong> axis.</li>
+</ul>
+<p><img alt="Figure 25" data-canonical-src="https://i.imgur.com/RAahi1T.png" src="https://camo.githubusercontent.com/597589dfed204ab3319c6e248bc655e4a1daaadb5db85a7f00f9f4accca1a32c/68747470733a2f2f692e696d6775722e636f6d2f524161686931542e706e67"><br>
+<em>Figure 25</em></p>
+<ol start="3">
+<li>
+<strong>LookupTrack:</strong> This track adds the keys to the timeline.</li>
+</ol>
+<p><img alt="Figure 26" data-canonical-src="https://i.imgur.com/nWGdESN.png" src="https://camo.githubusercontent.com/8c9354d85cca46ad7e0b5a28b0dbad2c4547e7d1a01d2d523adfa4c65ffe7da5/68747470733a2f2f692e696d6775722e636f6d2f6e57476445534e2e706e67"><br>
+<em>Figure 26</em></p>
+<ul>
+<li>
+<code>Time</code> is where you set at what time to add the key.<br>
+Without the keys in this track, you won't see any keys. For every key in the <code>PosTrack</code> or <code>EulerTrack</code> there must be a corresponding one here. Make sure the number of them and times match with each other.</li>
+</ul>
+<p><strong>Important note:</strong> DO NOT, I repeat, DO NOT add a name in the <code>GroupName</code> property of an Item in the <code>LookupTrack</code>. This will impede the controls to take effect and you'll spend hours debugging why it isn't working. Totally not talking from experience...</p>
+<p>Make sure that if you add a new array key in the <em>InterpTrackMove</em>, that is, to either the <em>PosTrack, EulerTrack,</em> or <em>LookupTrack,</em> you also add a new key to the other ones, or else the game will crash. Also, remember that if you make a change of the <code>InVal</code> (the time) of any of these tracks, or you reorder its elements, you should do the same in the other tracks as well. The <em>FOV, DoF,</em> and <em>InterpTrackDirector</em> tracks are not subject to these observations.</p>
+<p>If you want to have your camera move or rotate from one point to another, simply add an item where you want your movement/rotation to start, and one where you want it to end, and set the appropriate values. The game will then move the camera from one position to the other one.</p>
+<p><strong>A small caveat about rotation:</strong> If you're trying to set a small rotation from something like 355° to 5°, which should be a 10° turn, tweak it to be from -5° to 5°. A turn from 355° to 5° will actually translate to a 350° turn, which is probably not what you want.</p>
+<div class="markdown-heading"><h2 class="heading-element">Getting Precise Camera Position and Rotation</h2><a aria-label="Permalink: Getting Precise Camera Position and Rotation" class="anchor" href="#getting-precise-camera-position-and-rotation" id="user-content-getting-precise-camera-position-and-rotation"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>When editing the <em>matinee camera's</em> position and rotation, you could try setting it by trial and error, but there's a better way to get the position and rotation coordinates in-game that also allows you to see how your changes will look.</p>
+<p>First of all, make sure you have tweaked your <em>Coalesced</em> file to allow for mouse control during <em>conversation mode</em>, as explained in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#setting-up-the-coalesced-for-camera-editing" rel="nofollow ugc">Setting Up the Coalesced for Camera Editing</a> section.</p>
+<p>With that set-up, go into the conversation you want to edit.<br>
+You'd probably want to pause the conversation with <code>playersonly</code> when the camera you want to edit is active.<br>
+With the game paused, type <code>toggleflycam</code> into the console, and then <code>profile camera</code>. Now the game is paused, you have control of the flycam, and you are able to see the camera's position and rotation in the HUD:</p>
+<p><img alt="Figure 27" data-canonical-src="https://i.imgur.com/qxV9XMq.jpg" src="https://camo.githubusercontent.com/a754b7e99f08a7b5198e1d8d6a4df8b0ef71a31d6a03aa8e9a2d8f4a7f5c6e6a/68747470733a2f2f692e696d6775722e636f6d2f71785639584d712e6a7067"><br>
+<em>Figure 27</em></p>
+<p>Surrounded by colored boxes, you have the following information:</p>
+<ul>
+<li>
+<strong>Rotation:</strong> The rotation of the camera in <strong>Y, Z, X</strong> form. The first value is the <strong>Y</strong> value, the second the <strong>Z</strong>, and the third the <strong>X</strong>. These values are in unreal degrees, where <em>1</em> degree equals <em>182.04</em> unreal degrees, so it's easy to convert them back and forth. You can also use the <strong>Hex Converter</strong> tool, which has a built-in converter between degrees and unreal degrees.<br>
+If when trying to find the rotation of a camera, you convert the unreal degrees to normal degrees and find that the values go outside the 360/-360 range, take that value, divide it by 360, and use the remainder as the value. This is the same as doing <code>yourVal modulo 360</code>. This happens sometimes when the rotation displayed in-game does not account for whether or not you've rotated the camera more than once and leads to crazy spinning, which in this case is not a good trick.</li>
+<li>
+<strong>Position</strong>: The position of the camera in <strong>X, Y, Z</strong> form.</li>
+<li>
+<strong>FOV</strong>: The current FOV. You can change the camera's FOV by typing <code>fov [0-n]</code> into the console. Sadly, this does not display the proper value when in flycam mode, so you need to write down which value you changed the FOV to.<br>
+To reset the FOV to be controlled by the game, type <code>fov 0</code>.</li>
+</ul>
+<p>It may be the case that you'll get positional values from the flycam that are much higher than what's displayed by the <em>InterpTrackMove</em>, like in this case:</p>
+<p><img alt="Figure 28" data-canonical-src="https://i.imgur.com/n8fYrK2.jpg" src="https://camo.githubusercontent.com/e41e24795a235b2e750162ccea6acd16872b42f3dbafae3f81966ece1b097dd0/68747470733a2f2f692e696d6775722e636f6d2f6e386659724b322e6a7067"><br>
+<em>Figure 28</em></p>
+<p>This happens because the <em>Interp</em> (a sequence object to which the <em>InterpData</em> is connected) has something as its <strong>anchor</strong>. So, the camera profiler displays the absolute values, that is, the anchor's position plus the local value set in the <em>InterpTrackMove</em>, while the <em>Interpreter</em> only displays the local values.<br>
+To figure out what the anchor is, from the <strong>Dialogue Editor</strong> click on the dialogue node and then on the marked icon:</p>
+<p><img alt="Figure 29" data-canonical-src="https://i.imgur.com/O3lTK8K.jpg" src="https://camo.githubusercontent.com/bbec47b12cba8d12cfe1e0c39896d7413a87a59ed3b5063962c8ff03781da38e/68747470733a2f2f692e696d6775722e636f6d2f4f336c544b384b2e6a7067"><br>
+<em>Figure 29</em></p>
+<p>This will open the <strong>Sequence Editor</strong> and display the appropriate <em>Interp</em>. (You could skip the previous step by opening the file in the <strong>Sequence Editor</strong>, but you then have to figure out which <em>Interp</em> is the relevant one).</p>
+<p><img alt="Figure 30" data-canonical-src="https://i.imgur.com/QZBsDsn.jpg" src="https://camo.githubusercontent.com/e248b3e988b73e84e17443ab89d97dfe2c1589f7a182c0f834a3b78d273e3fd0/68747470733a2f2f692e696d6775722e636f6d2f515a427344736e2e6a7067"><br>
+<em>Figure 30</em></p>
+<p>Now follow the line coming into the <strong>Anchor</strong> link to its source object, which in this case is the <code>ST_End001_Shuttle_Down_M</code> <em>BioStage</em>, then search for the object in the pcc file, get its position, and add/subtract it to the values displayed by the profiler. You could also just unlink the anchor and the <em>Interp</em>, but keep an eye out for unintended results.</p>
+<div class="markdown-heading"><h2 class="heading-element">Field of View</h2><a aria-label="Permalink: Field of View" class="anchor" href="#field-of-view" id="user-content-field-of-view"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The Field of View controls how much area the camera is able to capture.<br>
+Clicking on the <em>FOVAngle</em> track reveals the following:</p>
+<p><img alt="Figure 31" data-canonical-src="https://i.imgur.com/cidkcf2.jpg" src="https://camo.githubusercontent.com/bcd27780448f66ebb16e5c13c47f9fcd522943abb32f8e29b13720a3578ef5c1/68747470733a2f2f692e696d6775722e636f6d2f6369646b6366322e6a7067"><br>
+<em>Figure 31</em></p>
+<ol>
+<li>
+<strong>PropertyName:</strong> This tells the game that this track controls the FOV. The name must be <code>FOVAngle</code> without typos, or it won't have any effect.</li>
+<li>
+<strong>TrackTitle:</strong> The name displayed for the track, keep it to <code>FOVAngle</code> to keep things consistent.</li>
+<li>
+<strong>FloatTrack:</strong> The property containing the array holding the items that control the FOV. Expanding this property you'll see the following:</li>
+</ol>
+<p><img alt="Figure 32" data-canonical-src="https://i.imgur.com/g2S17Xo.jpg" src="https://camo.githubusercontent.com/ad341663a2fe4a26d4bfbc3803c1a1f6f25389763949c774b0f53248f96165b2/68747470733a2f2f692e696d6775722e636f6d2f6732533137586f2e6a7067"><br>
+<em>Figure 32</em></p>
+<ol>
+<li>
+<strong>InVal:</strong> The time at which the item takes place.</li>
+<li>
+<strong>OutVal:</strong> The FOV value.</li>
+<li>
+<strong>InterpMode:</strong> The interpolation mode for the item. We'll discuss them in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#controlling-interpolation" rel="nofollow ugc">Controlling Interpolation</a> section.</li>
+</ol>
+<p>Do note that the number of items in the <em>FOVAngle</em> track don't necessarily need to match those in the <em>InterpTrackMove</em>, neither do they need to occur at the same time. You can have the same FOV through multiple cameras, or have multiple FOVs through the same camera.</p>
+<p>A low FOV value will result in less area being captured by the camera, while a high one will make the camera capture a bigger area.</p>
+<p><img alt="Figure 33" data-canonical-src="https://i.imgur.com/IS9w5i0.png" src="https://camo.githubusercontent.com/61916799e9333c8ba0cc04d854bbf1769d9c606b2ac0db85a51d2b9b9fb3ed06/68747470733a2f2f692e696d6775722e636f6d2f495339773569302e706e67"><br>
+<em>Figure 33</em></p>
+<p>Without any change in the camera position, this gives the impression that it has made the camera be farther away from the subject, but if you check the position values or move the camera closer to the subject, you'll see that what has changed is, in fact, the area captured by the camera.</p>
+<p><img alt="Figure 34" data-canonical-src="https://i.imgur.com/kr8ZbIq.png" src="https://camo.githubusercontent.com/354a2d8296cc70a443d1b1ceabe9f8dbbd28e5dcd0190e6c9ab6ec380becd5d8/68747470733a2f2f692e696d6775722e636f6d2f6b72385a6249712e706e67"><br>
+<em>Figure 34</em></p>
+<p>As you can see, an effect of a higher FOV value is that the elements closer to the camera seem to become thinner and stretched back, while a smaller FOV value makes the elements appear wider. This is an effect that you can use to your advantage depending on what you want to do, but usually, for face close-ups, a value between 23 to 33 FOV works the best.</p>
+<p>To compare the FOV to real-life lenses, a high FOV value is similar to using a short lens, while a low FOV value is similar to using a long lens, minus the depth of field effects.</p>
+<div class="markdown-heading"><h1 class="heading-element">Other Topics</h1><a aria-label="Permalink: Other Topics" class="anchor" href="#other-topics" id="user-content-other-topics"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Here are topics that are beyond the basics that were covered before, but very important for camera modding.</p>
+<div class="markdown-heading"><h2 class="heading-element">Controlling Interpolation</h2><a aria-label="Permalink: Controlling Interpolation" class="anchor" href="#controlling-interpolation" id="user-content-controlling-interpolation"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>When you have multiple keys in the <em>InterpTrackDirector</em> or <em>BioEvtSysTrackDOF</em> the game changes to them automatically, without transition, unless you manually set a transition time. However, for the <em>FOVAngle</em> and <em>InterpTrackMove</em> tracks, the game changes between them in a progressive linear fashion, but how this happens is something that can be controlled for each item in them through the <code>InterpMode</code> property. Pay attention to the fact that items in the <em>InterpTrackMove</em> also have the <code>ArriveTangent</code> and <code>LeaveTangent</code> properties.</p>
+<p><img alt="Figure 35" data-canonical-src="https://i.imgur.com/eYIDP1g.png" src="https://camo.githubusercontent.com/4bfc6ddd17e401caf0fbc2f8af42bd5ef8853f2348260d21a8e013351682075b/68747470733a2f2f692e696d6775722e636f6d2f655949445031672e706e67"><br>
+<em>Figure 35</em></p>
+<p>Items of the <em>PosTrack</em> and <em>EulerTrack</em> of the <em>InterpTrackMove</em> track by default have their <code>InterpMode</code> set to either <code>CIM_CurveAutoClamped</code> or <code>CIM_Linear</code>, meaning they'll progressively change from one item to another in a linear fashion, while items of the <em>FloatTrack</em> of the <em>FOVAngle</em> track are set to <code>CIM_Constant</code>, meaning changes will occur only once the key is reached, and then remain until the next one.</p>
+<p>The real power of these interpolation modes lies in the <strong>Curve Editor</strong>, where you can visualize and easily manually control how they interpolate.<br>
+To access the <strong>Curve Editor</strong> click on it under the <strong>Interpreter</strong> tab.</p>
+<p><img alt="Figure 36" data-canonical-src="https://i.imgur.com/84xBs0b.jpg" src="https://camo.githubusercontent.com/2d5a448a25018a3369490a409ac98356a833220973fcca362ba957380002bcf1/68747470733a2f2f692e696d6775722e636f6d2f383478427330622e6a7067"><br>
+<em>Figure 36</em></p>
+<p>The <strong>x-axis</strong> of this graph corresponds to the time, while the <strong>y-axis</strong> corresponds to the value of the keys. Numbered in <em>Figure 36</em> we have:</p>
+<ol>
+<li>
+<strong>The Tracks' arrays:</strong> Clicking on any of them will display in the graph the keys contained in that array.</li>
+<li>
+<strong>The Interpolation modes:</strong> From here you can change between interpolation modes.</li>
+<li>
+<strong>The Keys:</strong> These are the individual keys set by the track, with the added bonus of having handles that control the <code>arrive</code> and <code>leave tangents</code> of the key. Moving a key up/down in the viewer will increase/decrease its value while moving it right/left will change its placement on the timeline.</li>
+<li>
+<strong>The Key's Value:</strong> Here you can see and edit the actual value of the key.</li>
+</ol>
+<p>The available interpolation modes are:</p>
+<p><img alt="Figure 37" data-canonical-src="https://i.imgur.com/JKwyTEB.png" src="https://camo.githubusercontent.com/3a0919bd3203ab67594ada5ac0000276e8b738647ea6feeb87253ec0602ff094/68747470733a2f2f692e696d6775722e636f6d2f4a4b77795445422e706e67">
+<em>Figure 37</em></p>
+<ul>
+<li>
+<strong>Constant:</strong> Keep the value constant until it reaches the next key, at which moment it will instantly change the values.</li>
+<li>
+<strong>Linear:</strong> Makes the change between values be linear without any ease-in or ease-out.</li>
+<li>
+<strong>Auto:</strong> Makes the key's arrive and leave tangents smoother. Usually, <code>Auto/Clamped</code> works better.</li>
+<li>
+<strong>Auto/Clamped:</strong> Makes the key's arrive and leave tangents smoother.</li>
+<li>
+<strong>User:</strong> Allows for a custom-made curve. The mode will automatically switch to this whenever you manually tweak the handles of the key.</li>
+<li>
+<strong>Break:</strong> Allows you to control the arrive and leave tangents independently with the handles. Other modes have the tangents linked to each other.</li>
+</ul>
+<p>Changes to a key's handles are reflected in the <em>ArriveTangent</em> and <em>LeaveTangent</em> properties of the Item (for <em>PosTrack</em> and <em>EulerTracK</em> ones) in the <strong>Interpreter</strong>, which gives you finer control over them. However, it's usually easier to modify them from the <strong>Curve Editor</strong>.</p>
+<p>To change the interpolation mode of an item, select the appropriate one from the <code>InterpMode</code> property in the <strong>Interpreter</strong>, or click on the key and then on the mode in the <strong>Curve Editor</strong>. The selected interpolation mode will affect the part of the curve ahead of the key.</p>
+<div class="markdown-heading"><h2 class="heading-element">Identifying Available Matinee Cameras</h2><a aria-label="Permalink: Identifying Available Matinee Cameras" class="anchor" href="#identifying-available-matinee-cameras" id="user-content-identifying-available-matinee-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Before being able to add a new <em>matinee camera</em>, you need to know which camera actors are available to assume direct control of. The idea is to go through the pcc files that are loaded at the time of the conversation and look for the tags of <code>CameraActors</code> that are in them.</p>
+<p>The easiest way to know which cameras are available is to go check the <em>InterpDatas</em> in the same dialogue and see if any uses a <em>matinee camera</em>, then write down the name of the camera actor. Take into account that the group name and the camera actor names may sometimes not be the same.</p>
+<p><img alt="Figure 38" data-canonical-src="https://i.imgur.com/NkaV4SV.jpg" src="https://camo.githubusercontent.com/0b4fef2533edb6bda6be576f94ccb4c7508b0f7539e790ccd0c18f25dd6d62a5/68747470733a2f2f692e696d6775722e636f6d2f4e6b61563453562e6a7067"><br>
+<em>Figure 38</em></p>
+<p>If there are no <em>matinee cameras</em> in the conversation, or you need to use an extra one, to know which files are loaded you can use the <strong>Streaming Levels HUD</strong> ASI mod, which you can install via the <strong>ASI Manager</strong> tool.</p>
+<p><img alt="Figure 39" data-canonical-src="https://i.imgur.com/MhU6Hf9.jpg" src="https://camo.githubusercontent.com/3172f4b6532442a20351a1be51259d776ebd42571ad852b996515ac9e3b5611a/68747470733a2f2f692e696d6775722e636f6d2f4d6855364866392e6a7067"><br>
+<em>Figure 39</em><br>
+<em>You can toggle this HUD by pressing <code>Ctrl + T</code>.</em></p>
+<p>Camera actors are usually located in the more general files. If your conversation is in <code>BioD_CitHub_WardsFluxP3_LOC_INT.pcc</code>, chances are that the cameras will be in either <code>BioD_CitHub.pcc</code> or <code>BioD_CitHubWardsFlux.pcc</code>.</p>
+<p><img alt="Figure 40" data-canonical-src="https://i.imgur.com/bojkHCb.png" src="https://camo.githubusercontent.com/9a9481cc398d13606b0e6fb85269f54fdcf54637f6ca1da911480f68bfc750d2/68747470733a2f2f692e696d6775722e636f6d2f626f6a6b4843622e706e67"><br>
+<em>Figure 40</em></p>
+<p>Now, an even easier way once you get the hang of it (although not as easy as the first method) is using the <strong>LiveLevelEditor (LLE)</strong> tool. I won't go into much detail since this is not a guide about it, but the following should get you to what you need:</p>
+<p><img alt="Figure 41" data-canonical-src="https://i.imgur.com/gjWDg8d.png" src="https://camo.githubusercontent.com/e892a421c0fe5580a5001f5389c4b10791a4665d3e4604eb6038517af89937c0/68747470733a2f2f692e696d6775722e636f6d2f676a57446738642e706e67"><br>
+<em>Figure 41</em></p>
+<ol>
+<li>Open the <strong>LLE</strong> before starting the game. You may be asked to install extra files if it's the first time you use it.</li>
+<li>Open the game and load the conversation.</li>
+<li>Go back to the <strong>LLE</strong> and click on "Initialize Editor". It will take a couple of seconds for any change to happen, but if it doesn't work repeat <strong>steps 1</strong> to <strong>3</strong>.</li>
+<li>Click on "Regenerate Actors List", which will make the tool display the list of loaded files. This may take a couple of seconds to work, but if it doesn't, click "Cancel" and repeat this step.</li>
+<li>Click on a file on the left, then on the right a list of actors contained in that file and active in-game will be displayed.</li>
+<li>Look through them for any <code>CameraActor_n</code>, or check through other files.</li>
+<li>With a camera found, right-click on it, and then click on "Open in Package Editor".</li>
+<li>Now you just need to write down the name tag. Remember to check the index value too.</li>
+</ol>
+<p>And there you have it, now you know how to figure out which camera actors are available to use as a <em>matinee camera</em>. All you have left is to test it in-game.<br>
+If you load into a different level while the <strong>LLE</strong> is open, you'll need to repeat <strong>steps 3</strong> through <strong>8</strong>.</p>
+<div class="markdown-heading"><h2 class="heading-element">Adding a New Matinee Camera</h2><a aria-label="Permalink: Adding a New Matinee Camera" class="anchor" href="#adding-a-new-matinee-camera" id="user-content-adding-a-new-matinee-camera"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Technically, "adding" is the wrong term to use here, since what we'll do is just add the <em>InterpGroup</em> and <em>InterpTracks</em> to control a camera actor, but let's roll with "adding".</p>
+<p>To add the controls for a matinee camera, follow these steps:</p>
+<ol>
+<li>Open the <em>InterpData</em> you want to add the controls to in the <strong>InterpViewer</strong>.</li>
+<li>On the top left, click on "Add InterpGroup".</li>
+<li>A prompt will be launched asking you for a name for the <em>InterpGroup</em>. Input the name you want to give it, best practice being that of the camera actor, and click "Ok". If the name has an index, write it without the index and then tweak the <code>GroupName</code> property for the index.</li>
+</ol>
+<p><img alt="Figure 42" data-canonical-src="https://i.imgur.com/6yIWIWT.jpg" src="https://camo.githubusercontent.com/201f94558964bf6a8e1423a09e2c6e6dc84f0919e35a2badb3b9f976aeef5d6b/68747470733a2f2f692e696d6775722e636f6d2f367949574957542e6a7067"><br>
+<em>Figure 42</em></p>
+<ol start="4">
+<li>With the <em>InterpGroup</em> selected, click on "Add Property" from the <em>Interpreter</em> toolbar.</li>
+<li>In the new window select the <code>m_nmSFXFindActor</code> property, and then click "Add Property".</li>
+</ol>
+<p><img alt="Figure 43" data-canonical-src="https://i.imgur.com/4OIVT2Q.jpg" src="https://camo.githubusercontent.com/f239dd3aa4784319bae03f73d111430a2d17f80051691042a552b188dc39e421/68747470733a2f2f692e696d6775722e636f6d2f344f49565432512e6a7067"><br>
+<em>Figure 43</em></p>
+<ol start="6">
+<li>Change the added property to be the camera actor you want to target.</li>
+</ol>
+<p><img alt="Figure 44" data-canonical-src="https://i.imgur.com/tJ5foha.jpg" src="https://camo.githubusercontent.com/d5f1a9c04dd0500a8ccf4238b4edf06faf9c4381cb7bff2392f46086f8c1298f/68747470733a2f2f692e696d6775722e636f6d2f744a35666f68612e6a7067"><br>
+<em>Figure 44</em></p>
+<ol start="7">
+<li>Right-click on the newly created camera <em>InterpGroup</em>, select "Add New InterpTrack".</li>
+<li>Search for "InterpTrackMove" in the window that will pop up, and then click "Add". Don't confuse it with "BioInterpTrackMove".</li>
+</ol>
+<p><img alt="Figure 45" data-canonical-src="https://i.imgur.com/kdFC9GZ.png" src="https://camo.githubusercontent.com/e6070ab1e8b0dd96f45b5739ddd67c59b1bd1c1bb71cc391005977abcdafa5e6/68747470733a2f2f692e696d6775722e636f6d2f6b64464339475a2e706e67"><br>
+<em>Figure 45</em></p>
+<ol start="9">
+<li>Repeat <strong>steps 7</strong> through <strong>8</strong>, but this time select "InterpTrackFloatProp".</li>
+</ol>
+<p><img alt="Figure 46" data-canonical-src="https://i.imgur.com/sbASs8D.jpg" src="https://camo.githubusercontent.com/80b81525c03ace65057ab3cba2720ac776b235d6741e7a8be256b19f404a93b2/68747470733a2f2f692e696d6775722e636f6d2f736241537338442e6a7067"><br>
+<em>Figure 46</em></p>
+<ol start="10">
+<li>Select the newly added <em>InterpTrackFloatProp</em> track, and add the <code>PropertyName</code> property from the "InterpTrackFloatProp" class.</li>
+</ol>
+<p><img alt="Figure 47" data-canonical-src="https://i.imgur.com/LXSxsCt.jpg" src="https://camo.githubusercontent.com/b03dc6d20d4889801fae99725f8e5d2e8086c4e3425206846b7888233df1ad42/68747470733a2f2f692e696d6775722e636f6d2f4c5853787343742e6a7067"><br>
+<em>Figure 47</em></p>
+<ol start="11">
+<li>Set that property to "FOVAngle". Make sure it is exactly that, or else the game won't recognize the track.</li>
+<li>Add the <code>TrackTitle</code> property from the "InterpTrack" class and set it to "FOVAngle".</li>
+</ol>
+<p><img alt="Figure 48" data-canonical-src="https://i.imgur.com/WSu7W9r.jpg" src="https://camo.githubusercontent.com/1fe65a321102867086d6acff6b70e7ed48dac1ad1d864a6050b4af330476b951/68747470733a2f2f692e696d6775722e636f6d2f575375375739722e6a7067"><br>
+<em>Figure 48</em></p>
+<p>If you've done everything correctly the result will look like this:</p>
+<p><img alt="Figure 49" data-canonical-src="https://i.imgur.com/BODMMg4.png" src="https://camo.githubusercontent.com/b977d08c59d08cb290317b798a1828af9f940f36fe0474e7703254b3d8286c63/68747470733a2f2f692e696d6775722e636f6d2f424f444d4d67342e706e67"><br>
+<em>Figure 49</em></p>
+<p>The <em>InterpTrackFloatProp</em> track will change its name to "FOVAngle" after you save the file.</p>
+<div class="markdown-heading"><h2 class="heading-element">Adding the InterpGroupDirector</h2><a aria-label="Permalink: Adding the InterpGroupDirector" class="anchor" href="#adding-the-interpgroupdirector" id="user-content-adding-the-interpgroupdirector"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>If your <em>InterpData</em> does not have an <em>InterpGroupDirector</em>, follow these steps to add it:</p>
+<ol>
+<li>Open the <em>InterpData</em> you want to add the director to in the <strong>InterpViewer</strong>.</li>
+<li>On the top left, click on the "Add InterpGroupDirector".</li>
+</ol>
+<p><img alt="Figure 50" data-canonical-src="https://i.imgur.com/ThJUzHx.jpg" src="https://camo.githubusercontent.com/cf85e0ab0c699b914ff3291ec5c33ea5b98b7adf11a0f4c2454a4d0a5ea8b031/68747470733a2f2f692e696d6775722e636f6d2f54684a557a48782e6a7067"><br>
+<em>Figure 50</em></p>
+<ol start="3">
+<li>Right-click on the newly created <em>InterpGroupDirector interpgroup</em>, then click on "Add New InterpTrack".</li>
+<li>From the pop-up window select the "InterpTrackDirector" track, then click "Add".</li>
+</ol>
+<p><img alt="Figure 51" data-canonical-src="https://i.imgur.com/QXG5pkx.png" src="https://camo.githubusercontent.com/11cda2759712dc4c7c5771056a41ac6df8eb68eee345fec720488a9c56d6ffae/68747470733a2f2f692e696d6775722e636f6d2f51584735706b782e706e67"><br>
+<em>Figure 51</em></p>
+<ol start="5">
+<li>Repeat <strong>steps 3</strong> and *<em>4</em>, but this time add the "BioEvtSysTrackDOF" track.</li>
+</ol>
+<p><img alt="Figure 52" data-canonical-src="https://i.imgur.com/SKePSW0.jpg" src="https://camo.githubusercontent.com/f924461079fe226795e993d4f0df2798d49185f7b64ca47faf0567d189627075/68747470733a2f2f692e696d6775722e636f6d2f534b65505357302e6a7067"><br>
+<em>Figure 52</em></p>
+<p>And there you go, it's that easy! The end result should look like this:</p>
+<p><img alt="Figure 53" data-canonical-src="https://i.imgur.com/xviSyGT.jpg" src="https://camo.githubusercontent.com/90119763d534b2e24e0eea265aa5dd6c1423302e1ee9301be55ad285a4b22c8f/68747470733a2f2f692e696d6775722e636f6d2f787669537947542e6a7067"><br>
+<em>Figure 53</em></p>
+<div class="markdown-heading"><h2 class="heading-element">Adding the Conversation InterpGroup</h2><a aria-label="Permalink: Adding the Conversation InterpGroup" class="anchor" href="#adding-the-conversation-interpgroup" id="user-content-adding-the-conversation-interpgroup"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>If your <em>InterpData</em> does not have a <em>Conversation InterpGroup</em>, follow these steps. If you just want to add the track that controls the <em>switch cameras</em>, jump to <strong>step 4</strong>.</p>
+<ol>
+<li>Open the <em>InterpData</em> you want to add the director to in the <strong>InterpViewer</strong>.</li>
+<li>On the top left, click on "Add InterpGroup".</li>
+<li>A prompt will be launched asking you for a name for the <em>InterpGroup</em>. Input "Conversation" as the name.</li>
+<li>Right-click the newly created <em>Conversation InterpGroup</em>, select "Add New InterpTrack".</li>
+<li>Search for "BioEvtSysTrackSwitchCamera" in the window that will pop up, and then click "Add".</li>
+</ol>
+<p><img alt="Figure 54" data-canonical-src="https://i.imgur.com/uQcgylP.png" src="https://camo.githubusercontent.com/bbe2b5de99284445e2d4e2f49501471a1520ff7220f7920848d25bffe42bd30c/68747470733a2f2f692e696d6775722e636f6d2f75516367796c502e706e67"><br>
+<em>Figure 54</em></p>
+<p>The result will look like this:</p>
+<p><img alt="Figure 55" data-canonical-src="https://i.imgur.com/CUVOyDT.jpg" src="https://camo.githubusercontent.com/ff89170facca73fa9f7a868cd21fa0c74e25cdd0652f4f61d11b902e00eb2508/68747470733a2f2f692e696d6775722e636f6d2f4355564f7944542e6a7067"><br>
+<em>Figure 55</em></p>
+<div class="markdown-heading"><h2 class="heading-element">Controlling Dialogue Wheel Cameras</h2><a aria-label="Permalink: Controlling Dialogue Wheel Cameras" class="anchor" href="#controlling-dialogue-wheel-cameras" id="user-content-controlling-dialogue-wheel-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>You've set your beautiful <em>matinee camera</em> shots, used the right <em>switch cameras</em>, and created a nice flow and pacing of the shots. However, as soon as your conversation hits a dialogue wheel everything goes down the drain with an ugly camera angle. How can you fix this? This is the question we'll be answering in this section.</p>
+<p>The basic gist of how dialogue wheels work is that, for example, you have <strong>Dialogue Node A (DNA)</strong>, which plays <strong><em>InterpData A</em></strong>. This <strong>DNA</strong> then has 3 branches that branch into other dialogue nodes. The game will set a dialogue wheel right after the end of <em>InterpData A</em> and will be in this state until you select a dialogue choice, in which case it will proceed to play the <em>InterpData</em> associated with your dialogue choice.<br>
+While it's waiting for you to choose, the game will automatically select an available <em>switch camera</em> that it thinks will work the best.<br>
+Here's a visual explanation viewed in the <strong>Dialogue Editor</strong>:</p>
+<p><img alt="Figure 56" data-canonical-src="https://i.imgur.com/LDlDXeO.jpg" src="https://camo.githubusercontent.com/8f236e5e856d5aa45ccca3fedaadf2369e08f26e7befe22a439b2173fc29bdf1/68747470733a2f2f692e696d6775722e636f6d2f4c446c4458654f2e6a7067"><br>
+<em>Figure 56</em></p>
+<p>To control the camera that plays during the dialogue wheel limbo there are two options:</p>
+<ul>
+<li>Use <em>switch cameras</em>, which is the simplest method, but again, you're limited by the preset cameras.</li>
+<li>Use a <em>matinee camera</em>, which is a bit more involved, but gives you the most control.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Dialogue Wheel with Switch Camera</h3><a aria-label="Permalink: Dialogue Wheel with Switch Camera" class="anchor" href="#dialogue-wheel-with-switch-camera" id="user-content-dialogue-wheel-with-switch-camera"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This method is very simple: Go to <strong><em>InterpData A</em></strong>, add a <em>switch camera</em> right at the end of it, and then set its <code>bUseForNextCamera</code> property to true.</p>
+<p><img alt="Figure 57" data-canonical-src="https://i.imgur.com/1sFoc6y.jpg" src="https://camo.githubusercontent.com/8768bce2ef4d3f8aca75f5b1b99d1684cf926f8181763cd35c1aef23cfc0d6e1/68747470733a2f2f692e696d6775722e636f6d2f3173466f6336792e6a7067"><br>
+<em>Figure 57</em></p>
+<p>This tells the game to use that camera for whatever it does next, which in our case is the dialogue wheel. Setting the <code>bUseForNextCamera</code> to true also makes it so the game ignores that key for the <em>InterpData</em> it's inside of. So if you placed it a bit before the ending of it or earlier, the game will not switch to it. However, setting it at the end makes it easier to know what it's for just by looking at the timeline.</p>
+<p>If you want to use a custom angle though, or for some reason this method is not taking effect (which happens sometimes for some reason, and the solution is to create a whole new <em>InterpData</em>), you can use a <em>matinee camera</em> for the dialogue wheel.</p>
+<div class="markdown-heading"><h3 class="heading-element">Dialogue Wheel with Matinee Camera</h3><a aria-label="Permalink: Dialogue Wheel with Matinee Camera" class="anchor" href="#dialogue-wheel-with-matinee-camera" id="user-content-dialogue-wheel-with-matinee-camera"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Since this method is a bit more involved, let's put hands to work and the explanation of what exactly it is doing will come a bit later.</p>
+<ol>
+<li>From the <strong>Dialogue Editor</strong> open in the <strong>Sequence Editor</strong> the dialogue node that triggers the wheel or just open the file directly in the <strong>Sequence Editor</strong> and look for the appropriate <em>Interp</em>.</li>
+<li>From the <strong>Sequence Object Toolbox</strong> add 2 <code>SeqAct_Interp</code> and 2 <code>InterpData</code> objects <em>(double click on them in the toolbox)</em>.</li>
+</ol>
+<p><img alt="Figure 58" data-canonical-src="https://i.imgur.com/fY9JX1q.jpg" src="https://camo.githubusercontent.com/5cb20ec352208c53bcd59d188dbac39c5c7b6f78ba46e608a2792b1886a7bae7/68747470733a2f2f692e696d6775722e636f6d2f6659394a5831712e6a7067"><br>
+<em>Figure 58</em></p>
+<ol start="3">
+<li>Connect the created <code>InterpData</code> objects into the <code>Data</code> <strong>Variable Links</strong> of the <code>Interps</code>.</li>
+<li>Click on one of the <code>Interps</code>, then on <em>Interpreter</em> add a new array element to the <code>VariableLinks</code> array.</li>
+<li>Go to the newly added array element, and set its <code>LinkDesc</code> to the name of the <em>matinee camera</em> you're gonna use.</li>
+</ol>
+<p><img alt="Figure 59" data-canonical-src="https://i.imgur.com/enrRVNr.png" src="https://camo.githubusercontent.com/f6afe7cdd34f996fb575f689648ccf2d2e39366e2e658718de15882cb70c6900/68747470733a2f2f692e696d6775722e636f6d2f656e7252564e722e706e67"><br>
+<em>Figure 59</em></p>
+<ol start="6">
+<li>In the same <code>Interp</code>, add the <code>bClientSideOnly, bLooping,</code> and <code>bRewindOnPlay</code> properties from the <code>SeqAct_Interp</code> class.</li>
+</ol>
+<p><img alt="Figure 60" data-canonical-src="https://i.imgur.com/hzLapFX.png" src="https://camo.githubusercontent.com/edf140b30534c5903d8d5798c123cf08c5af07666ef360d617cfed361d9accc7/68747470733a2f2f692e696d6775722e636f6d2f687a4c617046582e706e67"><br>
+<em>Figure 60</em></p>
+<ol start="7">
+<li>Set the newly added properties to true.</li>
+</ol>
+<p><img alt="Figure 61" data-canonical-src="https://i.imgur.com/yIOwUMy.jpg" src="https://camo.githubusercontent.com/cb55e37d729c9ea626fdec3ba0906f2e8f0ab9c30dc53b541b4f6108b8412a9e/68747470733a2f2f692e696d6775722e636f6d2f79494f77554d792e6a7067"><br>
+<em>Figure 61</em></p>
+<ul>
+<li>OPTIONAL:  Remove the <code>OutputLinks</code> property to get a neater look since we won't need it.</li>
+</ul>
+<ol start="8">
+<li>Repeat <strong>steps 4</strong> to <strong>7</strong> for the other <code>Interp</code>.</li>
+<li>Add the <code>InterpLength</code> property from the <code>InterpData</code> class to both <em>InterpDatas</em>, and then set said properties to how long you want them to last. They will loop and restart after the end.</li>
+</ol>
+<p><img alt="Figure 61.5" data-canonical-src="https://i.imgur.com/Uj4S0vW.png" src="https://camo.githubusercontent.com/fd1314586037b426393a825c3d242e13cf6ae03779b5e992877908ae8bb1936b/68747470733a2f2f692e696d6775722e636f6d2f556a34533076572e706e67"><br>
+<em>Figure 61.5</em></p>
+<ol start="10">
+<li>Add to both <code>Interps</code> a <code>m_aObjComment</code> property from the <code>SequenceObject</code> class, and add a new array element to the property of both afterward.</li>
+<li>Set the comment of one of the <code>Interps</code> to something like "WheelDirector", and set the other one to "WheelCam" or something more distinctive, if you plan to use different cameras for different wheels. This is merely for visual purposes.</li>
+</ol>
+<p><img alt="Figure 62" data-canonical-src="https://i.imgur.com/1w0zoIQ.png" src="https://camo.githubusercontent.com/613bf0063041ad6a5cd335b7b65dc7e8344c5326404af50de16a8fe6180f888a/68747470733a2f2f692e696d6775722e636f6d2f3177307a6f49512e706e67"><br>
+<em>Figure 62</em></p>
+<ol start="12">
+<li>Right-click the <em>InterpData</em> linked to the "WheelDirector" and select "Open in InterpViewer".</li>
+<li>Inside the <em>InterpData</em> add an <code>InterpGroupDirector</code> with its respective tracks.</li>
+<li>Add a new <em>Camera InterpGroup</em>, using the same camera name as in <strong>step 5</strong>. DO NOT add any track to it. This group will be empty.</li>
+<li>Add a key in the <em>InterpTrackDirector</em> to target the _Camera InterpGroup` you created. You can also add and set the DOF.</li>
+</ol>
+<p><img alt="Figure 63" data-canonical-src="https://i.imgur.com/TBPIQfe.jpg" src="https://camo.githubusercontent.com/4de015ff49107349856477389fa21b95b0c1191267fd96b237daaba0dbcedfff/68747470733a2f2f692e696d6775722e636f6d2f544250495166652e6a7067"><br>
+<em>Figure 63</em></p>
+<ol start="16">
+<li>Right-click on the <em>InterData</em> linked to the "WheelCam" and open it with the <strong>InterpViewer</strong>.</li>
+<li>Add a new <em>Camera InterpGroup</em>, using the same camera name as in <strong>steps 5</strong> and <strong>14</strong>. This time do add all its required <em>InterpTracks</em> and properties.</li>
+</ol>
+<p><img alt="Figure 64" data-canonical-src="https://i.imgur.com/jd3GyB8.jpg" src="https://camo.githubusercontent.com/9fca84be1ea0fff9ff85b596e390b73def8e687c073f8e922a08272a7b670023/68747470733a2f2f692e696d6775722e636f6d2f6a6433477942382e6a7067"></p>
+<ol start="18">
+<li>Set any of the position and rotation values you want, but make sure that if you add movement, said movement ends in the same position it began, or else the camera is gonna jump since this movement will be looping.</li>
+</ol>
+<p>Alright, we're almost done and so far so good. Why we've placed the <em>InterpGroupDirector</em> and the camera <em>InterpGroup</em> in separate places will come at the end.</p>
+<p>Before we proceed to the next steps, allow me to explain what the sequence for a conversation <em>Interp</em> is:</p>
+<p><img alt="Figure 65" data-canonical-src="https://i.imgur.com/LTvKzvP.png" src="https://camo.githubusercontent.com/d142213fd7e5088b54a20717b0e2bfc59ec9da247aa444ebcd43a35f0b732ac7/68747470733a2f2f692e696d6775722e636f6d2f4c54764b7a76502e706e67"><br>
+<em>Figure 65</em></p>
+<p>When a dialogue node in the conversation (as seen in the <strong>Dialogue Editor</strong>) is reached, it triggers the <code>BioSeqEvt_ConvNode</code> that references it in the sequence, this is marked by "Start" in <em>Figure 65</em>. This in turn triggers the <code>Play</code> input of an <em>Interp</em>, which starts playing whatever is in its related <em>InterpData</em>. Then, when the <em>InterpData</em> ends, the <em>BioSeqAct_EndCurrentConvNode</em> is triggered, marked by "End" in <em>Figure 65</em>, which ends the dialogue node so the game can proceed to the next thing, which in our case is the dialogue wheel.</p>
+<p>What we are going to do to tell the game to use our <em>matinee camera</em> for the wheel is to start playing the <em>Interps</em> we set before right after the <em>InterpData</em> that triggers the wheel ends, and then stop them whenever a branch starts:</p>
+<ol start="19">
+<li>Select the <code>EndCurrentConvNode</code> of the <em>Interp</em> that triggers the branches (not the one from the branches themselves), and add the <code>OutputLinks</code> property from the <code>SequenceOp</code> class.</li>
+</ol>
+<p><img alt="Figure 66" data-canonical-src="https://i.imgur.com/2qVNin0.jpg" src="https://camo.githubusercontent.com/6c29794789bd4f8c5f75e3204cd34a308c2500f74938023b94d73f2f9b044b4d/68747470733a2f2f692e696d6775722e636f6d2f3271564e696e302e6a7067"><br>
+<em>Figure 66</em></p>
+<ol start="20">
+<li>Add a new array element to the <code>OutputLinks</code> property, and connect it to the "Play" input of both the "WheelDirector" and "WheelCam1".</li>
+</ol>
+<p><img alt="Figure 67" data-canonical-src="https://i.imgur.com/Ee77i9q.jpg" src="https://camo.githubusercontent.com/b9f2d8c3279779d20afdee58c786f6b36dd12fcfc45234c1192f4e15234cbd34/68747470733a2f2f692e696d6775722e636f6d2f456537376939712e6a7067"><br>
+<em>Figure 67</em></p>
+<ol start="21">
+<li>Now you need to look for the <em>Interps</em> that correspond to each of the branches that occur from the dialogue wheel, and then connect the output of their <em>ConvNode</em> to the "Stop" input of both the "WheelDirector" and "WheelCam1". While on the following image I placed them close to each other for visual purposes, most of the time they will be far from each other, so you'll have to play a bit with the zoom.</li>
+</ol>
+<p><img alt="Figure 68" data-canonical-src="https://i.imgur.com/urHkL3T.jpg" src="https://camo.githubusercontent.com/214262cbe852872307e41dd2daacddca2f81e68736a9e43d9c48997f60dbb059/68747470733a2f2f692e696d6775722e636f6d2f7572486b4c33542e6a7067"><br>
+<em>Figure 68</em></p>
+<p>And that's it! Now your dialogue wheel will use your <em>matinee camera</em>. This does look like quite a lot of steps, but once you get the hang of it it's not too difficult.</p>
+<p>Going back to answering why the <em>InterpGroupDirector</em> and the actual camera <em>InterpGroup</em> are in separate <em>InterpDatas</em>, it is so that if later you want to have a different camera angle for another wheel, you can create a new <em>InterpData</em> as in <strong>steps 4-8</strong> and <strong>17</strong>, while reusing the same director <em>InterpData</em>.<br>
+The director is always targeting the same camera group, in our example <code>Cam1</code>, but the actual values of that camera are in a "remote" <em>InterpData</em>. So which values get used just depends on which camera <em>InterpData</em> you trigger in <strong>step 20</strong>, as long as it has the camera group name.<br>
+Basically, you get a universal director, and multiple separate "remote" cameras you can trigger at will.</p>
+<p>Remember, you need to start them by with the end of the branching <em>Interp</em>, and you need to stop them with each start of the different branches.</p>
+<div class="markdown-heading"><h2 class="heading-element">Dealing with Camera Clipping</h2><a aria-label="Permalink: Dealing with Camera Clipping" class="anchor" href="#dealing-with-camera-clipping" id="user-content-dealing-with-camera-clipping"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>You are casually going through your conversation and then you get scared the heck out of by this:</p>
+<p><img alt="Figure 69" data-canonical-src="https://i.imgur.com/X1NFzX1.jpg" src="https://camo.githubusercontent.com/962f4def2d313f0389e7279eaf834a3c40661e4f3ddcf7247b1d1d3a27657b37/68747470733a2f2f692e696d6775722e636f6d2f58314e467a58312e6a7067"><br>
+<em>Figure 69</em></p>
+<p>This happens because of the <code>NearPlane</code> property of <em>switch cameras</em>. As explained in the section related to them, they have a radius that erodes/clips what's inside in order to clear any obstacles, which is the <code>NearPlane</code> value. Usually, it is either low or 0, which means little to no clipping, but sometimes it is higher, which leads to the problem in question.<br>
+This can happen with a <em>matinee camera</em> during the dialogue wheel, or during a <em>switch camera</em> at any point.</p>
+<div class="markdown-heading"><h3 class="heading-element">Clipping During Matinee Cameras</h3><a aria-label="Permalink: Clipping During Matinee Cameras" class="anchor" href="#clipping-during-matinee-cameras" id="user-content-clipping-during-matinee-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>If clipping happens during a <em>matinee camera</em> at the dialogue wheel, the solution is to go to the <em>InterpData</em> that triggers the dialogue wheel and add a <em>switch camera</em> that has a low <code>NearPlane</code> to it, with the <code>bUseForNextCamera</code> property set to true.<br>
+You can go to the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#choosing-a-switch-camera" rel="nofollow ugc">Choosing a Switch Camera</a> section to learn how to know the <code>NearPlane</code> values of the cameras.</p>
+<p>You don't need to switch to the <em>Conversation</em> group in the <em>InterpGroupDirector</em>, this will not change your camera but will take care of the clipping.</p>
+<div class="markdown-heading"><h3 class="heading-element">Clipping During Switch Cameras</h3><a aria-label="Permalink: Clipping During Switch Cameras" class="anchor" href="#clipping-during-switch-cameras" id="user-content-clipping-during-switch-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>If the clipping happens during a normal <em>InterpData</em> or the dialogue wheel, and the camera you have set is a <em>switch camera</em>, the solution is to:</p>
+<ol>
+<li>Add a <em>SFXInterpTrackSetPlayerNearClipPlane</em> track into the <em>Conversation InterpGroup</em>.</li>
+<li>Add an element to the <code>m_aNearClipKeyData</code> array. Its <code>m_fValue</code> default value will be 0, which is what we want in order to override the <em>switch camera's</em> <code>NearPlane</code> property. Don't forget to also add an array element to the <code>m_aTrackKeys</code> array.</li>
+</ol>
+<p><img alt="Figure 70" data-canonical-src="https://i.imgur.com/Muktp3Y.jpg" src="https://camo.githubusercontent.com/3e2c2bac7f7167d2813213f7fe92c04c8c22dd5cf520e6e52a13a76006182e10/68747470733a2f2f692e696d6775722e636f6d2f4d756b747033592e6a7067"><br>
+<em>Figure 70</em></p>
+<div class="markdown-heading"><h2 class="heading-element">Adding a BioStage</h2><a aria-label="Permalink: Adding a BioStage" class="anchor" href="#adding-a-biostage" id="user-content-adding-a-biostage"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>If you've found out that your conversation lacks a <em>BioStage</em>, follow these steps to add one:</p>
+<ol>
+<li>First you gotta figure out which stage to use, so open the <strong>Asset Database</strong>. You may need to generate a new database if this is your first time using the tool.</li>
+<li>Go to the "Meshes" tab, and look into the meshes that begin with "ST_", these are the <em>BioStages</em>. Make sure to toggle on <code>Wireframe</code> and <code>Toggle Mesh Rendering</code>.</li>
+<li>Once you've found a <em>BioStage</em> you think will work, right-click any of the files listed on the "Usages" column on the right, and select "Open Usage".  This will open the pcc file that contains the <em>BioStage</em> in the <strong>Package Editor</strong>.</li>
+</ol>
+<p><img alt="Figure 71" data-canonical-src="https://i.imgur.com/stX3pj6.jpg" src="https://camo.githubusercontent.com/97a6afbc0ddce0e9fb17c7282ad45add9a85e897ea8287404e4873e6ac1287d2/68747470733a2f2f692e696d6775722e636f6d2f73745833706a362e6a7067"><br>
+<em>Figure 71</em></p>
+<ol start="4">
+<li>In the opened filed, look for the <em>BioStage</em> object inside <code>TheWorld.PersistentLevel</code>.</li>
+<li>Open the pcc file that contains the <code>StartConversation</code> object that triggers the dialogue in the *<em>Package Editor</em>, and go to its <code>PersistentLevel</code>.</li>
+</ol>
+<p><img alt="Figure 72" data-canonical-src="https://i.imgur.com/mwdASBq.png" src="https://camo.githubusercontent.com/06403f343d938a3ba95e6d3561381852fcae64940ce82698249e188774a0674a/68747470733a2f2f692e696d6775722e636f6d2f6d7764415342712e706e67"><br>
+<em>Figure 72</em></p>
+<ol start="6">
+<li>Drag and drop the <em>BioStage</em> object from the "donor" file into the <code>PersistenLevel</code> of the file you want to add it to.</li>
+<li>In the "Package porting options" window that will pop up, click "Clone All References (Experimental)".</li>
+</ol>
+<p><img alt="Figure 73" data-canonical-src="https://i.imgur.com/CBY4hac.jpg" src="https://camo.githubusercontent.com/d310e7e033e0630fe9a1e316b153c6da227d2f50619d728bd48db48fd20ef3d3/68747470733a2f2f692e696d6775722e636f6d2f434259346861632e6a7067"><br>
+<em>Figure 73</em></p>
+<p>If everything went well, your file should look something like this (remember the export number of the <em>BioStage</em> object):</p>
+<p><img alt="Figure 74" data-canonical-src="https://i.imgur.com/j0vLqjK.jpg" src="https://camo.githubusercontent.com/58f903cc17fbb828359190e2ca797d499ce8a75ded69835291e6241b9885f36b/68747470733a2f2f692e696d6775722e636f6d2f6a30764c716a4b2e6a7067"><br>
+<em>Figure 74</em></p>
+<ol start="8">
+<li>Open the file's sequence in the <strong>Sequence Editor</strong>, and look for the <code>StartConversation</code> object that triggers the dialogue.</li>
+<li>From the "Sequence Object Toolbox" add a <code>SeqVar_Object</code>.</li>
+<li>Add an <code>ObjValue</code> property to it from the <code>SeqVar_Object</code> class.</li>
+<li>Set the value of this property to the export number of the added <em>BioStage</em> object.</li>
+<li>Connect the <code>SeqVar_Object</code> to the <code>Stage</code> link of the <code>StartConversation</code> object.</li>
+<li>Make sure that the <code>Player</code> and your other actors are connected to nodes. If you need more nodes or want to change the name of one so it matches the ones in the <em>BioStage</em> (you'll probably figure this after trial and error), go to the <code>VarLinks</code> property of the <code>StartConversation</code> object.</li>
+</ol>
+<p><img alt="Figure 75" data-canonical-src="https://i.imgur.com/MExw9PY.jpg" src="https://camo.githubusercontent.com/97960e3059f6dcd801daf3a167fd4bec46cf6e734f369ed6014f8df855e03dff/68747470733a2f2f692e696d6775722e636f6d2f4d4578773950592e6a7067"><br>
+<em>Figure 75</em></p>
+<p>At this point, we've added the <em>BioStage</em> to the file and added it to the sequence so it gets used by the conversation. We still need to place it in the correct location, and make sure it doesn't clash with any <em>Blocking Volumes</em>.</p>
+<ol start="14">
+<li>Open the game, go where the conversation takes place, then type <code>showlocation</code> into the console. This will display the player coordinates, which is where we'll place the <em>BioStage</em>, so write down the coordinates. If you can't physically go to where you'll place the <em>BioStage</em>, use the flycam with <code>profile camera</code> and use the camera position values.</li>
+</ol>
+<p><img alt="Figure 76" data-canonical-src="https://i.imgur.com/skDZWVy.jpg" src="https://camo.githubusercontent.com/5af897962c35d9e6490a38f4b3b5193cb279c6b2f27f41ea5db8c602ca4bcefc/68747470733a2f2f692e696d6775722e636f6d2f736b445a5756792e6a7067"><br>
+<em>Figure 76</em></p>
+<ol start="15">
+<li>Go back to the newly added <em>BioStage</em> object in the <strong>Package Editor</strong>, and change the values inside its <code>Location</code> property to match the coordinates you got. If it doesn't have a <code>Rotation</code> you may want to add it to change its orientation if needs be. Note that this time the rotation values are inputted in normal degrees.</li>
+</ol>
+<p><img alt="Figure 77" data-canonical-src="https://i.imgur.com/NAIwMu4.jpg" src="https://camo.githubusercontent.com/ce02e23ca7e7ab661c03c6d1d88990794f4c5957be676cfc2e6194d624d7bc99/68747470733a2f2f692e696d6775722e636f6d2f4e4149774d75342e6a7067"><br>
+<em>Figure 77</em></p>
+<ol start="16">
+<li>Load the conversation and make any necessary adjustments to the <em>BioStage's</em> location and rotation. You may also try placing the actors in different nodes, as mentioned in <strong>step 13</strong>.</li>
+</ol>
+<p>Many times this will be the end of the story. Things should be in place and working. However, it may be the case that you find your actors stepping over other meshes or having weird clashes with objects and stuff. The solution for this is to disable their collisions or blocking volumes, which is discussed in the next section.</p>
+<div class="markdown-heading"><h3 class="heading-element">Disabling Blocking Volumes</h3><a aria-label="Permalink: Disabling Blocking Volumes" class="anchor" href="#disabling-blocking-volumes" id="user-content-disabling-blocking-volumes"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The steps to identify the involved meshes/volumes and disable them is as follow:</p>
+<ol>
+<li>Go right beside the mesh/are that's causing trouble, then type <code>profile pawn self</code> into the console. This will display information related to the player pawn, but most importantly, what you are standing on. If it says anything besides "BlockingVolume..." you can ignore it, but if it is a <em>blocking volume</em> write down its name.</li>
+</ol>
+<p><img alt="Figure 78" data-canonical-src="https://i.imgur.com/0tEX4Ne.jpg" src="https://camo.githubusercontent.com/8efc928699f60fa3f663f0eaa02c738a8266802ffe492661699d5d053d28fedb/68747470733a2f2f692e696d6775722e636f6d2f30744558344e652e6a7067"><br>
+<em>Figure 78</em></p>
+<ol start="2">
+<li>Finding which file contains the <em>blocking volume</em> takes a little bit of patience. They are usually located under <code>TheWorld.PersistentLevel</code> in <code>BioA</code> files that refer to the place where the conversation takes place, and are kinda similar to the dialogue file name. For example, our conversation happens in <code>BioD_End001_481HubQuarians.pcc</code> in the command room, and <code>BlockingVolume_0</code> happens to be inside <code>BioA_End001_460Command.pcc</code>.</li>
+<li>With your target found, add a <code>UniqueTag</code> property from the <code>Actor</code> class to ALL the <em>blocking volumes</em> present in the file, EXCEPT the one you found in <strong>step 1</strong>, then give them unique names.  You'll be asked if you want to add the new names, click "Yes".</li>
+</ol>
+<p><img alt="Figure 80" data-canonical-src="https://i.imgur.com/eVAxoxm.png" src="https://camo.githubusercontent.com/607035e41ad408cab80121aacd68992bd9b25046bc7af00828df55c1003e696e/68747470733a2f2f692e696d6775722e636f6d2f655641786f786d2e706e67"><br>
+<em>Figure 80</em></p>
+<ol start="4">
+<li>Go to the sequence that triggers the <em>StartConversation</em> of your dialogue.</li>
+<li>Add 2 <code>SeqAct_Toggle</code> objects (from the "Actions" tab), and a <code>BioSeqVar_ObjectFindByTag</code> object (from the "Variables" tab).</li>
+<li>Connect the <code>ObjectFindByTag</code> object (same number as unique tags) to one the <code>Toggles</code>.</li>
+<li>Add the <code>m_bSearchUniqueTag</code> and <code>m_sObjectTagToFind</code> properties from the <code>BioSeqVar_ObjectFindByTag</code> class to the <code>ObjectFindByTag</code> object. Set the <code>m_bSearchUniqueTag</code> property to true.</li>
+<li>Clone the <code>ObjectFindByTag</code> objects to have one per <em>blocking volume</em> to disable.</li>
+<li>Set the <code>m_sObjectTagToFind</code> properties to the unique tags you added to the <em>blocking volumes</em>. You'll be asked if you want to add the new names, click "Yes".</li>
+<li>Clone each of all the <code>ObjectFindByTag</code> objects once, resulting in having two sets.</li>
+<li>Connect one set to one of the <code>Toggles</code> and the other set to the other one.</li>
+</ol>
+<p><img alt="Figure 81" data-canonical-src="https://i.imgur.com/e5bugBI.jpg" src="https://camo.githubusercontent.com/dd8c021c73982f44d82b335240360ba9787cef62eba00d54dc80c386baa53b11/68747470733a2f2f692e696d6775722e636f6d2f653562756742492e6a7067"><br>
+<em>Figure 81</em></p>
+<p>Right now what we've done is prepare 2 toggles that are going to disable and then reenable all the <em>blocking volumes</em> we need.</p>
+<ol start="12">
+<li>Connect the <code>Out</code> link of the <code>StartConversation</code> object to the <code>Turn on</code> input of one of the toggles.</li>
+</ol>
+<p><img alt="Figure 82" data-canonical-src="https://i.imgur.com/oO4JUeL.jpg" src="https://camo.githubusercontent.com/0af203baee726ae0f91cfbd55d7abeba1b62d2fd9c96fcbb3ba3e9d5f562033f/68747470733a2f2f692e696d6775722e636f6d2f6f4f344a55654c2e6a7067"><br>
+<em>Figure 82</em></p>
+<p>In the next steps, we're gonna reroute whatever objects trigger the conversation.</p>
+<ol start="13">
+<li>Break the <code>Output</code> links of all the nodes that hit the <code>Play</code> input of the <code>StartConversation</code> object.</li>
+</ol>
+<p><img alt="Figure 83" data-canonical-src="https://i.imgur.com/qJUQ3ev.jpg" src="https://camo.githubusercontent.com/f6e4326f5f1ebf1aca598031b674fdaf11a48fd0f4357757af18ec43bfdc648c/68747470733a2f2f692e696d6775722e636f6d2f714a55513365762e6a7067"><br>
+<em>Figure 83</em></p>
+<ol start="14">
+<li>Link the <code>Ouput</code> links of the nodes you just modified to the <code>Turn off</code> input of the free toggle.</li>
+</ol>
+<p><img alt="Figure 84" data-canonical-src="https://i.imgur.com/7nXJzlf.jpg" src="https://camo.githubusercontent.com/8c00c90d5be795b5c3bb42b6b841e389848d379c8283fc91757236ccae62a7d4/68747470733a2f2f692e696d6775722e636f6d2f376e584a7a6c662e6a7067"><br>
+<em>Figure 84</em></p>
+<ol start="15">
+<li>Finally, link the <code>Out</code> link of the toggle to the <code>Play</code> input link of the <code>StartConversation</code> object.</li>
+</ol>
+<p><img alt="Figure 85" data-canonical-src="https://i.imgur.com/S5HpPz4.png" src="https://camo.githubusercontent.com/e27b68b74ebb4c465acaf6a9b9f0544566a5c75f50e35d24a3bc8cd81400058f/68747470733a2f2f692e696d6775722e636f6d2f53354870507a342e706e67"><br>
+<em>Figure 85</em></p>
+<p>You can now test if you had success with the <code>toggledebugcamera</code> command during the conversation, and then trying to go through the areas. If it goes right through them it means you had success.<br>
+The reason we are disabling almost all the <em>blocking volumes</em> is because aside from trial and error, we have no reliable way to know which <em>blocking volumes</em> are the ones that do the trick, so we just do disable almost all of them.
+Sometimes the problematic volumes may be in a different file than what you thought, so you may need to repeat some of the steps. With patience, blood, and tears, this is doable and worth it.</p>
+<p><strong>Small note:</strong> Using the debug camera makes it so that you'll need to close and open the game again before being able to load a file, otherwise, the game will crash.</p>
+<div class="markdown-heading"><h2 class="heading-element">Creating Linear Camera Motion Across Multiple InterpDatas</h2><a aria-label="Permalink: Creating Linear Camera Motion Across Multiple InterpDatas" class="anchor" href="#creating-linear-camera-motion-across-multiple-interpdatas" id="user-content-creating-linear-camera-motion-across-multiple-interpdatas"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>During your camera modding journey you may come across a situation where you'll want a linear camera movement to span multiple <em>InterpDatas</em>. There are two solutions to have it be precise and smooth.</p>
+<div class="markdown-heading"><h3 class="heading-element">Linear Camera Motion with Dedicated Tool</h3><a aria-label="Permalink: Linear Camera Motion with Dedicated Tool" class="anchor" href="#linear-camera-motion-with-dedicated-tool" id="user-content-linear-camera-motion-with-dedicated-tool"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>One method is to use the <strong>Mass Effect Camera Motion Calculator</strong> tool. It is a small external tool I built that asks you for information regarding what you want to do, and then calculates and tells you where and what values to set.<br>
+You can download it from the GitHub repo: <a href="https://github.com/Exkywor/MECamMotionCalc/releases" rel="nofollow ugc">https://github.com/Exkywor/MECamMotionCalc/releases</a>.</p>
+<p>After downloading it, double-click <em>MECamCalc.exe</em> and a terminal window will launch. There you'll be prompted to input the required information to calculate the values.<br>
+This is what a normal example usage will look like:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="How many InterpDatas does the camera movement span? 4
+InterpData 1 length in seconds: 5 
+At what time in InterpData 1 does the movement begin? 3.75
+InterpData 2 length in seconds: 4.16 
+InterpData 3 length in seconds: 2.1 
+InterpData 4 length in seconds: 7.212 
+At what time in InterpData 4 does the movement end? 4.4
+Starting position as comma separated values (x,y,z): -2391.71, -51000.11, 1431.7
+Starting rotation as comma separated values (x,y,z): 0, 19.1693, -117.4392
+Ending position as comma separated values (x,y,z): -2408.41, -51032.3, 1444.4
+Ending rotation as comma separated values (x,y,z): 0, 25.35, -113.74
+For how many time points do you want to calculate values? 3
+In which InterpData (1 to n) does time point 1 happen? 1
+At what time of it does time point 1 happen? 5
+In which InterpData (1 to n) does time point 2 happen? 3
+At what time of it does time point 2 happen? 0.75
+In which InterpData (1 to n) does time point 3 happen? 4
+At what time of it does time point 3 happen? 0"><pre class="notranslate"><code>How many InterpDatas does the camera movement span? 4
+InterpData 1 length in seconds: 5 
+At what time in InterpData 1 does the movement begin? 3.75
+InterpData 2 length in seconds: 4.16 
+InterpData 3 length in seconds: 2.1 
+InterpData 4 length in seconds: 7.212 
+At what time in InterpData 4 does the movement end? 4.4
+Starting position as comma separated values (x,y,z): -2391.71, -51000.11, 1431.7
+Starting rotation as comma separated values (x,y,z): 0, 19.1693, -117.4392
+Ending position as comma separated values (x,y,z): -2408.41, -51032.3, 1444.4
+Ending rotation as comma separated values (x,y,z): 0, 25.35, -113.74
+For how many time points do you want to calculate values? 3
+In which InterpData (1 to n) does time point 1 happen? 1
+At what time of it does time point 1 happen? 5
+In which InterpData (1 to n) does time point 2 happen? 3
+At what time of it does time point 2 happen? 0.75
+In which InterpData (1 to n) does time point 3 happen? 4
+At what time of it does time point 3 happen? 0
+</code></pre></div>
+<p>After this, the results will be:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="STARTING POINT
+InterpData 1, at time 3.75
+----------------------------
+Position: -2391.71 -51000.11 1431.70
+Rotation: 0.00 19.17 -117.44
+
+TIME POINT 1:
+InterpData 1, at time 5.00
+----------------------------
+Position: -2393.46 -51003.49 1433.03
+Rotation: 0.00 19.82 -117.05
+
+TIME POINT 2:
+InterpData 3, at time 0.75
+----------------------------
+Position: -2400.35 -51016.76 1438.27
+Rotation: 0.00 22.37 -115.53
+
+TIME POINT 3:
+InterpData 4, at time 0.00
+----------------------------
+Position: -2402.24 -51020.41 1439.71
+Rotation: 0.00 23.07 -115.11
+
+ENDING POINT
+InterpData 4, at time 4.40
+----------------------------
+Position: -2408.41 -51032.30 1444.40
+Rotation: 0.00 25.35 -113.74
+
+Press Enter to exit the program"><pre class="notranslate"><code>STARTING POINT
+InterpData 1, at time 3.75
+----------------------------
+Position: -2391.71 -51000.11 1431.70
+Rotation: 0.00 19.17 -117.44
+
+TIME POINT 1:
+InterpData 1, at time 5.00
+----------------------------
+Position: -2393.46 -51003.49 1433.03
+Rotation: 0.00 19.82 -117.05
+
+TIME POINT 2:
+InterpData 3, at time 0.75
+----------------------------
+Position: -2400.35 -51016.76 1438.27
+Rotation: 0.00 22.37 -115.53
+
+TIME POINT 3:
+InterpData 4, at time 0.00
+----------------------------
+Position: -2402.24 -51020.41 1439.71
+Rotation: 0.00 23.07 -115.11
+
+ENDING POINT
+InterpData 4, at time 4.40
+----------------------------
+Position: -2408.41 -51032.30 1444.40
+Rotation: 0.00 25.35 -113.74
+
+Press Enter to exit the program
+</code></pre></div>
+<p>Then it is just a matter of adding the resulting values in the indicated places.</p>
+<p><strong>Important note:</strong> As of version 1.0.2, I haven't built input validation into it. However, there should be no issues as long as you input numerical values when prompted.</p>
+<div class="markdown-heading"><h3 class="heading-element">Linear Camera Motion with Remote Camera</h3><a aria-label="Permalink: Linear Camera Motion with Remote Camera" class="anchor" href="#linear-camera-motion-with-remote-camera" id="user-content-linear-camera-motion-with-remote-camera"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The other method is doing something similar to the technique used in the <a href="Mass-Effect-3-Camera-Modding,-From-Noob-to-Not-So-Noob.html#dialogue-wheel-with-matinee-camera" rel="nofollow ugc">Dialogue Wheel with Matinee Camera</a> section, so we'll assume you're familiar with it.</p>
+<p>First, create empty camera groups in all the <em>InterpDatas</em> the motion will span, and then target them with their <em>InterpTrackDirectors</em>.</p>
+<p><img alt="Figure 86" data-canonical-src="https://i.imgur.com/oaZMtDE.jpg" src="https://camo.githubusercontent.com/de168955972a39d4d03fb50522316866e950f6e14d61187ec71c91940e6ab96c/68747470733a2f2f692e696d6775722e636f6d2f6f615a4d7444452e6a7067"><br>
+<em>Figure 86</em></p>
+<p>Then, open the sequence containing the <em>InterpData</em>, and add a new <em>SeqAct_Interp</em> and <em>InterpData</em> objects. Add the appropriate properties, minus <code>bLooping</code>. The <code>InterpLength</code> should that of the sum of the lengths of all the <em>InterpDatas</em> you want the movement to span.</p>
+<p><img alt="Figure 87" data-canonical-src="https://i.imgur.com/q8dTRLF.jpg" src="https://camo.githubusercontent.com/e242f57af7e6d06c656d903b055a966324402dc1db252e57557d1da3dbef10ce/68747470733a2f2f692e696d6775722e636f6d2f71386454524c462e6a7067"><br>
+<em>Figure 87</em></p>
+<p>Open the newly created <em>InterpData</em>, add a new camera group with the same name as the one you're targeting inside your normal <em>InterpDatas</em>, and then add the appropriate tracks and the motion you want it to do.</p>
+<p><img alt="Figure 88" data-canonical-src="https://i.imgur.com/oZX84Fb.jpg" src="https://camo.githubusercontent.com/f79894b79a0630138b1ddbdf200a43981db1eda92fc790dde105d4b856ec56ef/68747470733a2f2f692e696d6775722e636f6d2f6f5a58383446622e6a7067"><br>
+<em>Figure 88</em></p>
+<p>The last thing to do is to connect the <code>ConvNode</code> of the first <em>Interp</em> of the motion to the <code>Play</code> input of the remote camera <em>Interp</em>, and the <code>Completed</code> and <code>Reversed</code> outputs of the last <em>Interp</em> of the motion to the <code>Stop</code> input of the remote camera <em>Interp</em>. This sets the remote camera to start playing at the first <em>Interp</em>, continue playing, and only stop once you reach the end of the last <em>Interp</em> that you want the motion to span.</p>
+<p><img alt="Figure 89" data-canonical-src="https://i.imgur.com/QTvZLFI.jpg" src="https://camo.githubusercontent.com/9ae8d952327f3ae94c3c0025ed49e37595909a6d23f1f39847bdadef1382cdac/68747470733a2f2f692e696d6775722e636f6d2f5154765a4c46492e6a7067"><br>
+<em>Figure 89</em></p>
+<div class="markdown-heading"><h2 class="heading-element">Alternate Method for Targeting Matinee Cameras</h2><a aria-label="Permalink: Alternate Method for Targeting Matinee Cameras" class="anchor" href="#alternate-method-for-targeting-matinee-cameras" id="user-content-alternate-method-for-targeting-matinee-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>When learning how to control cameras, the way we did it was by creating an <em>InterpGroup</em> with some <code>GroupName</code> property, usually that of the <em>matinee camera</em> actor, and then targeting the camera via the <code>m_nmSFXFindActor</code> property.</p>
+<p><img alt="Figure 90" data-canonical-src="https://i.imgur.com/mBc9hYB.jpg" src="https://camo.githubusercontent.com/c2ed324d6a9123fa1bb3b7ea458819aad29fc94f9a008c1fae121ca1942e9b47/68747470733a2f2f692e696d6775722e636f6d2f6d4263396859422e6a7067"><br>
+<em>Figure 90</em></p>
+<p>However, there is an alternate method that does not involve the find actor property but requires a bit of sequence editing. The steps are as follow:</p>
+<ol>
+<li>Open the <em>Interp</em> corresponding to your <em>InterpData</em> in the <strong>Sequence Editor</strong>.</li>
+<li>Add a new <code>VariableLink</code> with the same name as the <code>GroupName</code> property, if it's not there already.</li>
+<li>Add a <code>BioSeqVar_ObjectFindByTag</code> object.</li>
+<li>Add a <code>m_sObjectTagToFind</code> property to the object, and make it target the tag of your <em>matinee camera</em>.</li>
+<li>Connect the object to the VarLink.</li>
+</ol>
+<p><img alt="Figure 91" data-canonical-src="https://i.imgur.com/t1ToG5U.jpg" src="https://camo.githubusercontent.com/db964f3f869f09f43be0b21fd20c6d850ae2ea1f2e837f8384314bea3bf5fa17/68747470733a2f2f692e696d6775722e636f6d2f7431546f4735552e6a7067"><br>
+<em>Figure 91</em></p>
+<p>Here's the relationship between properties:</p>
+<p><img alt="Figure 92" data-canonical-src="https://i.imgur.com/ycxyncO.png" src="https://camo.githubusercontent.com/3858a8f68f50e47930845c930d4aa9d57f4efcc750f20d4313e43091bb30511a/68747470733a2f2f692e696d6775722e636f6d2f796378796e634f2e706e67"><br>
+<em>Figure 92</em></p>
+<p>In simple terms, we have an <em>InterpGroup</em> named something containing the camera controls. Then there's an "input" in the <em>Interp</em>, matching that <em>InterpGroup</em>. And finally, we add an object to be affected by that group.</p>
+<p>Now, given that this process takes a couple more steps than a simple property, the question arises of why would one want to follow this method. The answer to that would that in Mass Effect 3 there's no real need to target cameras this way. However, in Mass Effect 2 this is THE way to do it. In ME2 there is no <code>m_nmSFXFindActor</code> property for <em>InterpGroups</em>, so all actors (which include <em>matinee cameras</em>) are controlled this way. Besides that, since this technique applies to all actors, you can combine it with some sequence editing to get some pretty flexible options regarding which actor is targeted by some controls.</p>
+<div class="markdown-heading"><h2 class="heading-element">EXPERIMENTAL: BioStage Editing</h2><a aria-label="Permalink: EXPERIMENTAL: BioStage Editing" class="anchor" href="#experimental-biostage-editing" id="user-content-experimental-biostage-editing"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>When talking about <em>BioStages</em> and <em>switch cameras</em> I mentioned that they cannot be edited. This is not 100% true. The truth is that <em>BioStages</em> cannot be directly edited with the <strong>LegendaryExplorer</strong> tools, and you can only control <em>switch cameras</em>' rotation, FOV, and a bit of their DOF, but not without the risk of having unforeseen effects somewhere else if the files are still in memory.</p>
+<p>However, after running some experiments, I've found out that it is possible to edit a <em>BioStage</em> to move around its nodes and cameras, and also later refine the camera position. All of this without causing issues, in theory, to other scenes. A big caveat though: This requires more testing, so I can't say it will work 100% of the time, but in theory, it should.</p>
+<div class="markdown-heading"><h3 class="heading-element">Making It Unique</h3><a aria-label="Permalink: Making It Unique" class="anchor" href="#making-it-unique" id="user-content-making-it-unique"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The first thing we'll need to do is clone, rename, and relink the <em>BioStage</em> so that no other part of the game gets theoretically affected by our changes.</p>
+<ol>
+<li>Clone (the clone tree option) the <em>BioStage</em> object inside <code>PersistenLevel</code>.</li>
+<li>Set its <code>tag</code> property to a unique name.</li>
+<li>Clone (the clone tree option) the <em>BioStage</em> and <em>SkeletalMesh</em>.</li>
+<li>In the "Metadata" tab, set their names to something unique. Then set their indexes to 0, including the two <code>Components</code> inside the <em>BioStage</em>.</li>
+</ol>
+<p><img alt="Figure 93" data-canonical-src="https://i.imgur.com/cktGnSb.jpg" src="https://camo.githubusercontent.com/af6057be28d9ef9094f405687ca232e6aaf03a083a9e916373807cb4d7ff6bea/68747470733a2f2f692e696d6775722e636f6d2f636b74476e53622e6a7067"><br>
+<em>Figure 93</em></p>
+<ol start="5">
+<li>Go to the <em>BioStage</em> object inside <code>PersistentLevel</code>, and in the "Metadata" tab set its <code>Archetype</code> to be the <em>BioStage</em>.</li>
+<li>Repeat the same process for the <code>CylinderComponent</code> and <code>SkeletalMeshComponent</code> inside the <em>BioStage</em>.</li>
+</ol>
+<p><img alt="Figure 94" data-canonical-src="https://i.imgur.com/rWPHIgg.jpg" src="https://camo.githubusercontent.com/183cfe5fc7510353b72d84ad6548b6d444371d30289030868f73511202a986f9/68747470733a2f2f692e696d6775722e636f6d2f725750484967672e6a7067"><br>
+<img alt="Figure 94" data-canonical-src="https://i.imgur.com/xIMaA3M.jpg" src="https://camo.githubusercontent.com/526869db9d642f1c7116ff156f7e10d45a88795b0904c2c1d75a9b3de71d3a3a/68747470733a2f2f692e696d6775722e636f6d2f78494d6141334d2e6a7067"><br>
+<img alt="Figure 94" data-canonical-src="https://i.imgur.com/bOpLGVJ.jpg" src="https://camo.githubusercontent.com/fe09a311838321b61486de97b77ae08a32120bf45d84d514001629c06711bde4/68747470733a2f2f692e696d6775722e636f6d2f624f704c47564a2e6a7067"><br>
+<em>Figure 94</em></p>
+<ol start="7">
+<li>Go to the <code>BioWorldInfo</code> and add an array element pointing to the <em>BioStage</em> in its <code>ClientDestroyedActorContent</code> property.</li>
+</ol>
+<p><img alt="Figure 95" data-canonical-src="https://i.imgur.com/x1pR5LM.jpg" src="https://camo.githubusercontent.com/0afdc0097c4658153123be348c4a10a7bfe7739afceeab22ad6cc7167c56b6e7/68747470733a2f2f692e696d6775722e636f6d2f78317052354c4d2e6a7067"><br>
+<em>Figure 95</em></p>
+<ol start="8">
+<li>Go to the <code>SkeletalMeshComponent</code> inside the <em>BioStage</em> and set its <code>SkeletalMesh</code> property to your cloned <code>SkeletalMesh</code>.</li>
+</ol>
+<p><img alt="Figure 96" data-canonical-src="https://i.imgur.com/WECJUCM.jpg" src="https://camo.githubusercontent.com/fe8242955ed5ae337a521e87252dc78607c852d45cacd3548fb2b3fd453884fe/68747470733a2f2f692e696d6775722e636f6d2f5745434a55434d2e6a7067"><br>
+<em>Figure 96</em></p>
+<p>With that done, we can tweak the <em>BioStage</em> without the risk of it affecting other things.</p>
+<div class="markdown-heading"><h3 class="heading-element">Moving Nodes and Switch Cameras</h3><a aria-label="Permalink: Moving Nodes and Switch Cameras" class="anchor" href="#moving-nodes-and-switch-cameras" id="user-content-moving-nodes-and-switch-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>We're gonna get the <em>BioStage</em> out of the game and into a 3D editing program, in this case, Blender, then edit the mesh and bring it back into the game.</p>
+<p>If you plan to use Blender, you'll need the following scripts:</p>
+<ul>
+<li>
+<a href="https://github.com/Befzz/blender3d_import_psk_psa" rel="nofollow ugc">PSK import</a><br>
+Install as a normal Blender addon.</li>
+<li>
+<a href="https://drive.google.com/file/d/1t6K2_M7vizbX6OhwaaUrLXfyw5_miQgN/view" rel="nofollow ugc">Fixed fbx export script</a>
+Manually place into <code>Blender x.xx\x.xx\scripts\addons\io_scene_fbx</code>.</li>
+</ul>
+<p>To convert an fbx file to upk to bring back into the game, you'll need these too:</p>
+<ul>
+<li><a href="https://www.autodesk.com/developer-network/platform-technologies/fbx-converter-archives" rel="nofollow ugc">FBX Converter 2013.3</a></li>
+<li><a href="https://www.indiedb.com/engines/unreal-development-kit/downloads/february-2015-unreal-development-kit-udk" rel="nofollow ugc">February 2015 Unreal Development Kit</a></li>
+</ul>
+<p>With that done, find the PCC file containing your <em>BioStage</em> and open it in <strong>Mesh Explorer</strong>. Then right-click the <em>BioStage</em> mesh and select "Export Mesh to PSK with UModel".</p>
+<p><img alt="Figure 97" data-canonical-src="https://i.imgur.com/dNElHe5.jpg" src="https://camo.githubusercontent.com/2a458f7da51cebe6b86deb22611b98e9f9501d1b256aea10ff2f8514a4fc9a85/68747470733a2f2f692e696d6775722e636f6d2f644e456c4865352e6a7067"><br>
+<em>Figure 97</em></p>
+<p>Open Blender, press <code>N</code> to open the sidebar, then in the "PSK/PSA" tab click "Import PSK" and select the mesh you exported.</p>
+<p><img alt="Figure 98" data-canonical-src="https://i.imgur.com/DF8cqvO.jpg" src="https://camo.githubusercontent.com/fb253ada49e473a2e28a53addbdd0be1592f10dd7bdac243d1156d6d8a3adad7/68747470733a2f2f692e696d6775722e636f6d2f4446386371764f2e6a7067"><br>
+<em>Figure 98</em></p>
+<p>You'll see the <em>BioStage</em> mesh and its skeleton. The skeleton is all the little lines you see, which are the bones. Each bone is used by the game as either a node or a <em>switch camera</em>.</p>
+<p>With the skeleton selected, press <code>Tab</code> to go into "Edit Mode", where you'll be able to select individual bones and see their names.</p>
+<p><img alt="Figure 99" data-canonical-src="https://i.imgur.com/NNRfgcJ.jpg" src="https://camo.githubusercontent.com/268b640bc596e52a84b537a3d0987ec28d7b60ceed1637a83ade5082ac2e1860/68747470733a2f2f692e696d6775722e636f6d2f4e4e526667634a2e6a7067"><br>
+<em>Figure 99</em></p>
+<p>Now you can inspect which bones correspond to what to move them around and place the nodes and cameras wherever you want.<br>
+My suggestion is to move them with their axis constrained. That is, with a bone selected, press <code>g</code> to start moving it or <code>r</code> to start rotating it, and immediately after press <code>x/y/z</code> to constrain the movement to that axis.<br>
+Given that when importing meshes into packages the mesh cannot have more bones, we cannot add new nodes or cameras, but just being able to move them to custom positions should be more than enough.</p>
+<p>After you're done with your changes, go to <code>File &gt; Export &gt; FBX</code> and export your file, making sure to disable the "Add Leaf Bones" option under "Armature".</p>
+<p><img alt="Figure 100" data-canonical-src="https://i.imgur.com/aH57RO9.jpg" src="https://camo.githubusercontent.com/72ffeb0f72bd893df7270ed26a9d7886db7fd5385b25951c0d665690f6141806/68747470733a2f2f692e696d6775722e636f6d2f61483537524f392e6a7067"><br>
+<em>Figure 100</em></p>
+<p>To get the fbx into upk, which is the format <strong>Meshplorer</strong> requires, open the <strong>FBX Converter</strong>, add your fbx file, and click convert. Open the <strong>UDK Editor</strong>, and import the converted fbx into the "Content Browser".  Then right-click the package and hit "Save".</p>
+<p><img alt="Figure 101" data-canonical-src="https://i.imgur.com/jvdgNMs.png" src="https://camo.githubusercontent.com/237ad55b9e727bec1a269c47eeb7170352e8eb284ddf9f1406364b2591f3e278/68747470733a2f2f692e696d6775722e636f6d2f6a7664674e4d732e706e67"><br>
+<em>Figure 101</em></p>
+<p>Now go back to <strong>Mesh Explorer</strong>, right-click the <em>BioStage</em> mesh, and select "Replace MEsh from UDK".<br>
+If you get a message saying that the rotation has changed, open the mesh in the <strong>Package Editor</strong>, go to the "Binary Interpreter" tab, then click on <code>Rotation Origin</code>. This will show you the relevant hex code part, set all the highlighted code to zeros. Then hit "Save Hex Changes".</p>
+<p><img alt="Figure 102" data-canonical-src="https://i.imgur.com/056FAbI.jpg" src="https://camo.githubusercontent.com/2ec7cf106674d32965baadc45be08f6738ae0ba7d0ea304b1782653128658586/68747470733a2f2f692e696d6775722e636f6d2f303536464162492e6a7067"><br>
+<em>Figure 102</em></p>
+<p>And we're done with the main bulk of editing a <em>BioStage</em>! Now go in-game and see the result of your changes.</p>
+<div class="markdown-heading"><h3 class="heading-element">Refining the Switch Cameras</h3><a aria-label="Permalink: Refining the Switch Cameras" class="anchor" href="#refining-the-switch-cameras" id="user-content-refining-the-switch-cameras"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The last step is setting the proper rotation, FOV, and DOF values for the <em>switch cameras</em> you moved around. Simply go to the <em>BioStage</em>, find the Camera item in the <code>m_aCameraList</code> array, and tweak the values to what you need.</p>
+<p><img alt="Figure 103" data-canonical-src="https://i.imgur.com/3CaJ3qa.jpg" src="https://camo.githubusercontent.com/179e9eb6e7c8acc37e6e89afcfebbded24cb02ccbf4596a68491f46f35315ef1/68747470733a2f2f692e696d6775722e636f6d2f3343614a3371612e6a7067"><br>
+<em>Figure 103</em></p>
+<p>Here's a before and after of a tweaked <em>switch camera</em> and a node moved around (where Raan stands):</p>
+<p><img alt="Figure 104" data-canonical-src="https://i.imgur.com/9ODR13M.png" src="https://camo.githubusercontent.com/e63caf59112f141ea6c6ba58a6ace72c89adf431d2a958d68eecf3f6e994d900/68747470733a2f2f692e696d6775722e636f6d2f394f445231334d2e706e67">
+<em>Figure 104</em></p>
+<div class="markdown-heading"><h1 class="heading-element">Miscellaneous</h1><a aria-label="Permalink: Miscellaneous" class="anchor" href="#miscellaneous" id="user-content-miscellaneous"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Here are some topics that are useful for the camera modding process, but are definitely tangential.</p>
+<div class="markdown-heading"><h2 class="heading-element">Setting up the Coalesced for Camera Editing</h2><a aria-label="Permalink: Setting up the Coalesced for Camera Editing" class="anchor" href="#setting-up-the-coalesced-for-camera-editing" id="user-content-setting-up-the-coalesced-for-camera-editing"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>By default, the game lacks certain QoL features for camera modding, like moving the flycam up or down or controlling its view with the mouse. We'll add the needed functionality via editing the <em>BioInput</em> of the <em>Coalesced</em> file, and then I'll suggest some keybindings I also find useful to add.</p>
+<p>If you've never edited the <em>Coalesced</em> files, you can do so with the <strong>Coalesced Editor</strong> tool from ME3Explorer. The basic process is as follows:</p>
+<ol>
+<li>Launch the tool.</li>
+<li>Next to "Source", click "Browse", and navigate to and select your game's <strong>Coalesced.bin</strong>. It should be under <code>[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced.bin</code>
+</li>
+<li>Click on "Convert".</li>
+<li>Go to the folder where the Coalesced was converted, if you didn't change anything it should be <code>[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\Coalesced</code>, and open the <em>BioInput.xml</em> file.</li>
+<li><strong>HERE'S WHERE YOU ADD THE THINGS WE'LL SEE IN A BIT.</strong></li>
+<li>Save the file.</li>
+<li>Go back to the <strong>Coalesced Editor</strong>, click "Browse" next to Source again and navigate to and select <em>Coalesced.xml</em>. It's inside the same folder as <em>BioInput.xml</em>.</li>
+<li>For "Destination", choose the path where the original <code>Coalesced.bin</code> was. <code>[GAME INSTALL FOLDER]\BIOGame\CookedPCConsole\</code>.</li>
+<li>Click "Convert".</li>
+</ol>
+<p>You can leave the coalesced folder that was created, or you can delete it if you want. DO NOT delete the <em>Coalesced.bin</em> file that you just created.</p>
+<p>The basic QoL lines we're gonna add in <strong>step 5</strong> are these:</p>
+<ul>
+<li>In <code>&lt;Section name="sfxgame.sfxgamemodeconversation"&gt;</code> paste the following:</li>
+</ul>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="<Value type=&quot;2&quot;>( Name=&quot;A&quot;, Command=&quot;PC_StrafeLeft&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;D&quot;, Command=&quot;PC_StrafeRight&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;W&quot;, Command=&quot;PC_MoveForward&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;S&quot;, Command=&quot;PC_MoveBackward&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;MouseX&quot;, Command=&quot;PC_LookX&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;MouseY&quot;, Command=&quot;PC_LookY&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;E&quot;, Command=&quot;MoveDown&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Q&quot;, Command=&quot;MoveUp&quot; )</Value>"><pre class="notranslate"><code>&lt;Value type="2"&gt;( Name="A", Command="PC_StrafeLeft" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="D", Command="PC_StrafeRight" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="W", Command="PC_MoveForward" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="S", Command="PC_MoveBackward" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="MouseX", Command="PC_LookX" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="MouseY", Command="PC_LookY" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="E", Command="MoveDown" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Q", Command="MoveUp" )&lt;/Value&gt;
+</code></pre></div>
+<ul>
+<li>In <code>&lt;Section name="sfxgame.sfxgamemodebase"&gt;</code> paste the following:</li>
+</ul>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="<Value type=&quot;2&quot;>( Name=&quot;MoveUp&quot;, Command=&quot;Axis aUp Speed=0.75&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;MoveDown&quot;, Command=&quot;Axis aUp Speed=-0.75&quot; )</Value>"><pre class="notranslate"><code>&lt;Value type="2"&gt;( Name="MoveUp", Command="Axis aUp Speed=0.75" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="MoveDown", Command="Axis aUp Speed=-0.75" )&lt;/Value&gt;
+</code></pre></div>
+<ul>
+<li>In <code>&lt;Section name="sfxgame.sfxgamemodeflycam"&gt;</code> paste the following:</li>
+</ul>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="<Value type=&quot;2&quot;>( Name=&quot;Q&quot;, Command=&quot;MoveDown&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;E&quot;, Command=&quot;MoveUp&quot; )</Value>"><pre class="notranslate"><code>&lt;Value type="2"&gt;( Name="Q", Command="MoveDown" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="E", Command="MoveUp" )&lt;/Value&gt;
+</code></pre></div>
+<p>In the end, it should look like this:</p>
+<p><img alt="Figure 105" data-canonical-src="https://i.imgur.com/i96g9Oy.png" src="https://camo.githubusercontent.com/94e2f33e9a527366160e6651c2dcad46dd245449cac6ec509e40189ccd4a0e98/68747470733a2f2f692e696d6775722e636f6d2f69393667394f792e706e67"><br>
+<em>Figure 105</em></p>
+<p>What we've set up allows you to move the camera freely with the flycam during a conversation, and move it up and down with the E and Q keys.</p>
+<p>I also like to add the following key bindings for my most used commands in <code>&lt;Section name="sfxgame.sfxgamemodebase"&gt;</code>:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="<Value type=&quot;2&quot;>( Name=&quot;p&quot;, Command=&quot;playersonly&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;o&quot;, Command=&quot;toggleflycam&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;o&quot;, Command=&quot;toggledebugcamera&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;i&quot;, Command=&quot;profile conversation&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;i&quot;, Command=&quot;profile camera&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;i&quot;, Command=&quot;profile none&quot;, Shift=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;l&quot;, Command=&quot;showlocation&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadZero&quot;, Command=&quot;fov 0&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadOne&quot;, Command=&quot;fov 23&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadTwo&quot;, Command=&quot;fov 33&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadThree&quot;, Command=&quot;fov 40&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadFour&quot;, Command=&quot;fov 60&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadFive&quot;, Command=&quot;fov 15&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadSix&quot;, Command=&quot;fov 35&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadSeven&quot;, Command=&quot;fov 45&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadEight&quot;, Command=&quot;fov 80&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;NumPadNine&quot;, Command=&quot;fov 100&quot; )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;One&quot;,Command=&quot;slomo 0.1&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Two&quot;,Command=&quot;slomo 0.2&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Three&quot;,Command=&quot;slomo 0.3&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Four&quot;,Command=&quot;slomo 0.4&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Five&quot;,Command=&quot;slomo 0.5&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Six&quot;,Command=&quot;slomo 0.6&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Seven&quot;,Command=&quot;slomo 0.7&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Eight&quot;,Command=&quot;slomo 0.8&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Nine&quot;,Command=&quot;slomo 0.9&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Zero&quot;,Command=&quot;slomo 0&quot;, Control=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;One&quot;,Command=&quot;slomo 1&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Two&quot;,Command=&quot;slomo 2&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Three&quot;,Command=&quot;slomo 3&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Four&quot;,Command=&quot;slomo 4&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Five&quot;,Command=&quot;slomo 5&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Six&quot;,Command=&quot;slomo 6&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Seven&quot;,Command=&quot;slomo 7&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Eight&quot;,Command=&quot;slomo 8&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Nine&quot;,Command=&quot;slomo 9&quot;, Alt=True )</Value>
+<Value type=&quot;2&quot;>( Name=&quot;Zero&quot;,Command=&quot;slomo 10&quot;, Alt=True )</Value>"><pre class="notranslate"><code>&lt;Value type="2"&gt;( Name="p", Command="playersonly", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="o", Command="toggleflycam", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="o", Command="toggledebugcamera", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="i", Command="profile conversation", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="i", Command="profile camera", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="i", Command="profile none", Shift=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="l", Command="showlocation", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadZero", Command="fov 0" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadOne", Command="fov 23" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadTwo", Command="fov 33" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadThree", Command="fov 40" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadFour", Command="fov 60" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadFive", Command="fov 15" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadSix", Command="fov 35" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadSeven", Command="fov 45" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadEight", Command="fov 80" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="NumPadNine", Command="fov 100" )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="One",Command="slomo 0.1", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Two",Command="slomo 0.2", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Three",Command="slomo 0.3", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Four",Command="slomo 0.4", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Five",Command="slomo 0.5", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Six",Command="slomo 0.6", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Seven",Command="slomo 0.7", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Eight",Command="slomo 0.8", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Nine",Command="slomo 0.9", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Zero",Command="slomo 0", Control=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="One",Command="slomo 1", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Two",Command="slomo 2", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Three",Command="slomo 3", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Four",Command="slomo 4", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Five",Command="slomo 5", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Six",Command="slomo 6", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Seven",Command="slomo 7", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Eight",Command="slomo 8", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Nine",Command="slomo 9", Alt=True )&lt;/Value&gt;
+&lt;Value type="2"&gt;( Name="Zero",Command="slomo 10", Alt=True )&lt;/Value&gt;
+</code></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">Editing While the Game is Running</h2><a aria-label="Permalink: Editing While the Game is Running" class="anchor" href="#editing-while-the-game-is-running" id="user-content-editing-while-the-game-is-running"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Camera modding is a process that requires a lot of trial and error. If you had to close and reopen the game every time you did an edit, that would be horrible, but thanks to the amazing developers of these tools, that's not the case!</p>
+<p>All you need to do is install the <code>AutoTOC ASI v2</code> ASI mod through the *<em>ASI Manager</em>. Then, as long as you are directly editing <strong>PCC files</strong> inside the game installation folder, you can save the files and you'll see the changes after you load a save.</p>
+<p><img alt="Figure 106" data-canonical-src="https://i.imgur.com/rjEFkJR.jpg" src="https://camo.githubusercontent.com/c228586520420064f97f40eb001e3db812579a517a2d62495840cdf480bc6a08/68747470733a2f2f692e696d6775722e636f6d2f726a45466b4a522e6a7067"><br>
+<em>Figure 106</em></p>
+<div class="markdown-heading"><h2 class="heading-element">Loading a Save While in a Conversation</h2><a aria-label="Permalink: Loading a Save While in a Conversation" class="anchor" href="#loading-a-save-while-in-a-conversation" id="user-content-loading-a-save-while-in-a-conversation"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>There will be moments where you are editing only the start of a conversation, but it is a long one and maybe also leads to a long cutscene, so stopping midway to reload is not possible and it takes so long. What do you do? Simple! Open the in-game console and input <code>open biop_nor</code>. This will load you right away into the Normandy. From there you can just reload your save to continue editing. This paired with the previous advice will make your modding life way more efficient and painless.</p>
+<div class="markdown-heading"><h1 class="heading-element">Related Guides</h1><a aria-label="Permalink: Related Guides" class="anchor" href="#related-guides" id="user-content-related-guides"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>These are some guides that you'll probably be interested in for conversation and camera modding:</p>
+<ul>
+<li><a href="Overview-of-the-Dialogue-Editor.html" rel="nofollow ugc">Overview of the Dialogue Editor</a></li>
+<li><a href="Introduction-to-Plot-Management.html" rel="nofollow ugc">Introduction to Plot Management</a></li>
+<li><a href="Mass-Effect-2-&-3-Redirecting,-Replacing-and-Adding-Audio-to-Conversations.html" rel="nofollow ugc">Mass Effect 3: Redirecting, Replacing and Adding Audio to Conversations</a></li>
+<li><a href="Creating-Custom-FaceFX-using-FaceFX-Editor.html" rel="nofollow ugc">Creating Custom FaceFX using FaceFX Editor</a></li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">Final Words</h1><a aria-label="Permalink: Final Words" class="anchor" href="#final-words" id="user-content-final-words"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Before ending this, I want to give special thanks to Lunk/Lunkensko/Linkenski for teaching me pretty much all I know about camera modding. All this knowledge I've shared is just what I've been able to learn from him through what have probably been too many questions. I'm extremely thankful for his help and patience in getting me this far.</p>
+<p>Camera editing is a process that can be frustrating and requires a lot of patience at times, but the results are worth it. My only hope is that this guide helps you accomplish whatever vision you've set for your mod.<br>
+Happy modding!</p>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

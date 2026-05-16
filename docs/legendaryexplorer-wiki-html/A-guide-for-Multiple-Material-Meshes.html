@@ -1,0 +1,326 @@
+﻿<html>
+
+<head>
+    <title> A guide for Multiple Material Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-for-Multiple-Material-Meshes"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="A guide for Multiple Material Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="A-guide-for-Multiple-Material-Meshes.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-for-Multiple-Material-Meshes</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 23 Mar 2026 16:59:28 GMT</p></aside>
+        <article id="content">
+            <h1>A guide for Multiple Material Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#introduction" aria-hidden="true" class="anchor" id="introduction"></a>Introduction</h1>
+<p>So this tutorial will assume you already know how to set up your DLC and have a general idea of where everything is in Legendary Explorer</p>
+<p>What we'll be using;</p>
+<ul>
+<li>Blender</li>
+<li>Legendary Explorer
+<ul>
+<li>Mesh explorer</li>
+<li>Package Editor</li>
+</ul>
+</li>
+<li>Trilogy Save Editor</li>
+</ul>
+<h1><a href="#blender" aria-hidden="true" class="anchor" id="blender"></a>Blender</h1>
+<p>In blender you want to setup your mesh for multiple materials before trying to import into a PCC</p>
+<ul>
+<li>Each mesh part that requires a material must have the material assigned in blender</li>
+<li>The order of the materials only matter once you reach importing into a PCC so they can be any order in blender
+<ul>
+<li>however if you want to use the FemaleMaterialOverride or MaleMaterialOverride for a casual outfit in the Coalesced make sure your first texture in the order is the one you want to be able to override as it will only ever override one material that being the first (thanks to munchyfly for working this out)</li>
+</ul>
+</li>
+<li>This is for any meshes including outfits, hairs and objects.</li>
+</ul>
+<ol>
+<li>So once your mesh is ready (and still in separate pieces) for materials it is a good time to assign each part to their material while they are separate (see Figure 01)</li>
+</ol>
+<ul>
+<li>So if you have 3 parts before joining and want 3 materials make sure to assign the parts to their material which would mean you have 3 materials</li>
+</ul>
+<p><img src="https://i.imgur.com/LlLB885.png" alt="Figure 01" /></p>
+<p><em>Figure 01</em> <a href="https://camo.githubusercontent.com/8bb633315c9c9dae7dfbbbac792a221aa39c9e33ed76013fb733d5fd84a8444c/68747470733a2f2f692e696d6775722e636f6d2f4c6c4c423838352e706e67" rel="nofollow ugc">Link</a></p>
+<ol start="2">
+<li>Before joining mesh parts make sure their UV's are all named UV0 or at least the same name as each other (see Figure 02)</li>
+</ol>
+<p><img src="https://i.imgur.com/6N2rMj9.png" alt="" /></p>
+<p><em>Figure 02</em></p>
+<ol start="3">
+<li>So when you join you will have 1 mesh but still have 3 materials (see Figure 03)</li>
+</ol>
+<p><img src="https://i.imgur.com/vfriPpL.png" alt="" /></p>
+<p><em>Figure 03</em></p>
+<p>This blender addon though paid ($5) is one I highly suggest if you have a mesh with many UVs, as it makes merging them much easier. <a href="https://blendermarket.com/products/uv-merge" rel="nofollow ugc">UV-Outfit - Merge</a></p>
+<p>If using PSK then still use the below method, <strong>however</strong> if using the latest method <a href="Guide-to-exporting-and-importing-meshes-(2026).html" rel="nofollow ugc">Guide to exporting and importing meshes (2026)</a> you do not need to do the below as the gltf import will already set up the correct amount of material slots.</p>
+<h1><a href="#package-editor" aria-hidden="true" class="anchor" id="package-editor"></a>Package Editor</h1>
+<ol>
+<li>This happens when the mesh you imported over doesn't have enough Materials applied as you need (see Figure 4)</li>
+</ol>
+<p><img src="https://i.imgur.com/lgYEqGb.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/lgYEqGb.png" rel="nofollow ugc">Figure 4</a></em></p>
+<ol start="2">
+<li>To fix this lets click on the Material (1) then click on Add Array Element (2) (see Figure 5)</li>
+</ol>
+<p><img src="https://i.imgur.com/UL76N3M.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/UL76N3M.png" rel="nofollow ugc">Figure 5</a></em></p>
+<ol start="3">
+<li>Now a button will appear called Set click that to apply the additional Material slots (see Figure 6)</li>
+</ol>
+<p><img src="https://i.imgur.com/nxf4tZ8.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/nxf4tZ8.png" rel="nofollow ugc">Figure 6</a></em></p>
+<ol start="4">
+<li>Now to assign our Materials we need to look at our new PCC in Package Editor at the same time as Meshplorer (see Figure 7)
+<ul>
+<li>this is where our order of materials from Blender come into play, the order of your materials must match the same order as blender</li>
+<li>Look at the number next to our other materials. In the example it is 856</li>
+<li>Click on one of the blank (null) material slots in Meshplorer</li>
+<li>Type in the number from the material in the PCC so 856</li>
+<li>Click Set</li>
+<li>Repeat for other needed materials</li>
+</ul>
+</li>
+</ol>
+<p><img src="https://i.imgur.com/bJ8PkFF.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/bJ8PkFF.png" rel="nofollow ugc">Figure 7</a></em></p>
+<ol start="5">
+<li>Now as you can see all the mesh parts are now showing. Press CTRL + Shift + S to save what you've done (see Figure 8)</li>
+</ol>
+<p><img src="https://i.imgur.com/VHz3ujv.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/VHz3ujv.png" rel="nofollow ugc">Figure 8</a></em></p>
+<h1><a href="#hair" aria-hidden="true" class="anchor" id="hair"></a>Hair</h1>
+<p>So assuming you have followed the above and assigned all your materials in both blender and your package (PCC) the next step is using save editor to make it show in game.</p>
+<ol>
+<li>So like normal you will point to your mesh name in save editor (see Figure 9)</li>
+</ol>
+<ul>
+<li>for my example I use biog_hmf_hir_padme.Hair_Pad01.HMF_HIR_Pad01_MDL</li>
+<li>biog_hmf_hir_padme is the name of the package (pcc)</li>
+<li>Hair_Pad01 is the folder within the pcc that your mesh is in</li>
+<li>HMF_HIR_Pad01_MDL the name of your mesh</li>
+</ul>
+<p><img src="https://i.imgur.com/y2Bwjkd.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/y2Bwjkd.png" rel="nofollow ugc">Figure 9</a></em></p>
+<ol start="2">
+<li>Now in order for multiple materials for hair to work we have to remove the references to textures within save editor (see Figure 10)</li>
+</ol>
+<ul>
+<li>under texture parameters remove all texture references so they become 'empty'</li>
+<li>this way the game reads the DLC for the information instead of the save file</li>
+</ul>
+<p><img src="https://i.imgur.com/X8wElLA.png" alt="" /></p>
+<p><em><a href="https://i.imgur.com/X8wElLA.png" rel="nofollow ugc">Figure 10</a></em></p>
+<p>Now when you or your mod user loads their save, the game should show your hair with all its materials</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

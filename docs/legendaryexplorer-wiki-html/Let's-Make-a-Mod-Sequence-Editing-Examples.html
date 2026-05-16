@@ -1,0 +1,433 @@
+﻿<html>
+
+<head>
+    <title> Let&#39;s Make a Mod: Sequence Editing Examples - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Let&#39;s-Make-a-Mod:-Sequence-Editing-Examples"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Let&#39;s Make a Mod: Sequence Editing Examples - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Let&#39;s-Make-a-Mod:-Sequence-Editing-Examples" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Let&#39;s-Make-a-Mod:-Sequence-Editing-Examples</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Sun, 30 Jan 2022 16:38:33 GMT</p></aside>
+        <article id="content">
+            <h1>Let&#39;s Make a Mod: Sequence Editing Examples - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>Sequences tell the game what to do and in what order. We’re going to make a simple mod that adds two Points of Interest (visual markers that Shepard can interact with, seen below in <em>Figure 5</em>), and make them give a small Paragon or Renegade boost. We will then iterate and expand on this, exploring how to sequence in more complex behaviour, some different ways to achieve the same results, and what other applications some of these techniques may have.</p>
+<p>This tutorial is not intended as an exhaustive guide to sequencing or the Sequence Editor. Instead this is a collection of options intended to give you a feel for sequence editing, going over a series of exercises that will cover some useful functions. These include:</p>
+<ul>
+<li>Triggering in game events using points of interest, level load or remote events</li>
+<li>Setting and unsetting targetable items</li>
+<li>Setting and incrementing bools and integers</li>
+<li>Using bools and integers to direct sequence outcomes</li>
+<li>Using switches to direct sequence outcomes</li>
+<li>Bools to check whether DLC is installed to assist with compatibility concerns</li>
+</ul>
+<p>This tutorial will be made in LE2, and there are differences between the games, but the broad principles should be consistent across the series. This tutorial assumes you already know how to set up a DLC mod and find the highest-mounted version of the file you want to edit, etc.</p>
+<h2><a href="#add-some-points-of-interest" aria-hidden="true" class="anchor" id="add-some-points-of-interest"></a><strong>Add some Points of Interest</strong></h2>
+<p>We will add these to the Normandy’s Comm Room. Open <code>Biod_Nor_104Comm.pcc</code>. Search for “poi” in the search bar at the top and you will find the Point of Interest that already exists in the Comm Room. This is used to interact with EDI, and sometimes to call The Illusive Man. You will see it is part of the Persistent Level tree – this includes all objects in the level.</p>
+<p><img src="https://imgur.com/Idz6k1G.png" alt="" /><br />
+<em>Figure 1</em></p>
+<p>As shown in <em>Figure 1</em>, right click on the Point of Interest and choose “clone tree”. Do this twice, because we want to add two new points of interest.</p>
+<p><img src="https://i.imgur.com/YDgRxZl.png" alt="" /><br />
+<em>Figure 2</em></p>
+<p>Go to your new Point of Interest, which will be highlighted in yellow until you have saved your file. In the right-hand pane, change the tag to something unique but meaningful. We will use <code>poi_paragon</code> and <code>poi_renegade</code> because we want the points of interest to grant paragon and renegade points.</p>
+<hr />
+<blockquote>
+<p><em>We will not be making use of tags in this tutorial, instead we will be using direct Export numbers. But tags are another way to target objects in sequences, and can be used across different files. It is important to change these tags, even if we will not use them, because they might be used for the object we have cloned, and if our new objects also use them, they could be called by mistake.</em></p>
+</blockquote>
+<hr />
+<p>Select the <code>Tag</code> line (red), then type the name into the box at the top of the pane (green). Apply, and you will be asked whether you wish to add a new name to the file. Select Yes (blue).</p>
+<p>Repeat this process for the renegade POI.</p>
+<p>Make a note of the Export number for your new objects – you will need this later. In <em>Figure 2</em> you can see that the cloned POI (highlighted in yellow) is Export <code>321</code>.</p>
+<p><img src="https://i.imgur.com/6OhtjoB.png" alt="" /><br />
+<em>Figure 3</em></p>
+<p>Here is a close-up of the renegade POI properties. If you expand the Location property, you will see where the POI will appear in the level in XYZ coordinates which can be edited.</p>
+<p>Kinkojiro’s <a href="Tutorial-Adding-a-Datapad-and-Message-to-Mass-Effect-3.html" rel="nofollow ugc">tutorial on adding a datapad</a> details how to place objects with precision. For the purposes of this tutorial, adding and subtracting 40 from the X value will work to move the two new POIs to each side of the original POI we have cloned.</p>
+<p>Next we must change how they are labelled.</p>
+<p><img src="https://i.imgur.com/bE3f2Zc.png" alt="" /><br />
+<em>Figure 4</em></p>
+<p>Expand the tree for one of your new Points of Interest. There should be one child – the <code>SFXSimpleModule</code>. See the blue box in Figure 4. This controls the text strings the POI displays.</p>
+<p>In the right-hand pane, in green, you will see that I have changed a number. This number refers to a text string in the game’s TLK file. <code>154268</code> is the string number for “Paragon”. This is in the base game, so we do not need to add a custom line to the DLC mod’s TLK file (though we will detail this later in the tutorial).</p>
+<p><code>154269</code> is the vanilla string for “Renegade”.</p>
+<p><img src="https://i.imgur.com/8eHH2vM.png" alt="" /><br />
+<em>Figure 5</em></p>
+<p><em>Figure 5</em> shows the POIs in the game. However, pressing them currently does nothing. For that, we need a sequence.</p>
+<h2><a href="#open-the-sequence-editor" aria-hidden="true" class="anchor" id="open-the-sequence-editor"></a><strong>Open the sequence editor</strong></h2>
+<p>Open the file in the Sequence Editor as shown below in <em>Figure 6</em>.</p>
+<p><img src="https://i.imgur.com/GCVXN6M.png" alt="" /><br />
+<em>Figure 6</em></p>
+<p>It will look like this:</p>
+<p><img src="https://i.imgur.com/mD6T3aA.png" alt="" /><br />
+<em>Figure 7</em></p>
+<p>So what are we looking at? Well, the central area is a visual representation of your sequence(s). On the bottom left, in the blue box, you can see that there is a main sequence which can contain subsequences. You must select one of these sequences to do any work (the main sequence is selected in <em>Figure 7</em>).</p>
+<p>In the main sequence those subsequences will appear as a single “Sequence Object”. You can then go to those sequence objects in the tree view to see what they actually contain. It’s useful for keeping complex sequences coherent, or when you have modular sequence elements you want to clone and re-use, but it’s beyond the scope of this tutorial. We will just be adding things to the main sequence. You can move sequence objects about by clicking and dragging to get a better layout. You can also check the “Layout” menu for further options.</p>
+<p>Towards the left hand side, there is a vertical yellow bar - this is the Sequence Object Toolbox. The red box at the top highlights where you can expand the toolbox. We will use this a lot, it’s where you generate new sequence objects. To the right, boxed out in green, is a list of all the objects in the sequence we are looking at. And at the bottom, also in green, are the specific properties of the selected sequence object.</p>
+<p>Sequences more or less read like a flowchart. There’ll be a start point, and the game follows the links between sequences until it reaches an end point. Many start and end points can exist within a single sequence. For instance, in the Main Sequence in <em>Figure 7</em>, not all items are interconnected.</p>
+<h2><a href="#create-a-simple-sequence-trigger-a-transition" aria-hidden="true" class="anchor" id="create-a-simple-sequence-trigger-a-transition"></a><strong>Create a simple sequence: trigger a transition</strong></h2>
+<p>So. On to the sequence we want to make. We want our sequence to start when we interact with the POI, and to then give us morality points. In Mass Effect, morality points are awarded via a transition that increments the plot integer for Paragon or Renegade points. To understand more about the difference between transitions, conditionals, bools, integers and floats, I recommend 55tumbl’s tutorial on <a href="Introduction-to-Plot-Management.html" rel="nofollow ugc">Plot Management</a>. We will not go into these concepts in detail here.</p>
+<p><img src="https://i.imgur.com/LzbVwhp.png" alt="" /><br />
+<em>Figure 8</em></p>
+<p>Expand the Sequence Object Toolbox, go to the Events tab, and find <code>SeqEvent_Used</code>. Double-click on it and it will appear in your sequence space, and in the list of sequence objects on the right. This is shown in <em>Figure 8</em> outlined in magenta.</p>
+<p>Select your new object and its properties will appear in the bottom pane.</p>
+<p>Variable links are aligned horizontally at the bottom of the sequence object. As the name suggests, they control variables, either via a connected sequence object, or directly via properties. Input links accept incoming links and are at the left of the object. We have none here because we are starting the series of events. Output links are on the right and link to the next object in the sequence. Here we have two output links – “Used” and “Unused”. We will be using “Used” to indicate that the link should fire when the attached POI is used.</p>
+<p>I have expanded the <code>OutputLinks</code> tree in the properties pane to show you what it looks like, but we do not need to change anything here. The default settings are fine.</p>
+<p>We do need to add a new property. Hit the “Add Property” button (outlined in green). This will open a new dialogue box. Double-click the <code>Originator</code> property and it will appear towards the bottom of the properties pane.</p>
+<p>Then we will add another property – a comment. This allows you to add a note to the sequence object that will be displayed above. It has no technical impact but it is very useful for keeping track of things. Again, open the Add Property dialogue box, and this time, add <code>m_aObjComment</code> (see <em>Figure 9</em>).</p>
+<p><img src="https://i.imgur.com/fewL333.png" alt="" /><br />
+<em>Figure 9</em></p>
+<p>See <em>Figure 10</em> for a screenshot of your <code>SeqEvent_Used</code> object’s properties, including the two new ones that were added.</p>
+<p><img src="https://i.imgur.com/gBh3AMf.png" alt="" /><br />
+<em>Figure 10</em></p>
+<p>Firstly, the <code>Originator</code> property, outlined in blue. Enter the Export number of the Point of Interest that you want to attach to it here. Remember we noted down that this was <code>321</code>? Enter it into this field.</p>
+<p>Next, the red box shows the Object Comment. Yours will not have that blue <code>Item 0</code> line. To get it, highlight the property, then hit “Add Array Element” (the red box at the top). This will add an Item to the Object Comment array, and you can type your comment into it (in the box in outlined in green). Set it, and your comment will now appear above the sequence object. You can see this outlined in green in <em>Figure 11</em>, below.</p>
+<p><img src="https://i.imgur.com/VDEdfS9.png" alt="" /><br />
+<em>Figure 11</em></p>
+<p>Okay, so now we have attached the Used event to our POI, but what happens when it is used? Nothing! Because the Used output link goes nowhere!</p>
+<p>Go back to the Toolbox. This time you want to choose the Actions tab. Find <code>BioSeqAct_PMExecuteTransition</code>. Double-click and drag your new item to a sensible place in your workspace, a little to the right of your Used object. Then, drag and drop the black square of the Used output link, and connect it to the In input link on the Transition object.</p>
+<p><img src="https://i.imgur.com/eY2udWR.png" alt="" /><br />
+<em>Figure 12</em></p>
+<p>We need to tell the Transition object <em>which</em> transition to execute. Select the object, then add a property (as we did to the Used object). You want to add the <code>m_nIndex</code> property. This is a property you will be using a lot. It’s frequently used when checking or setting bools, integers, transitions or conditionals.</p>
+<p>The transition to increase paragon points by a small amount is <code>4365</code>. See <em>Figure 13</em> below. You can confirm this transition number and find others in the Asset Database. You must enable Compile Plot Usages (in the Tools menu) when generating your Asset Database to use this feature.</p>
+<p><img src="https://i.imgur.com/BFW7QiA.png" alt="" /><br />
+<em>Figure 13</em></p>
+<p>And you’ve done it! You have completed a simple sequence. You use the POI, which then triggers the transition and adds 2 paragon points to the paragon points integer in your save. Pre-existing code in the game will trigger the Paragon or Renegade notification in the lower right corner whenever these integers increase. No additional action is needed for that feature.</p>
+<p>However, we’ve only done one of the POIs. We must repeat the process for the Renegade POI. Since we will be copying the sequence almost exactly, instead of adding fresh objects from the toolbox, it is better to save time and clone existing objects.</p>
+<p><img src="https://i.imgur.com/ElKZMYA.png" alt="" /><br />
+<em>Figure 14</em></p>
+<p>Right click on the sequence object and choose “Clone Object”. Do this for both the Used and Transition objects. Connect them in the same way. Amend the comments (if you are using them). Change the <code>Originator</code> in the Used object so that it points to the Renegade POI. Change the <code>m_nIndex</code> in the Transition object so that it grants a small renegade boost.</p>
+<p>Boot up your game to see it in action.  <a href="https://youtu.be/jfIdm0G52tw" rel="nofollow ugc">A video can be seen here</a>.</p>
+<h2><a href="#expand-the-sequence-show-and-hide" aria-hidden="true" class="anchor" id="expand-the-sequence-show-and-hide"></a><strong>Expand the sequence: show and hide</strong></h2>
+<p>How can we develop this further? What if something else happened after the transition. Perhaps the Points of Interest should toggle each other on and off, so that you can only use them to grant yourself a balanced morality boost?</p>
+<p>We will show and hide the Points of Interest by using an object called <code>SFXSeqAct_SetTargetable</code>.</p>
+<hr />
+<blockquote>
+<p><em><code>SFXSeqAct_SetTargetable</code> is specifically for items that are, well, targetable. That you can interact with. If you want to hide a mesh object you would need to use <code>SeqAct_ToggleHidden</code> instead, which functions differently.</em></p>
+</blockquote>
+<hr />
+<p>Add four SetTargetable objects to your sequence (see <em>Figure 15</em>).</p>
+<p><img src="https://i.imgur.com/M7Kj69d.png" alt="" /><br />
+<em>Figure 15</em></p>
+<p>We need one to show and one to hide each of the two POIs. We then use the variable links to tell the object whether it’s allowing or blocking targeting and under which circumstances. We will connect the variable links to bools to feed a <code>TRUE</code> or <code>FALSE</code> value into the variable.</p>
+<p><img src="https://i.imgur.com/TorKvCC.png" alt="" /><br />
+<em>Figure 16</em></p>
+<p>Double-click the <code>SeqVar_Bool</code> object (blue, left-hand side) on the Variables tab to add bool objects. It will add a bool with a <code>FALSE</code> value. Attach this to the <code>CombatTargetable</code> and the <code>CombatTargetableOverride</code> variables. Drag and drop the square icons beneath the variable onto the bool objects.</p>
+<p><code>TargetableOverride</code> should be set to <code>TRUE</code>. To make a bool <code>TRUE</code> instead of <code>FALSE</code>, select it, and in the properties pane, you should change <code>bValue</code> from <code>0</code> to <code>1</code>. This is seen highlighted in blue in the lower pane.</p>
+<p>As you can see, you can connect more than one variable to the same bool object, as long as you are comfortable that they will always be sharing the same value.</p>
+<p>Finally, the <code>Targetable</code> variable link. This is what either allows targeting (the POI is visible) or does not allow targeting (the POI is hidden). So connect this to a <code>TRUE</code> bool for one object and a <code>FALSE</code> for the other.</p>
+<hr />
+<blockquote>
+<p><em><code>SeqVar_StoryManagerBool</code> (see</em> Figure 16 <em>outlined in magenta) should</em> not <em>be used here. The StoryManager objects refer to specific bools, integers, floats, etc., that are kept in your save file. We will use them later in the tutorial. The regular bool/int/float objects are temporary values used within the sequence itself. They have no index number, just a value.</em></p>
+</blockquote>
+<hr />
+<p><img src="https://i.imgur.com/RY0U5zH.png" alt="" /><br />
+<em>Figure 17</em></p>
+<p>Next, we need to tell the objects <em>what</em> they are setting as targetable. Add a <code>SeqVar_Object</code> (visible in green in <em>Figures 16</em> and <em>17</em>). As shown in the properties tab, the export for the correct POI should be set.</p>
+<p>Repeat this process for the other POI as well.</p>
+<p>Now, we need to link the targetable objects to the rest of the sequence. By default, one POI should be visible and one should be hidden. Currently our sequence is triggered by using the POI. But if we want to hide one of the POIs by default, we will need a different trigger – such as the level itself loading.</p>
+<p><img src="https://i.imgur.com/s0yS9fa.png" alt="" /><br />
+<em>Figure 18</em></p>
+<p>Add a <code>SeqEvent_LevelLoaded</code> object from the Events tab (green). As you can see, from the output link labelled “Loaded and Visible”, we have created two links. One shows the Renegade POI, the other hides the Paragon POI.</p>
+<p>We also need to link up the transitions, so that after using a visible POI, we are granted morality points (via the transition) and then change the visibility of the POIs. The blue and red arrows show these links. The Paragon POI will hide the Paragon POI and show the Renegade POI. The Renegade POI will hide the Renegade POI and show the Paragon POI.</p>
+<p><a href="https://www.youtube.com/watch?v=Zw4oZuSk2UI" rel="nofollow ugc">Here is a video showing the sequence in action</a>.</p>
+<h2><a href="#alternate-triggers-remote-events" aria-hidden="true" class="anchor" id="alternate-triggers-remote-events"></a><strong>Alternate triggers: remote events</strong></h2>
+<p>So far we have triggered in-game events via using POIs, or at level load time. We have also used direct links between events, so that when one object completes its function, it leads directly to another.</p>
+<p>An alternative to this is to use Remove Events. A remote event in one sequence can begin another sequence elsewhere. This is most often useful because it can be used to across different subsequences or even different files. <code>BioD_Nor.pcc</code> can fire off a remote event that causes a sequence in <code>BioD_Nor_103CIC.pcc</code>, for instance, provided both files are loaded into memory at the time.</p>
+<p>In this tutorial, we will use remote events as a direct replacement for the links between the transitions and the SetTargetable objects. The end result will be identical in terms of player experience, but instead of drawing a links between them, the transition will trigger a remote event. That remote event will them either show or hide the POI.</p>
+<p><img src="https://i.imgur.com/CLOYXYm.png" alt="" /><br />
+<em>Figure 19</em></p>
+<p>This is a good opportunity to learn a little more about how links are displayed in the properties pane. The green square shows the transition object which we have selected. Its properties are displayed at the bottom. It has output links, and you must expand several layers to see that the first is linked to Export <code>330</code> (blue). You can directly change this number if you want to connect it to another object instead. If you want to remove the link, <em>do not</em> change this number to zero. The output link will disappear in the sequence editor, but it will cause a crash if it’s triggered in the game.</p>
+<p>Instead, to remove a link, highlight the link and select “Remove Array Element” (both boxed out in red).</p>
+<p>Remove both output links from both Transition objects so that there is no connection between them and the SetTargetable objects.</p>
+<p><img src="https://i.imgur.com/GLIHhZ9.png" alt="" /><br />
+<em>Figure 20</em></p>
+<p>Open the Actions tab in the toolbox, and add two <code>SeqAct_ActivateRemoteEvent</code> objects. Attach these to the transitions. See the green boxes in <em>Figure 20</em>. Add an <code>EventName</code> property to each ActivateRemoteEvent object and give it a unique name. We will be using <code>Show_Renegade</code> and <code>Show_Paragon</code>. See the blue boxes in <em>Figure 20</em>.</p>
+<p><img src="https://i.imgur.com/dGbOxe8.png" alt="" /><br />
+<em>Figure 21</em></p>
+<p>Now we need to add the Remote Events themselves. From the Events in the toolbox, add two <code>SeqEvent_RemoteEvents</code> (green, <em>Figure 21</em>). Add the <code>EventName</code> properties and use the same unique names chosen in the previous step (red, <em>Figure 21</em>).</p>
+<p>You can see the unique names in the title bars of the objects (blue/red overlay in <em>Figure 21</em>). So to visually follow the sequence, the transition towards the top left leads into an object that activates the <code>Show_Paragon</code> remote event (a rectangle). This causes the <em>actual</em> <code>Show_Paragon</code> remote event (a diamond between two bars) to fire off its links. Those links are connected the same way we previously connected the transitions – i.e. they show/hide alternate POIs.</p>
+<p>Obviously in this specific circumstance, there’s no reason not to directly connect the transitions to the SetTargetable objects. Within the same sequence there’s not <em>usually</em> a reason to use this technique, we’re just doing it here to show how it works. It’s one more useful way to start a chain of events.</p>
+<h2><a href="#branching-paths-bool-checks-and-compatibility" aria-hidden="true" class="anchor" id="branching-paths-bool-checks-and-compatibility"></a><strong>Branching paths: bool checks and compatibility</strong></h2>
+<p>Okay, so now we want to ship our mod to other people, so that they can also enjoy the wonders of increasing their morality at will, in tiny equal boosts. But as considerate modders, we want to think about how to approach compatibility. Let’s look at a way to gate sequences based on whether your DLC is installed at the time the sequence runs.</p>
+<p>That might sound counter intuitive – if the sequence is part of the DLC, surely the DLC itself would be installed? Well, yes, unless someone else wants to make a patch for your mod and needs this file to do it. If all the sequences checked whether your mod was installed and only ran if so, then anyone else could make their own changes on top of yours, and ship that file in their mod. If your mod was not installed, the sequences wouldn’t run. If it was, they would. The mods would be compatible without a patch! It is not always practical to gate sequences like this, and it will not solve all problems, but it is often worth considering.</p>
+<p>First, to create this magical “is the mod installed right now at this very moment?” bool, we need to add a BioGame.ini file to the DLC mod. For LE2, this is simple, and you can simply create a text document, name it BioGame.ini, and enter the text shown in <em>Figure 22</em>, below. I’ve highlighted the bool in yellow. This needs to be your own unique choice, not in use by the vanilla game or any other mod. We are using <code>8742</code>.</p>
+<p><img src="https://i.imgur.com/WQTFGnL.png" alt="" /><br />
+<em>Figure 22</em></p>
+<hr />
+<blockquote>
+<p><em>The process is nearly identical for LE3, but you will need to decompile your mod’s coalesced, add the text to the correct file, then recompile it. You should also check the syntax. All official DLC mods have a bool like this, so if you decompile one of their coalesced files and search for “TimedPlotUnlock” you will find what you need to add to your mod’s coalesced file. The option does not exist for LE1.</em></p>
+</blockquote>
+<hr />
+<p><img src="https://i.imgur.com/SJIvCqf.png" alt="" /><br />
+<em>Figure 23</em></p>
+<p>Our sequence hides the Paragon POI by default, so we only need to decided whether or not to hide the Renegade POI. Add a <code>BioSeqAct_PMCheckState</code> object from the Actions tab in the toolbox. This needs to intercept the link that currently goes between the LevelLoaded object and the SetTargetable that shows the Renegade POI. See the green box in <em>Figure 23</em>. It has been dragged to a sensible location for visual clarity, but the links are not yet in place.</p>
+<p>As discussed previously, we can select the LevelLoaded object, expand the output links, and change the <code>LinkedOp</code>. It currently points to <code>331</code> (red overlay). We need to change this to <code>350</code> (in blue – the object we want it to point to).</p>
+<hr />
+<blockquote>
+<p><em>The <code>InputLinkIdx</code> refers to which input link it connects to. Many objects have only a single input link, but this is not always the case. If an object had more than one, the top input link would be ID 0, the second ID 1, etc.</em></p>
+</blockquote>
+<hr />
+<p>We then need to add the <code>m_nIndex</code> property to the PMCheckState object and set this to the bool you defined in BioGame.ini. See green in <em>Figure 24</em>.</p>
+<p><img src="https://i.imgur.com/NzRmrs4.png" alt="" /><br />
+<em>Figure 24</em></p>
+<p>Next, hook up the output links. If the bool returns <code>TRUE</code>, then the DLC mod is installed and the link should lead to the object that <em>shows</em> the Renegade POI. If the bool returns <code>FALSE</code>, the DLC is not installed and it should go to the object that <em>hides</em> the Renegade POI. The Paragon POI is hidden by default and with both hidden, neither can be triggered to appear. The file would function as a vanilla file unless bool <code>8742</code> started returning <code>TRUE</code>.</p>
+<h2><a href="#new-sequence-using-switches" aria-hidden="true" class="anchor" id="new-sequence-using-switches"></a><strong>New sequence: using switches</strong></h2>
+<p>Let’s try one final experiment. What if instead of granting either paragon or renegade points, we let the Paragon POI grant different boost levels (there are four standard transitions in the base game, granting small, medium, large and huge boosts). What if we repurposed the other POI so that it toggled between these options?</p>
+<p>First, we’d need to re-label the POI. Change it so that it says “Toggle Paragon Boost” for instance, instead of “Renegade”. That text string doesn’t exist in the vanilla game, so we need to add it as a custom string to our DLC mod’s TLK file. This will have been generated automatically by the Mod Manager's DLC Starter Kit generation tool.</p>
+<p>Best practice is adding the TLK to all localisations (languages), even if you simply add the English text to them. This means that users with different localisations will not get broken text strings, even if they are provided with English language strings instead. We’re just going to look at the English (or INT) TLK. The process for the others is identical.</p>
+<p><img src="https://i.imgur.com/z39uaRd.png" alt="" /><br />
+<em>Figure 25</em></p>
+<p>Open the the TLK in the TLK editor, and Add String (green). Enter the String ID, which should be one less than the lowest number (which will be your mod’s name).</p>
+<p><img src="https://i.imgur.com/h4nbGNp.png" alt="" /><br />
+<em>Figure 26</em></p>
+<p>Enter your new text string, and then hit the save button in the lower right corner. You must <em>also</em> go to the File menu and choose to save the entire file. Do <em>both</em> things.</p>
+<p><img src="https://i.imgur.com/lmAkYfv.png" alt="" /><br />
+<em>Figure 27</em></p>
+<p>You can now return to the Package Editor, and – where previously we set the string to display “Renegade” (way back in <em>Figure 4</em>) – you should now enter your new custom TLK string. This may show <code>No Data</code> if the package editor doesn’t have your DLC’s custom TLK loaded correctly, but don’t worry, it will show correctly in game.</p>
+<p>Now we can start building our new sequence. Again, we start with a Used object, with the <code>Originator</code> property set to the POI for granting paragon points.</p>
+<p><img src="https://i.imgur.com/OvaPttU.png" alt="" /><br />
+<em>Figure 28</em></p>
+<p>Attach the Used output link to a <code>SeqAct_Switch</code> object (accessible under the Actions tab in the toolbox).</p>
+<p>Add a <code>BioSeqVar_StoryManagerInt</code>, and attach this to the <code>Index</code> variable link. As we discussed previously, a StoryManagerInt is an integer that will be saved in a save file. It means the choice will persist beyond the boundaries of this particular sequence – you can exit and re-enter the game and the choice will be remembered. Add an <code>m_nIndex</code> property and enter a unique, unused number. We will use <code>8744</code>. This is shown boxed out in blue, in <em>Figure 28</em>.</p>
+<p>By default the Switch object will have only one output link titled “Link 1”. But we need 4 output links, because we want to cycle between the four standard boost levels. To do this, in the properties tab, select the <code>OutputLinks</code> and then use the Add Array Element option. These are outlined in green in <em>Figure 28</em>. Each time you add an array element it will clone the last output link. Do this until you have four output links (which will all read Link 1 – shown in magenta).</p>
+<p><img src="https://i.imgur.com/lAZAfZF.png" alt="" /><br />
+<em>Figure 29</em></p>
+<p>Next you will need to rename the output links so that they all have unique numbers – Rename them to Links 1 – 4, as shown in <em>Figure 29</em>. Expand each <code>OutputLink</code> in the properties pane individually and type the correct name into the <code>LinkDesc</code> line.</p>
+<p>This setup means that the Switch object will use the integer as an index to decide which output link to use. If the integer returns <code>2</code>, Link 2 will be used. If it returns <code>4</code> then Link 4, etc.</p>
+<p><img src="https://i.imgur.com/YuJUX55.png" alt="" /><br />
+<em>Figure 30</em></p>
+<p>By default, a Switch object will increment the attached integer by <code>1</code> when it is used, meaning it would cycle through the links. We do not want it to do this, so we need to add the <code>IncrementAmount</code> property, and set this to <code>0</code> (which is the default when you add it). This is shown in green in <em>Figure 30</em>.</p>
+<p><img src="https://i.imgur.com/REqeqwA.png" alt="" /><br />
+<em>Figure 31</em></p>
+<p>Here is what your sequence should look like. The Small Paragon Boost transition is set up exactly as the one in <em>Figure 12</em>. The rest were cloned, and had the object comments and <code>m_nIndex</code> properties updated to reference the other vanilla transitions used to grant paragon points.</p>
+<p><img src="https://i.imgur.com/qnmkpMe.png" alt="" /><br />
+<em>Figure 32</em></p>
+<p>When you use a new bool or integer, it doesn’t need to be added to any master list of usable bools or integers. If it doesn’t already exist in your save file, the act of setting it will create the entry in the save. If you check a bool that has never been set at any point, it will return <code>FALSE</code>. Unused integers return as <code>0</code>. However, using unset integers can lead to unstable results. Certainly this is a bad idea with Switch objects. It is best to “initialize” – or set – the integer first. There are several ways and places this can be done, but <em>Figure 32</em> presents a possible solution.</p>
+<p>You have some experience with sequencing now, so hopefully it will be easy for you to follow the items added between the Used object and the Switch object. Now, the first thing that happens after using the POI is a <code>SeqCond_CompareInt</code> object (from the Conditionals tab in the toolbox – displayed in magenta). As it sounds, this will compare two different integers (attached via the variable links) and then provides a number of output links which will fire depending on Int A’s relationship to Int B.</p>
+<p>We are comparing Int <code>8744</code> (a StoryManagerInt which is kept in a save file), with <code>0</code> (in green – a simple <code>SeqVar_Int</code> that exists to store a numerical value within this sequence).</p>
+<p>If Int <code>8744</code> is greater than <code>0</code> that means it’s already been set by something, and the sequence proceeds directly to the Switch object. If its equal or less than <code>0</code>, then it needs to be initialised, and we should set it to <code>1</code>. This is done with a <code>SeqAct_SetInt</code> object (from the Actions tab). The <code>Target</code> variable link should point at the Integer we want to set (in this case <code>8744</code>) and the <code>Value</code> variable should contain the value we wish to set it to (in this case <code>1</code>).</p>
+<p>Essentially this sequence checks whether Int <code>8744</code> is <code>1</code> or greater, and if it’s not, it sets it to <code>1</code>.</p>
+<p>Great! But currently we have no way to set Integer <code>8744</code> to anything other than <code>1</code>. We can’t dynamically determine which transition to execute. We need a way to use the other POI (which we changed to display the text “Toggle Paragon Boost” in <em>Figures 25</em> and <em>26</em>) to change Integer <code>8744</code>.</p>
+<p><img src="https://i.imgur.com/Fw5E6XK.png" alt="" /><br />
+<em>Figure 33</em></p>
+<p>Here is a sequence that will make the other POI increase the value of Integer 8744 by <code>1</code> each time you use it, until it hits <code>4</code>, at which point the next use will reset it to <code>1</code> and begin the loop again.</p>
+<p>Once again, it starts with a Used object, with the correct POI set in the <code>Originator</code> property. This feeds into a CompareInt object which will check whether the <code>8744</code> is equal to or greater than <code>4</code>. If so, it goes to a SetInt object which will set it to <code>1</code>.</p>
+<p>If the value is <code>3</code> or less, it goes to a <code>BioSeqAct_ScalarMathUnit</code> object (from the Actions tab). This lets you do basic math operations. By default it will add the values of the <code>X</code> and <code>Y</code> variable links, then write the value to variable <code>Z</code>. You can add the <code>Operation</code> property to change this to subtracting, multiplying, etc., but we are using the default. It adds <code>X</code> (Integer <code>8744</code>) to <code>Y</code> (<code>1</code>) then writes that to <code>Z</code> (also Integer <code>8744</code>, updating the value). Basically we’re adding <code>1</code> to Integer <code>8744</code>.</p>
+<hr />
+<blockquote>
+<p><em>Another way to do this would be to create a custom conditional that returns true if <code>8744</code> is equal or greater than <code>4</code>. We could check that conditional and if <code>TRUE</code>, we’d go to a custom transition which resets <code>8744</code> to <code>1</code>. If <code>FALSE</code>, we’d go to a different custom transition that would increment <code>8744</code> by <code>1</code>. This would be a simpler sequence, but setting up custom conditionals and transitions requires a Startup file for your DLC, and is beyond the scope of this tutorial.</em></p>
+<p><em>Here is a tutorial that covers <a href="Creating-Startup-Files-and-Adding-Custom-Conditionals-for-ME2-Mods.html" rel="nofollow ugc">LE2 startup files and creating custom conditionals</a>.</em></p>
+<p><em>LE3 startup files are created in a similar way but would only be used for the transitions. LE3 conditionals are stored in a separate file, and this tutorial – while designed for stores – covers <a href="Adding-your-assets-to-the-Store-in-LE3.html" rel="nofollow ugc">creating and using custom conditionals</a>.</em></p>
+<p><em>LE1 also requires custom additional files, and no tutorials currently exist, although the LE1 Community Patch provides an example of implementation.</em></p>
+</blockquote>
+<hr />
+<p>And now we’re done! We have one POI which cycles an integer on a loop from <code>1</code> to <code>4</code>, and another which uses that integer to trigger one of 4 transitions. We can now cycle through small, medium, large and huge paragon point boosts as shown <a href="https://www.youtube.com/watch?v=7_7gN-WnvH8" rel="nofollow ugc">in this video</a>.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

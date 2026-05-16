@@ -1,0 +1,246 @@
+﻿<html>
+
+<head>
+    <title> Creating ME1 DLC mods with custom textures - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-ME1-DLC-mods-with-custom-textures"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Creating ME1 DLC mods with custom textures - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Creating-ME1-DLC-mods-with-custom-textures.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-ME1-DLC-mods-with-custom-textures</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Thu, 29 Oct 2020 03:45:24 GMT</p></aside>
+        <article id="content">
+            <h1>Creating ME1 DLC mods with custom textures - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>DLC mods for Mass Effect (1) are relatively new (at the time of writing, October 2019). There are still a lot of unknowns and the tools to support development of these mods is still pretty sparse.</p>
+<p>To create a DLC mod for ME1 you can use ME3Tweaks Mod Manager (version 6 or above). In the tools menu, when in Developer mode, you can generate a starter kit mod that will make a working blank DLC mod. You can then place your files into this DLC mod. There is no dedicated folder structure as the game matches on filenames, so feel free to put files where you want as long as they are under the CookedPC folder. Movies cannot be overridden by DLC mods in ME1 due to how the native code for picking which movie in an ambiguous package lookup (duplicate names found in game directories) was designed.</p>
+<p>To create custom textures for your DLC mods, we currently don't have tools for this feature. This will be coming in a release of ME3Explorer post 5.0.</p>
+<p>While you won't be able to do this in 4.1 or below, the way texture replacements for ME1 will likely take place (for DLC mods) will likely look something like this. A good chunk of this will likely be automated:</p>
+<ul>
+<li>You create a UPK file for ME1 using create new package (or we will create one for you like we do with ME2/ME3 TFCs)</li>
+<li>You name file a specific way that matches our naming scheme that allows it to trigger the ME1-specific texture cache system we will have</li>
+<li>You add the textures (and only the textures!) as root-level exports in this package file.</li>
+<li>In files that reference these textures, the package name IN THE FILE YOU WANT TO USE THE TEXTURE IN must have the same texture export as the master, except the higher mips must be external types. Lower mips will stay in the local package (64 and below, if I recall).</li>
+<li>ME3Explorer will link the textures via offsets</li>
+<li>ME3Explorer will recalculate the offsets for all packages linking to this file, as the offsets will change as exports are added. This is a crucial step as any invalid pointers will cause ME1 to crash. Essentially, any time you modify textures, we will have to recook the textures that are specific to your mod.</li>
+</ul>
+<p>ME1 textures are stored in a similar fashion to ME2/3. There are Texture2D (and other) exports that say they are stored externally. However, ME2/3 have a file with plain offsets in it, where ME1 stores them in package files as exports. These package files are known in the texture modding scene as &quot;masters&quot;. These files are where full-resolution mips are stored. In the base game, you will find these under CookedPC\Packages\Textures.
+<img src="https://i.imgur.com/oLxb8Rd.png" alt="Master-texture" /></p>
+<p>This means that offsets are much easier to break because extending the name table, export table, import table, etc and then compacting the file (making sure the tables are in order) will move all of the export data. ME3Explorer file saving will compact the file so it does not contain old inaccessible data.</p>
+<p>&quot;Slave&quot; textures are textures that link to the master texture. Linking is done through the parent package name. An example slave texture:
+<img src="https://i.imgur.com/NDmo86K.png" alt="Slave texture 1" />
+As you can see, there is no Texture File Cache property (ME1 does not have these). The package export object that contains this export (BIOA_GXM10_T) is the filename that the same-named export will reside in.</p>
+<p><img src="https://i.imgur.com/Uu8BaGe.png" alt="slave texture 2" />
+As you can see, the texture is stored as extLZO. This means it is in an external file - the one I showed above with pccLZO textures.</p>
+<p>While we have not done research into this fully, the data is accessed by offset, which points directly to where it also resides in the primary file, rather than a large continuous set of data (like a TFC). It may be possible to use a UPK file (as long as the data is valid) like a TFC, however until more research is done this is not an avenue we are pursuing. It will require coordination of many developers.</p>
+<p>We will be exploring these concepts after shipment and development cooldown on ME3Explorer 5.0.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

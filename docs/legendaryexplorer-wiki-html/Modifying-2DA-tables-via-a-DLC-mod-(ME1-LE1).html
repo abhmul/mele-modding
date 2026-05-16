@@ -1,0 +1,357 @@
+﻿<html>
+
+<head>
+    <title> Modifying 2DA tables via a DLC mod (ME1 LE1) - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Modifying-2DA-tables-via-a-DLC-mod-%28ME1-LE1%29"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Modifying 2DA tables via a DLC mod (ME1 LE1) - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Modifying-2DA-tables-via-a-DLC-mod-(ME1-LE1).html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Modifying-2DA-tables-via-a-DLC-mod-%28ME1-LE1%29</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Thu, 29 Jan 2026 14:23:06 GMT</p></aside>
+        <article id="content">
+            <h1>Modifying 2DA tables via a DLC mod (ME1 LE1) - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <ul>
+<li>
+<a href="https://www.nexusmods.com/users/57559146" rel="nofollow ugc">55tumbl</a>, August 2021: original version of the tutorial.</li>
+<li>
+<a href="https://www.nexusmods.com/users/57559146" rel="nofollow ugc">55tumbl</a>, August 2023: tutorial updated to account for new features of Mod Manager.</li>
+<li>
+<a href="https://me3tweaks.com" rel="nofollow ugc">Mgamerz</a>, January 2026: Added notes about Bio2DA merge. Removed references to merge mod usage</li>
+</ul>
+<p><a href="#introduction">Introduction</a><br>
+<a href="#creation">STEP 1. Creating a DLC mod including a 2DA package file</a><br>
+<a href="#modification">STEP 2. Implementing our 2DA modifications</a><br>
+STEP 3: Informing the game that it has to load our file</p>
+<ul>
+<li><a href="#bio2damerge">Legendary Edition: Bio2DA Merge</a></li>
+<li>
+<a href="#autoload">Original Trilogy: Autoload</a>
+<a href="#conclusion">Conclusion</a>
+</li>
+</ul>
+<a name="user-content-introduction"></a>
+<div class="markdown-heading"><h2 class="heading-element">Introduction</h2><a aria-label="Permalink: Introduction" class="anchor" href="#introduction" id="user-content-introduction"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>In the first game of the trilogy, a lot of information is stored in the 2DA tables that can be found towards the bottom of the <code>Engine.u</code> (ME1) or <code>Engine.pcc</code> (LE1) file.</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic0.png"></p>
+<p>Figuring out the organisation of the data in those tables might require a little bit of digging and poking around, as it is not always trivial. But we'll assume here that the reader knows exactly what they want to modify.</p>
+<p>There are 3 options for making a mod that modifies values in 2DA tables:</p>
+<ol>
+<li>Directly editing the values in the 2DA tables in <code>Engine.pcc</code>. This is the easiest way, and it can sometimes be useful for preliminary tests of feasibility, but it is absolutely not a good option for distributing a mod. I would even recommend to avoid this for personal use mods, and to steer away from this as quickly as possible during development. It is indeed very unpractical to install-uninstall.</li>
+</ol>
+<div class="markdown-alert markdown-alert-caution"><p class="markdown-alert-title"><svg aria-hidden="true" class="octicon octicon-stop mr-2" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p><p>(Legendary Edition only) ME3Tweaks Mod Manager will automatically reset 2DA tables that shipped in the original game as part of its Bio2DA Merge feature. Turn this setting off in Mod Manager during prototyping if you decided to use this method.</p>
+</div>
+<ol start="2">
+<li>The games have a system to incorporate updates of the 2DA tables (row replacements or additions) via DLC files. Shipping updates to tables as DLC is more preferable both in terms of compatibility (it allows different mods to alter the same 2DA table) and user-friendliness (the mod can be installed / uninstalled / temporarily disabled like any DLC mod).</li>
+</ol>
+<div class="markdown-alert markdown-alert-warning"><p class="markdown-alert-title"><svg aria-hidden="true" class="octicon octicon-alert mr-2" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p><p>(Legendary Edition only) This feature is not fully implemented in LE1 due to changes made in the PS3 port of Mass Effect 1 (2011), which leads to inconsistent results. Use the Bio2DA merge feature in ME3Tweaks Mod Manager instead.</p>
+</div>
+<ol start="3">
+<li>For Legendary Edition, shipping 2DA updates via ME3Tweaks Mod Manager's Bio2DA Merge feature is the preferred method, as it provides flexibility to both the developer and the user and works properly. The files this method use are the same as #2 in this list, but they are referenced differently by the mod.</li>
+</ol>
+<p>In this tutorial we will detail and illustrate the process of modifying a 2DA table via a DLC mod, by creating a very simple mod that tells the player where Earth is, and where it isn't. This will hopefully make taking Earth back slightly easier when push will come to shove. In practice, the main steps consist in 1) Creating a DLC mod that includes the necessary 2DA package file, 2) Implementing our modifications in the 2DA table, and 3) Properly informing the game that we wish our new 2DA package file to be taken into account. We will also briefly address the situation where a merge mod may be necessary.</p>
+<p><br><br>
+<a name="user-content-creation"></a></p>
+<div class="markdown-heading"><h2 class="heading-element"><strong>STEP 1. Creating a DLC mod including a 2DA package file</strong></h2><a aria-label="Permalink: STEP 1. Creating a DLC mod including a 2DA package file" class="anchor" href="#step-1-creating-a-dlc-mod-including-a-2da-package-file" id="user-content-step-1-creating-a-dlc-mod-including-a-2da-package-file"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>We start by creating a new DLC Starter Kit using Mod Manager, which has recently been upgraded with the option to add 2DA packages. So we simply need to check the boxes corresponding to the 2DA tables that we want to modify. Here we only want to modify <code>GalaxyMap_PlotPlanet</code>, which defines the trackers on the galaxy map.</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic1.jpg"></p>
+<p>Once the DLC mod has been created, we can go look inside the <code>CookedPCConsole</code> folder, and we'll find a file named <code>BIOG_2DA_MOD_TUTO_EARTH_GalaxyMap_X.pcc</code>. Note that the 2DA tables are divided into groups, with the <code>GalaxyMap</code> group containing the table we want to edit <code>PlotPlanet</code>, but also others like <code>Cluster</code> or <code>Planet</code>. If we had selected more than one table from the same group, they would end up in the same file <code>BIOG_2DA_MOD_TUTO_EARTH_GalaxyMap_X.pcc</code>. If we had also selected 2DA tables from another group (e.g. <code>Equipment</code>), a separate file would have been created.</p>
+<p>If we open <code>BIOG_2DA_MOD_TUTO_EARTH_GalaxyMap_X.pcc</code> with Package Editor, we'll see that it contains 2 exports:</p>
+<ol>
+<li>The empty 2DA table. Importantly, the name is somewhat different than that of the corresponding table in <code>Engine.pcc</code>:</li>
+</ol>
+<ul>
+<li>The first part should be exactly the same as the name of the 2DA table export in Engine, in our case <code>GalaxyMap_PlotPlanet</code>.</li>
+<li>The second part is <code>_part</code>, which signifies that this is not a whole new 2DA table, but an addition to the base 2DA table that is in Engine.</li>
+<li>The last part of the displayed export name is <code>_#</code> (where # is a number). This is the instance index of the object name,  which can be defined under <code>Metadata</code> (note the displayed number is 1 unit below the value, so if the index is 1, it will show as <code>_0</code>, and won't show at all if the index is 0). This value is not particularly important unless you have several objects with the same name in the same file (which you should not have for 2DA tables), so you may just leave it at <code>_0</code> or whatever. Two mods that modify the same 2DA table will work together even if they use the same instance index.</li>
+</ul>
+<ol start="2">
+<li>The ObjectReferencer (LE1 only), which should have in its properties an array named <code>ReferencedObjects</code> that contains a reference to the ObjectReferencer itself, and to each of the 2DA tables exports. Check that it is indeed the case, and if not you can add/remove/modify the items in the <code>ReferencedObjects</code> array.</li>
+</ol>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic2.jpg"></p>
+<p><br><br><strong>Alternative: create manually the 2DA package file</strong></p>
+<p>Using Mod Manager's feature to create the 2DA package files along with the DLC Starter Pack is the easiest way to do this. But it is also possible to do it manually.</p>
+<ul>
+<li>
+<p>Create a New Empty Package (for LE1) using Package Editor, and name it <code>BIOG_2DA_DLC_MOD_TUTO_EARTH_GalaxyMap_X</code> (replace <code>TUTO_EARTH</code> by the short name of your mod, and <code>Galaxy_Map</code> by the name of the group of 2DA tables).</p>
+</li>
+<li>
+<p>Open <code>Engine.pcc</code> in a new window of Package Editor, find the 2DA table that you want to modify, and drag&amp;drop it into your new package file. Select "Add Only (...) as Child of Root" in the drag&amp;drop popup menu of Package Editor. Repeat with any other 2DA tables you want to modify from the same group (e.g. <code>GalaxyMap_Cluster</code>).</p>
+</li>
+<li>
+<p>Under <code>Names</code> in your new package file, èdit the names of the 2DA tables to add <code>_part</code> at the end.</p>
+</li>
+</ul>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic3.jpg"></p>
+<ul>
+<li>Under <code>Tree View</code>, for each 2DA table export, select the <code>Metadata</code> tab, set the <code>Object Index</code> to 1, and uncheck the <code>ForcedExport</code> flag.</li>
+</ul>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic4.png"></p>
+<ul>
+<li>
+<p>To get an ObjectReferencer (LE1 only), you can open for example one of the vanilla files <code>BIOG_2DA_UNC_(...).pcc</code> in a new window of Package Editor, and drag&amp;drop its ObjectReferencer into your new package file, again with "Add Only (...) as Child of Root". You will get a few warnings that some relinks failed, but this is normal.</p>
+</li>
+<li>
+<p>Under <code>Tree View</code>, select the ObjectReferencer and <code>Properties</code> tab, and make sure that the <code>ReferencedObjects</code> array contains references to the ObjectReferencer itself, and to each 2DA table export in your file. Remove all other items from that array.</p>
+</li>
+</ul>
+<p><br><br></p>
+<a name="user-content-modification"></a>
+<div class="markdown-heading"><h2 class="heading-element"><strong>STEP 2. Implementing our 2DA modifications</strong></h2><a aria-label="Permalink: STEP 2. Implementing our 2DA modifications" class="anchor" href="#step-2-implementing-our-2da-modifications" id="user-content-step-2-implementing-our-2da-modifications"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>We can start from the vanilla 2DA table in Engine.pcc, and export it to excel using the relevant button in the top right corner:</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic5.png"></p>
+<p>In Excel, we make the modifications we want. Here we have made some modifications to the row corresponding to Noveria (id=23), and added a new row (id=9001). I won't go into what the different columns and numbers correspond to, since this tutorial is about turning 2DA modifications into a DLC mod, assuming the author knows what to do in the 2DA table.</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic6.png"></p>
+<p>Once this is done, we go back to our 2DA DLC package, and we import the Excel file into the 2DA table.</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic7.png"></p>
+<p><strong>The important points are:</strong></p>
+<ul>
+<li>The overall structure of the table should be conserved. Let's not go and try to add new columns and stuff like that.</li>
+<li>Only the modified rows and the new ones should be left in our 2DA table. Those that are not modified should be deleted during the Excel stage.</li>
+<li>In case of a modified row, the 2DA index (value in the first column of the excel sheet) should obviously remain untouched, and be exactly the same as in vanilla.</li>
+<li>In case of a new row, the index must be a value that is not used in vanilla (including the DLC_UNC partial tables), nor in another mod.</li>
+</ul>
+<p>The last point can become difficult once several mods start modifying the same tables. This is why I very highly recommend to keep a list of the indexes of modified rows, and new rows, for each modified table, and put it somewhere it can easily be accessed by other mod authors. I did this <a href="https://www.nexusmods.com/masseffect/articles/6" rel="nofollow ugc">here</a> for my ME1 mods. Maybe a database will be set up at some point in the future.</p>
+<p><br><br></p>
+<div class="markdown-heading"><h2 class="heading-element"><strong>STEP 3: Informing the game that it has to load our file.</strong></h2><a aria-label="Permalink: STEP 3: Informing the game that it has to load our file." class="anchor" href="#step-3-informing-the-game-that-it-has-to-load-our-file" id="user-content-step-3-informing-the-game-that-it-has-to-load-our-file"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<a name="user-content-bio2damerge"></a>
+<div class="markdown-heading"><h3 class="heading-element">Using Bio2DA Merge (Legendary Edition)</h3><a aria-label="Permalink: Using Bio2DA Merge (Legendary Edition)" class="anchor" href="#using-bio2da-merge-legendary-edition" id="user-content-using-bio2da-merge-legendary-edition"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>See the <a href="https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/2damerge.md" rel="nofollow ugc">Bio2DA Merge documentation</a>. The package file created above can be used and will be referenced by the mod's .m3da file. Creating a mod with Starter Kit in Mod Manager and selecting 2DAs will automatically create blank 2DA packages and set them up for use by the mod in the generated .m3da files.</p>
+<a name="user-content-autoload"></a>
+<div class="markdown-heading"><h3 class="heading-element">Using Autoload (Original Trilogy)</h3><a aria-label="Permalink: Using Autoload (Original Trilogy)" class="anchor" href="#using-autoload-original-trilogy" id="user-content-using-autoload-original-trilogy"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The file <code>Autoload.ini</code> in our mod directory should contain instructions for the game to properly load the 2DA package files in our DLC mod. The DLC Starter Kit feature of Mod Manager should have automatically done this if you've used the option to add all your 2DA tables when creating the DLC mod. In case you want to see how it looks, or have created your package files manually, you can open <code>Autoload.ini</code> with any plain text editor.</p>
+<p>For our example mod, it should simply include the line <code>2DA1=BIOG_2DA_MOD_TUTO_EARTH_GalaxyMap_X</code>:</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic8.png"></p>
+<ul>
+<li>The name used here is simply the name of the 2DA package file that we created, without the <code>.pcc</code> at the end.</li>
+<li>If we modify multiple 2DA tables in the same group (e.g. <code>GalaxyMap_Planet</code> and <code>GalaxyMap_PlotPlanet</code>), they are in the same file. So that single line in <code>Autoload.ini</code> is sufficient.</li>
+<li>If we modify 2DA tables in different groups, we have several <code>BIOG_2DA_MOD_</code> package files, each of them should have its own line, like this:</li>
+</ul>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic9.png"></p>
+<p><br><br>
+<a name="user-content-conclusion"></a></p>
+<div class="markdown-heading"><h2 class="heading-element"><strong>Conclusion</strong></h2><a aria-label="Permalink: Conclusion" class="anchor" href="#conclusion" id="user-content-conclusion"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Now we can install our DLC mod with mod manager, and we go check out the Galaxy Map, which is full of new exciting and extremely useful information.</p>
+<p><img alt="" src="https://raw.githubusercontent.com/55tumbl/hello-world/master/images/ME/2DA_pic11.png"></p>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

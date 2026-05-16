@@ -1,0 +1,236 @@
+﻿<html>
+
+<head>
+    <title> Changing armor on characters with an existing asset - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Changing-armor-on-characters-with-an-existing-asset"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Changing armor on characters with an existing asset - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Changing-armor-on-characters-with-an-existing-asset.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Changing-armor-on-characters-with-an-existing-asset</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Fri, 08 Nov 2019 01:21:09 GMT</p></aside>
+        <article id="content">
+            <h1>Changing armor on characters with an existing asset - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#still-a-wip-tutorial" aria-hidden="true" class="anchor" id="still-a-wip-tutorial"></a><strong>STILL A WIP TUTORIAL</strong></h1>
+<p>Changing the armor a character wears can be difficult if you don't know what you are doing, In this tutorial I will be using Kai Leng as the armor model I want to change and one of Shepard's armors from the Citadel DLC as an example.</p>
+<h1><a href="#part-1---finding-the-mesh-you-want-to-replace" aria-hidden="true" class="anchor" id="part-1---finding-the-mesh-you-want-to-replace"></a><strong>PART 1 - Finding The Mesh You Want To Replace</strong></h1>
+<p>First you want to open the Package Editor and open the file you want the armor to have changed, I will be using BioD_Cat004_850KL.pcc
+Once the file is open in Package Editor you will want to click on File&gt;Open In...&gt;Meshplorer so you can properly find the Mesh you want to edit and its ID</p>
+<p>Next you will want to find the piece of armor you want to change and find this ID and keep note of it:
+<img src="https://raw.githubusercontent.com/Gabeqs8/TutorialImages/master/Original%20Number.png?token=AK22GPB2KHNI47V6EBUHTMK5XZTHY" alt="" /></p>
+<p>Now that you have that number written down and saved somewhere, you will want to go back to Package Editor and search for it like this:
+<img src="https://raw.githubusercontent.com/Gabeqs8/TutorialImages/master/Search.png?token=AK22GPERKKSKUVZNAFCNOG25XZT3S" alt="" />
+After that you will hit the Goto # button by it and it will take you to that mesh</p>
+<p>The reason you want to go here is so that you can put the mesh you want to replace it with near it so it is easy to find</p>
+<h1><a href="#part-2---finding-the-mesh-you-want-to-replace-the-old-one-with" aria-hidden="true" class="anchor" id="part-2---finding-the-mesh-you-want-to-replace-the-old-one-with"></a><strong>PART 2 - Finding The Mesh You Want To Replace The Old One With</strong></h1>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

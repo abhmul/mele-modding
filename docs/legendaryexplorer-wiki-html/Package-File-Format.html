@@ -1,0 +1,401 @@
+﻿<html>
+
+<head>
+    <title> Package File Format - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Package-File-Format"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Package File Format - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Package-File-Format.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Package-File-Format</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 03 Jun 2024 05:25:12 GMT</p></aside>
+        <article id="content">
+            <h1>Package File Format - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>The following is the package file format for the games in the Mass Effect Legendary Edition collection.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Data type / size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x0</td>
+<td>0x4 / int</td>
+<td>Package Magic Number - 0x9E2A83C1</td>
+</tr>
+<tr>
+<td>0x4</td>
+<td>0x2 / short</td>
+<td>Unreal version - LE1: 684, LE2: 684, LE3: 685</td>
+</tr>
+<tr>
+<td>0x6</td>
+<td>0x2 / short</td>
+<td>Licensee version LE1: 171, LE2: 168, LE3: 205</td>
+</tr>
+<tr>
+<td>0x8</td>
+<td>0x4 / int</td>
+<td>Full package header size (also known as 'Summary')</td>
+</tr>
+<tr>
+<td>0xC</td>
+<td>0x4 / int</td>
+<td>Folder name string length - always 5 in ME games</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td>0x5 / char[]</td>
+<td>Folder name 'None' (including null terminator)</td>
+</tr>
+<tr>
+<td>0x15</td>
+<td>0x4 / int (bitmask)</td>
+<td>Package flags</td>
+</tr>
+<tr>
+<td>0x19</td>
+<td>0x4 / int</td>
+<td>Name table entry count</td>
+</tr>
+<tr>
+<td>0x1D</td>
+<td>0x4 / int</td>
+<td>Offset to start of name table (when decompressed)</td>
+</tr>
+<tr>
+<td>0x21</td>
+<td>0x4 / int</td>
+<td>Export entry count</td>
+</tr>
+<tr>
+<td>0x25</td>
+<td>0x4 / int</td>
+<td>Export metadata table offset (when decompressed)</td>
+</tr>
+<tr>
+<td>0x29</td>
+<td>0x4 / int</td>
+<td>Import entry count</td>
+</tr>
+<tr>
+<td>0x2D</td>
+<td>0x4 / int</td>
+<td>Import metadata table offset (when decompressed)</td>
+</tr>
+<tr>
+<td>0x31</td>
+<td>0x4 / int</td>
+<td>(Not used in Mass Effect games) Dependency table offset</td>
+</tr>
+<tr>
+<td>0x35</td>
+<td>0x4 / int</td>
+<td>(Not used in Mass Effect games) ImportExport guids table offset</td>
+</tr>
+<tr>
+<td>0x39</td>
+<td>0x4 / int</td>
+<td>(Not used in Mass Effect games) Import guids table offset</td>
+</tr>
+<tr>
+<td>0x3D</td>
+<td>0x4 / int</td>
+<td>(Not used in Mass Effect games) Export guids table offset</td>
+</tr>
+<tr>
+<td>0x41</td>
+<td>0x4 / int</td>
+<td>(Not used in Mass Effect games) Thumbnail table offset</td>
+</tr>
+<tr>
+<td>0x45</td>
+<td>0x10 / guid</td>
+<td>Package GUID - Used in replication</td>
+</tr>
+<tr>
+<td>0x55</td>
+<td>0x4 / int</td>
+<td>Number of package generations - always 1 in ME games</td>
+</tr>
+<tr>
+<td>0x59</td>
+<td>0x4 / int</td>
+<td>Generation[0]: Number of exports that were in the package at compile time</td>
+</tr>
+<tr>
+<td>0x5D</td>
+<td>0x4 / int</td>
+<td>Generation[0]: Number of names that were in the package at compile time</td>
+</tr>
+<tr>
+<td>0x61</td>
+<td>0x4 / int</td>
+<td>Generation[0]: Number of objects under in this package at compile time (pre-cooked)</td>
+</tr>
+<tr>
+<td>0x65</td>
+<td>0x4 / int</td>
+<td>Engine version</td>
+</tr>
+<tr>
+<td>0x69</td>
+<td>0x4 / int</td>
+<td>CookedContent version</td>
+</tr>
+<tr>
+<td>0x6D</td>
+<td>0x4 / int</td>
+<td>Bio Build number</td>
+</tr>
+<tr>
+<td>0x71</td>
+<td>0x4 / int</td>
+<td>Bio Branch (ID?)</td>
+</tr>
+<tr>
+<td>0x75</td>
+<td>0x4 / int (compression type)</td>
+<td>Type of compression used in this package</td>
+</tr>
+<tr>
+<td>0x79</td>
+<td>0x4 / int</td>
+<td>Number of compressed chunks to follow - once decompressed, the value will be zero</td>
+</tr>
+<tr>
+<td>0x83</td>
+<td>variable</td>
+<td>List of compressed chunks. If none, skip directly to the next item</td>
+</tr>
+<tr>
+<td>After compressed chunks (ACC)</td>
+<td>0x4 / int</td>
+<td>Package source</td>
+</tr>
+<tr>
+<td>ACC + 0x4</td>
+<td>0x4 / int</td>
+<td>Number of additional packages to cook along with this one - only used in level master files</td>
+</tr>
+<tr>
+<td>ACC + 0x8</td>
+<td>list<!-- raw HTML omitted --></td>
+<td>List of unreal-style strings of packages this package also should cook</td>
+</tr>
+</tbody>
+</table>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

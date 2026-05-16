@@ -1,0 +1,272 @@
+﻿<html>
+
+<head>
+    <title> How to build the toolset from source - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-build-the-toolset-from-source"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How to build the toolset from source - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="How-to-build-the-toolset-from-source.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-build-the-toolset-from-source</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Sun, 15 Oct 2023 07:39:18 GMT</p></aside>
+        <article id="content">
+            <h1>How to build the toolset from source - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>Building the toolset from source code is very easy using Visual Studio. You don't have to be a programmer to know how to build the project from source. You might want to build the project from source to learn how the inside of the toolset works, to see if you can trigger an issue and give us a more detailed report of an issue, or to get access to the absolute latest features.</p>
+<h2><a href="#get-visual-studio-2022-and-net-70-sdk" aria-hidden="true" class="anchor" id="get-visual-studio-2022-and-net-70-sdk"></a>Get Visual Studio 2022 and .NET 7.0 SDK</h2>
+<p>You will need Visual Studio 2022 or newer to build the project. Older versions will not work. Community Edition is free and can be downloaded from <a href="https://visualstudio.microsoft.com/downloads/" rel="nofollow ugc">here</a>.</p>
+<p>You will also need the .NET 7.0 SDK. This will allow you to build the software. <a href="https://dotnet.microsoft.com/download/visual-studio-sdks" rel="nofollow ugc">You can download the developer pack from the SDK download page</a>. From this page you can also download and install .NET 7.0 Runtime, if you don't already have that installed.</p>
+<h2><a href="#install-visual-studio-2022" aria-hidden="true" class="anchor" id="install-visual-studio-2022"></a>Install Visual Studio 2022</h2>
+<p>Running the installer will allow you to choose several options. Ensure you select at least the C# .NET development and C++ development options.
+<img src="https://i.imgur.com/MDeabmW.png" alt="Installer UI" /></p>
+<p>You may also want to install the <em>GitHub Extension for Visual Studio</em>, which is really useful, especially if you want to contribute. You can find it on the <strong>Individual components</strong> page.
+<img src="https://i.imgur.com/tagKfOx.png" alt="Github VS" /></p>
+<p>Once you have installed Visual Studio, you may need a restart. Choose Dark theme when it asks.</p>
+<h2><a href="#open-project-in-visual-studio" aria-hidden="true" class="anchor" id="open-project-in-visual-studio"></a>Open project in Visual Studio</h2>
+<p>You are now ready to import the code and build the project. Go to the repository and go to <strong>Clone</strong>, and then select <strong>Open with Visual Studio</strong>.</p>
+<p><img src="https://i.imgur.com/22PiXqM.png" alt="How to open in VS" /></p>
+<p>Once Visual studio opens up, the Team Explorer panel will open. This panel is how you will fetch the latest code from within Visual Studio. In this panel, you will see a Clone button appear under Local Git Repositories.</p>
+<p><img src="https://i.imgur.com/Rm6PPa3.png" alt="Git repo" /></p>
+<p>Select where you want the project to be placed, and then click Clone. It will download the git repository to your system.</p>
+<p><img src="https://i.imgur.com/3vsDQOT.png" alt="Git Downloading" /></p>
+<p>Once the repository has downloaded, Visual Studio will open the directory for the project. You need to load the .sln file, which is the Solution file. The solution file contains all of the information about a set of projects. Before you do that, you will need to also download our submodules, which are our forks of other projects that we also use but keep separate so we can contribute our changes back to the original developers.</p>
+<h3><a href="#submodules-command-line" aria-hidden="true" class="anchor" id="submodules-command-line"></a>Submodules, command line</h3>
+<p>You will need to also install git onto your system to manage repository features we use that Visual Studio does not fully support (submodules). You can <a href="https://git-scm.com/download/win" rel="nofollow ugc">install git from here</a>. Use the default options during the installation, but make sure that git is added to the PATH.</p>
+<p>Open a command prompt and navigate to the project directory where you cloned Legendary Explorer, using the <code>cd</code> command to change directories. Once you are in the project directory, you need to issue the command <code>git submodule update --init</code>, which initializes and clones our submodules.</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/187599642-47d57a84-d95f-44b5-adca-24923c534a25.png" alt="Git command line" /></p>
+<h3><a href="#visual-studio" aria-hidden="true" class="anchor" id="visual-studio"></a>Visual Studio</h3>
+<p>Back in Visual Studio, Open up the LegendaryExplorer folder and double click LegendaryExplorer.sln.</p>
+<p><img src="https://i.imgur.com/3lWDVuw.png" alt="How to open" /></p>
+<p>The project will load. It may take some time.</p>
+<h2><a href="#set-project-to-debug-x64" aria-hidden="true" class="anchor" id="set-project-to-debug-x64"></a>Set project to Debug x64</h2>
+<p>Ensure the configuration of the project matches the below picture in the configuration selector.
+<img src="https://github.com/ME3Tweaks/LegendaryExplorer/assets/5533111/1e468b11-fa58-46f8-98fa-f0a47fb8220f" alt="image" /></p>
+<p>The different values change how the project builds.</p>
+<h3><a href="#toolset-configurations" aria-hidden="true" class="anchor" id="toolset-configurations"></a>Toolset Configurations</h3>
+<ul>
+<li><strong>Debug</strong>: Windows, Debug mode. This is how the toolset is developed and enables experiments and other basic debug features.</li>
+<li><strong>Release</strong>: Windows, Release mode. This is how the toolset is built for release. Experiments and other toolset debugging tools are disabled.</li>
+<li><strong>WinAzureRelease</strong>: Windows, Release mode, for Azure. This is how the toolset is built and tested on Microsoft Azure. It has a few extra methods to handle the limitations of Azure (such as not having a copy of the game). You will not want to use this.</li>
+</ul>
+<h3><a href="#processor-type" aria-hidden="true" class="anchor" id="processor-type"></a>Processor type</h3>
+<p><strong>x64</strong>: LegendaryExplorer + LegendaryExplorerCore will not properly work on any platform besides x64, as it depends on x64 native libraries. If the selection is not x64, change it to x64.</p>
+<h3><a href="#project-to-run" aria-hidden="true" class="anchor" id="project-to-run"></a>Project to run</h3>
+<p><strong>LegendaryExplorer</strong>: The LegendaryExplorer UI app. The other projects are supporting projects and can't actually be run by Visual Studio except for Hex Converter.</p>
+<h2><a href="#build-and-run-project" aria-hidden="true" class="anchor" id="build-and-run-project"></a>Build and run project</h2>
+<p>Select the Start button next to the project name at the top, and the project will build and run.</p>
+<p>While running within Visual Studio, exceptions may cause the program to pause. You can press Continue when this occurs. In non-visual studio run instances, the application will not pause.</p>
+<h2><a href="#getting-latest-code" aria-hidden="true" class="anchor" id="getting-latest-code"></a>Getting latest code</h2>
+<p>To get the latest code once you've built the project (and we commit further code), you will need to do a <strong>pull</strong>. Go to Git Changes and click pull, and our latest code changes will download into your local repository. When you run the app again, it will rebuild against the latest codebase.</p>
+<p><img src="https://i.imgur.com/Xf9u3fw.png" alt="" /></p>
+<p>Ensure you are on the Beta branch, or whatever branch you want to build against, some features are built on different branches. You can find them under the Branches dropdown, and then under remotes.</p>
+<p><img src="https://i.imgur.com/a0yFLyN.png" alt="" /></p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

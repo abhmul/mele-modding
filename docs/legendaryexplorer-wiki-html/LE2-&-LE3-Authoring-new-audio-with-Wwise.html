@@ -1,0 +1,303 @@
+﻿<html>
+
+<head>
+    <title> LE2 &#38; LE3: Authoring new audio with Wwise - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/LE2-%26-LE3:-Authoring-new-audio-with-Wwise"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LE2 &#38; LE3: Authoring new audio with Wwise - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="LE2-&-LE3-Authoring-new-audio-with-Wwise.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/LE2-%26-LE3:-Authoring-new-audio-with-Wwise</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Tue, 27 Dec 2022 00:18:58 GMT</p></aside>
+        <article id="content">
+            <h1>LE2 &#38; LE3: Authoring new audio with Wwise - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>THIS GUIDE IS A WORK IN PROGRESS AS WE DEVELOP AUDIO TOOLING IN LEGENDARY EXPLORER.</p>
+<p>This is intended as a basic guide on how to edit audio using the Wave Works Interactive Sound Engine, or Wwise for short. Currently this guide only works for streaming, non-localized audio. Localized audio requires additional setup both in Wwise and in Legendary Explorer that has not yet been done.</p>
+<p>This guide is for the following games:</p>
+<ul>
+<li>Mass Effect 2 (LE)</li>
+<li>Mass Effect 3 (LE)
+This guide will NOT work for Mass Effect 2 (OT - we don't have a version of Wwise for this) or Mass Effect 3 (OT - The version of Wwise we have is not the same so banks will not load).</li>
+</ul>
+<p>You will need the following tools:</p>
+<ul>
+<li>Wwise 2019.1.6117 - <a href="https://drive.google.com/file/d/1kWZ8q-nBnbIBci0N5WeugVRbpRSTo8rX/view?usp=sharing" rel="nofollow ugc">full</a> or <a href="https://drive.google.com/file/d/1k_5tAX2McY8pW-ujIDwHVsEmHHYgZTsW/view?usp=sharing" rel="nofollow ugc">mini</a> installation
+<ul>
+<li>Mini contains only the authoring tools</li>
+<li>Full contains authoring tools, offline documentation and code for automating Wwise (VS 2017)</li>
+</ul>
+</li>
+<li>Legendary Explorer <strong>Nightly</strong></li>
+</ul>
+<h2><a href="#preparing-for-wwise" aria-hidden="true" class="anchor" id="preparing-for-wwise"></a>Preparing for Wwise</h2>
+<p>This guide will show you how to use Wwise as part of the audio import pipeline. It will not be a tutorial on how to specifically use Wwise for desired effects and such.</p>
+<p>Once Wwise is installed, you will need to extract a template project to your WwiseProjects directory, which is located in your Documents folder. If you haven't run Wwise yet, this folder may not yet exist.</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/209589726-472d043c-ba94-4caf-b493-345b5db2e2d2.png" alt="image" /></p>
+<p>For authoring audio, you need to use the template projects, as they contain the same bus iformation that the compiled game uses. Without this, your audio will route to the master audio bus, and will play at full volume 100% of the time, regardless of the context or user settings. You should only need to have one template project, unless you go over the 200 sound clip limit of free Wwise, in which case you need to rename the template folder and make a new one.</p>
+<p>Download the templates below:</p>
+<ul>
+<li><a href="https://github.com/ME3Tweaks/LegendaryExplorer/files/10305068/LE2TemplateProject.zip" rel="nofollow ugc">LE2TemplateProject.zip</a></li>
+<li><a href="https://github.com/ME3Tweaks/LegendaryExplorer/files/10305069/LE3TemplateProject.zip" rel="nofollow ugc">LE3TemplateProject.zip</a></li>
+</ul>
+<p>Once the project has been extracted, you can run Wwise Launcher and it should find your project. These projects are game-specific as the audio buses used by each game are different, and are not cross-compatible.</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/209587575-d424c508-b005-4b55-ba89-8340af8383ff.png" alt="image" /></p>
+<p>For this tutorial we will be making new non-localized, streamed audio for LE3 - the process is identical for LE2. Open the LE3TemplateProject.</p>
+<p>We will be changing the title screen music for the game - for our tutorial we will use <a href="https://github.com/ME3Tweaks/LegendaryExplorer/files/10305070/anthemofrain.zip" rel="nofollow ugc">Anthem of Rain - Light &amp; Breeze</a>, which you can download here to follow along. <a href="https://freemusicarchive.org/music/anthem-of-rain/freedom/lights-and-breeze/" rel="nofollow ugc">This song is provided via Creative Commons license</a>. You can use whatever audio you want, but it needs to be in .wav format.</p>
+<h2><a href="#authoring-audio-in-wwise" aria-hidden="true" class="anchor" id="authoring-audio-in-wwise"></a>Authoring audio in Wwise</h2>
+<p>On initial opening, your Wwise window will look like the following:
+<img src="https://user-images.githubusercontent.com/2738836/209587874-5c2a3e10-ffaf-44e7-a2c0-139823fefcd6.png" alt="image" /></p>
+<h3><a href="#importing-audio-samples" aria-hidden="true" class="anchor" id="importing-audio-samples"></a>Importing audio samples</h3>
+<p>We need to add our audio sample first. Audio samples are placed under the Actor-Mixer hierarchy, in the Default Work Unit. You can create folders to help organize the project, but you must remember that there is a 200 sample limit for unregistered projects in Wwise.</p>
+<p>We import sound samples by right clicking on the default work unit and selecting 'Import audio files'.
+<img src="https://user-images.githubusercontent.com/2738836/209587992-dc085143-c17d-49d5-920f-f23e141bf772.png" alt="image" /></p>
+<p>Select 'Add files' and select your .wav file. We are adding non localized audio (Sound SFX).
+<img src="https://user-images.githubusercontent.com/2738836/209587966-21cd7101-519e-49ac-9195-2d5d0cc92e2f.png" alt="image" /></p>
+<p>Leaving all other options as default, we will now see our sample under the default work unit. If we click on it, we will see new options on the right hand side. We need to change these so the sample plays correctly.</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/209588061-6239db1d-237a-4875-a547-75e16e31342d.png" alt="image" /></p>
+<ul>
+<li>Voice Volume: Typically I've found that 0 is too loud, so I turn it down a bit. You will have to play around with for your specific sample. Make sure you take into account your current game-audio settings.</li>
+<li>Output Bus: What 'bus' plays the audio - e.g. is this affected by slowdown, location, etc. I used the NonSlowdown-Music, which is meant for music pieces.</li>
+<li>Loop: We want this track to loop when it finishes.</li>
+<li>Stream: We simply check the box to make it a streaming sample. If you forget to do this, LEX will throw an error when you try to import the bank. In future builds we will support non-streaming audio.</li>
+</ul>
+<h3><a href="#making-events" aria-hidden="true" class="anchor" id="making-events"></a>Making events</h3>
+<p>We now need to make Play and Stop events, which tell Wwise to play and stop the audio samples. Generating basic play and stop events is easy; right click the audio sample and do:</p>
+<ul>
+<li>New Event &gt; Play</li>
+<li>New Event &gt; Stop &gt; Stop</li>
+</ul>
+<p>This will make both Play and Stop events. It is good practice to make both so you can stop your audio as needed. You can see these new events in the Default Work Unit under the Events tab:</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/209588287-3d483539-f6af-4f82-b369-34fe5c66c4c4.png" alt="image" /></p>
+<h3><a href="#generating-the-bank" aria-hidden="true" class="anchor" id="generating-the-bank"></a>Generating the bank</h3>
+<p>Finally, we need to generate the bank. Go to the SoundBanks tab. We need to make a new SoundBank for our audio - remember, soundbanks should only contain relevant related audio - do not stuff everything in a single bank. Right click the Default Work Unit for SoundBanks and do <code>New Child &gt; SoundBank</code>. Double clicking on the newly-created child bank should pop up a new window where you can name your bank as well as add items to it.</p>
+<p>I suggest naming them in the format of <code>Wwise_MOD_[NAME]</code>, to follow the naming standard BioWare used, but to also make it obvious this is not vanilla audio. To add content to the bank, you must drag and drop it from the editor to the newly opened window. You need both the audio sample and the events.</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/209588469-d5b96bbc-7cf7-4968-bad1-9eb0ff1d0a65.png" alt="image" /></p>
+<p>In the above picture, I dragged the anthemofrain audio sample over, as well as the entire Default Work Unit of events, which will include all children. If you are organizing for multiple banks you should make sure you have subfolder or you will include irrelevant audio in your banks and AFCs.</p>
+<p>Now that we have prepared the bank, we need to generate it. Right click your bank and select <code>Generate Soundbank(s) for current platform</code>.
+<img src="https://user-images.githubusercontent.com/2738836/209588531-f5f22860-05aa-44a3-b720-8818ea979fad.png" alt="image" /></p>
+<p>You will see a results screen, and now your bank(s) have been generated.</p>
+<h2><a href="#importing-to-packages" aria-hidden="true" class="anchor" id="importing-to-packages"></a>Importing to packages</h2>
+<p><strong>NOTE: The tooling for audio import is very new and likely to change. These directions may fall out of date.</strong>
+DO NOT ATTEMPT TO DO THIS FOR LOCALIZED AUDIO AS THEY MUST RESIDE IN LOCALIZED AUDIO PACKAGES AND ARE REFERENCED VIA IMPORTS.</p>
+<p>Once your bank has been generated, we need to switch to Legendary Explorer to perform the import. Currently this is done in Package Editor, via an experiment at the bottom of the <code>Mgamerz</code> menu.</p>
+<p>Open your destination package file - for replacing the splash screen music, it is done via SFXGame.pcc, as that is where the original WwiseEvent is referenced. We need to import our generated bank - you can find it in the GeneratedSoundBanks folder of your template project. You select the generated .bnk file, and it will import the rest. Ignore the Init.bnk, we will not be using it for audio modding.</p>
+<p><img src="https://user-images.githubusercontent.com/2738836/209588865-afccf416-de2d-4c35-a993-bf077224b1d2.png" alt="image" /></p>
+<p>Once imported, you will see new exports were added (or updated if you are re-importing an updated bank):
+<img src="https://user-images.githubusercontent.com/2738836/209588883-db23a5bb-5a03-4393-82cd-be943276ff24.png" alt="image" /></p>
+<p>To edit the main menu, we must update the mapping for audio that the GUI system uses. This is stored in BioSFResources, specifically entry 103:
+<img src="https://user-images.githubusercontent.com/2738836/209588934-6582a3fa-032e-4965-b32a-3e4958a82968.png" alt="image" /></p>
+<p>Update the play and stop events to point to our new play and stop events:
+<img src="https://user-images.githubusercontent.com/2738836/209589041-07174b7f-400a-43ed-a6e2-044b2fe78d20.png" alt="image" /></p>
+<p>Once this is done, you can save the package. You should also be aware that upon import with LEX, a new AFC was created for your bank and placed next to the current open package - you must ensure you copy this bank file to your mod folder or it will not work in an end-user installation. The AFC will have the same name as the bank file, except with a .afc extension.</p>
+<p>Load up the game and check that the audio works. You should be able to check the audio properly stops by advancing to the main menu.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

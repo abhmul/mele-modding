@@ -1,0 +1,651 @@
+﻿<html>
+
+<head>
+    <title> Adding your outfit armour for Shepard as a new asset - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Adding your outfit armour for Shepard as a new asset - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Adding-your-outfit-armour-for-Shepard-as-a-new-asset.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Adding-your-outfit-armour-for-Shepard-as-a-new-asset</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Sat, 03 Jan 2026 15:45:46 GMT</p></aside>
+        <article id="content">
+            <h1>Adding your outfit armour for Shepard as a new asset - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <p>This tutorial is for creating your outfit/armour as a new asset for Shepard rather than a replacement.
+This is more compatible than replacements, currently so is a good way of making new outfits/armours for Shepard.</p>
+<div class="markdown-heading"><h1 class="heading-element">Preparation for creating your new asset for Shepard</h1><a aria-label="Permalink: Preparation for creating your new asset for Shepard" class="anchor" href="#preparation-for-creating-your-new-asset-for-shepard" id="user-content-preparation-for-creating-your-new-asset-for-shepard"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol>
+<li>You first want to create your DLC with the starter kit in ME3 Tweaks
+<ul>
+<li>For ME2OT/LE2 you want to create a BioGame.ini in your DLC folder</li>
+<li>For ME3OT/LE3 you want to unpack your DLC's coalesced file which will be named something like Default_DLC_MOD_YOURMODNAME.bin</li>
+</ul>
+</li>
+<li>You can follow this tutorial for <a href="How-to-make-your-LE2-Coal-Edits-into-the-more-compatible-DLC-Mods.html" rel="nofollow ugc">ME2OT/LE2</a> and this one for <a href="How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format.html" rel="nofollow ugc">ME3OT/LE3</a> on how to create your DLC folder as well as unpack Coalesced files.
+<ul>
+<li>Don't worry I will go into what our BioGame.ini/Default_DLC_MOD_YOURMODNAME.bin need to look like in this page as well</li>
+</ul>
+</li>
+<li>Have your mesh ready for import into a PCC. You can follow <a href="How-to-get-your-meshes-setup-for-import-into-a-PCC-(PSK-and-FBX-Format).html" rel="nofollow ugc">this tutorial</a> for getting your mesh setup for import</li>
+<li>Have your textures ready for import into the PCC too</li>
+</ol>
+<div class="markdown-heading"><h1 class="heading-element">Creating your new PCC and setting it up ready for your new mesh(es)</h1><a aria-label="Permalink: Creating your new PCC and setting it up ready for your new mesh(es)" class="anchor" href="#creating-your-new-pcc-and-setting-it-up-ready-for-your-new-meshes" id="user-content-creating-your-new-pcc-and-setting-it-up-ready-for-your-new-meshes"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol>
+<li>Open Lexplorer</li>
+<li>Click on Core Editors tab if it isn't already on it, then click on Package Editor</li>
+</ol>
+<img alt="2026-01-03_16h37_10" content-type-secured-asset="image/png" height="630" src="https://private-user-images.githubusercontent.com/63797836/531634338-03cc7473-2b2d-4d9b-87d7-8a037bd19529.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NjIsIm5iZiI6MTc3ODg5OTE2MiwicGF0aCI6Ii82Mzc5NzgzNi81MzE2MzQzMzgtMDNjYzc0NzMtMmIyZC00ZDliLTg3ZDctOGEwMzdiZDE5NTI5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkyMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQ1MGRlZDk1ZWI1ZWEzMGFiOTRjYWU3OGZhYzBmMTUyYjE3MmJiYWRjNmJkMWYwMDQ4NzZkZjk4MTgyNzY5NTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.yBUuuJiQvpWlsyTaGTMlAPjO-mAYxismhjGNcScqdP8" width="775">
+<p><em><a href="https://github.com/user-attachments/assets/03cc7473-2b2d-4d9b-87d7-8a037bd19529" rel="nofollow ugc">Figure 01</a></em></p>
+<ol start="3">
+<li>This is what it will look like once open. Except if you haven't used it before it won't show recently opened items (see Figure 02)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/WpujLu0.png" src="https://camo.githubusercontent.com/701475d7311e71bd17a1caaeebdaa602c8aa05e8b4d322eaac522b9ae773873d/68747470733a2f2f692e696d6775722e636f6d2f5770756a4c75302e706e67"></p>
+<p><em><a href="https://i.imgur.com/WpujLu0.png" rel="nofollow ugc">Figure 02</a></em></p>
+<ol start="4">
+<li>Now go to File and then Create new empty package (see Figure 03)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/Nx4p45D.png" src="https://camo.githubusercontent.com/d5277f2ef6b606722051cab68dcc96f7e805bf47393d01ec756faf0dc0283512/68747470733a2f2f692e696d6775722e636f6d2f4e7834703435442e706e67"></p>
+<p><em><a href="https://i.imgur.com/Nx4p45D.png" rel="nofollow ugc">Figure 03</a></em></p>
+<ol start="5">
+<li>Click on the drop down menu and choose the game you want to make the mod for and then click OK (see Figure 04)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/Jy6811y.png" src="https://camo.githubusercontent.com/6857337dab94ad4f07604f38536b1789ffefe5625ef13d6cd69d23f4e31efdaa/68747470733a2f2f692e696d6775722e636f6d2f4a7936383131792e706e67"></p>
+<p><em><a href="https://i.imgur.com/Jy6811y.png" rel="nofollow ugc">Figure 04</a></em></p>
+<ol start="6">
+<li>Name your PCC and click save (see Figure 05)
+<ul>
+<li>I follow the same naming conventions as the game so I go with BioG_HMF_N7Slayer_R.pcc</li>
+<li>BioG stands for BioGame</li>
+<li>HMF for Human Female</li>
+<li>N7Slayer is my name for what I am making</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/OepmObg.png" src="https://camo.githubusercontent.com/e876a1d8d561ac1cebd0b3017add6f2c12906476b54f3dda55eae215559a8dbd/68747470733a2f2f692e696d6775722e636f6d2f4f65706d4f62672e706e67"></p>
+<p><em><a href="https://i.imgur.com/OepmObg.png" rel="nofollow ugc">Figure 05</a></em></p>
+<ol start="7">
+<li>This is what your PCC should look like to begin with (see Figure 06)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/jcvWjM6.png" src="https://camo.githubusercontent.com/a9675740fc60f755be98ada17d403f30fd6efcf08538d7216078624d23f94297/68747470733a2f2f692e696d6775722e636f6d2f6a6376576a4d362e706e67"></p>
+<p><em><a href="https://i.imgur.com/jcvWjM6.png" rel="nofollow ugc">Figure 06</a></em></p>
+<ol start="8">
+<li>Now we want to open a new window of package editor (see Figure 07)</li>
+</ol>
+<img alt="2026-01-03_16h37_10" content-type-secured-asset="image/png" height="630" src="https://private-user-images.githubusercontent.com/63797836/531634338-03cc7473-2b2d-4d9b-87d7-8a037bd19529.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NjIsIm5iZiI6MTc3ODg5OTE2MiwicGF0aCI6Ii82Mzc5NzgzNi81MzE2MzQzMzgtMDNjYzc0NzMtMmIyZC00ZDliLTg3ZDctOGEwMzdiZDE5NTI5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkyMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQ1MGRlZDk1ZWI1ZWEzMGFiOTRjYWU3OGZhYzBmMTUyYjE3MmJiYWRjNmJkMWYwMDQ4NzZkZjk4MTgyNzY5NTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.yBUuuJiQvpWlsyTaGTMlAPjO-mAYxismhjGNcScqdP8" width="775">
+<p><em><a href="https://github.com/user-attachments/assets/03cc7473-2b2d-4d9b-87d7-8a037bd19529" rel="nofollow ugc">Figure 07</a></em></p>
+<ol start="9">
+<li>Now go to File and then Open (see Figure 08)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/C9AFgrg.png" src="https://camo.githubusercontent.com/a79d6d140547f74483ea848aeb7c0c2df0f23885dbabc29a0ef9048282956a52/68747470733a2f2f692e696d6775722e636f6d2f433941466772672e706e67"></p>
+<p><em><a href="https://i.imgur.com/C9AFgrg.png" rel="nofollow ugc">Figure 08</a></em></p>
+<ol start="10">
+<li>Now locate the PCC file you want to use to get a base for your mesh (see Figure 09)
+<ul>
+<li>But good base meshes depends on what the mesh is</li>
+<li>Even if making a team members outfit for Shepard it is always best to use one of the options below. As it can cause the mesh to not load if the base mesh you start with is a squads outfit. Not sure why. So to be safe always use a mesh below as a base.</li>
+<li>For casual BIOG_HMM_ARM_CTH_R.pcc / BIOG_HMF_ARM_CTH_R.pcc
+<ul>
+<li>some like using the N7 Dress as a base for casuals</li>
+</ul>
+</li>
+<li>For Armours BIOG_HMM_ARM_HVY_R.pcc / BIOG_HMM_ARM_SHP_R.pcc / BIOG_HMF_ARM_HVY_R.pcc / BIOG_HMF_ARM_SHP_R.pcc</li>
+<li>You can use any mesh as a base, best to compare what material works best for your mesh though
+a. So 1 locate the PCC, click on it so it appears in the bottom bar like 2 in Figure 09 and then click 3 Open</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/TyERClb.png" src="https://camo.githubusercontent.com/432d2113aeabceebf921b5669a2d88611dc333fd60426a935b8ba55d862a0308/68747470733a2f2f692e696d6775722e636f6d2f54794552436c622e706e67"></p>
+<p><em><a href="https://i.imgur.com/TyERClb.png" rel="nofollow ugc">Figure 09</a></em></p>
+<ol start="11">
+<li>Find the mesh in the vanilla PCC then click and drag it over to the first line in your new DLC PCC (see Figure 10)
+<ul>
+<li>Repeat dragging over material instance constants, textures until you have the amount your mesh needs</li>
+<li>Material instance constants can be from any PCC as long as you replace the textures with the ones for your mesh needs
+<ul>
+<li>If making optional recolours for Casuals remember you only need a new material instance constant + a new diffuse and or new normal/specular if those aren't 100% identical. And then use material override in the dlc Coalesced to apply the new textures to the mesh Explained later in the tutorial.</li>
+<li>The new colour/variation does not need a duplicate of the mesh + normal and spec if they are identical to your first version. Just point your new material instance constant to them.</li>
+<li>Alternatively for recolours you could ship them as MEM mods. Just remember to inform your users to install content mods first and textures last.</li>
+</ul>
+</li>
+<li>Textures from companions/npcs are best imported over to create it as a new texture this way texture mods won't replace both yours for Shepard and the companion the texture came from</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/widvuNx.png" src="https://camo.githubusercontent.com/5e6e077cff938ed503b24ada70a3f572cb78753729c8e9e59b9bfc3d65c88588/68747470733a2f2f692e696d6775722e636f6d2f77696476754e782e706e67"></p>
+<p><em><a href="https://i.imgur.com/widvuNx.png" rel="nofollow ugc">Figure 10</a></em></p>
+<ol start="12">
+<li>I personally use Clone all References as I found this was the best way for the materials also to be copied over without errors (see Figure 11)</li>
+</ol>
+<ul>
+<li>For LE2 it is best when needing the skin material for your outfit/armour to have it applied to both in blender and your pcc as the first material slot. Without doing this you will run into issues with skin not showing correctly (thank you rngdshep for working this out)</li>
+<li>For LE3 it doesn't matter which position your skin material is in</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/5W6J7s5.png" src="https://camo.githubusercontent.com/76a0cb02a91559729fc98a3c8f3d7d152525a01a3ad608d59c9a10632d8f3639/68747470733a2f2f692e696d6775722e636f6d2f3557364a3773352e706e67"></p>
+<p><em><a href="https://i.imgur.com/5W6J7s5.png" rel="nofollow ugc">Figure 11</a></em></p>
+<ol start="13">
+<li>Now let's focus on your DLC PCC we are making. Let's add a few new names for our textures, material instance constants and mesh via Tools &gt; Add Name *see Figure 12)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/cwq7oV5.png" src="https://camo.githubusercontent.com/520964c8b34d38f0024b3f8de1ca9a395e410f3303d9d9be7726aa3828b349eb/68747470733a2f2f692e696d6775722e636f6d2f637771376f56352e706e67"></p>
+<p><em><a href="https://i.imgur.com/cwq7oV5.png" rel="nofollow ugc">Figure 12</a></em></p>
+<ol start="14">
+<li>Type in your desired name then click OK (see Figure 13)
+<ul>
+<li>Repeat until you have the amount of names you need. For me it is 1 for the model, 3 for Materials and 9 for textures
+<ul>
+<li>HMF_SHP_SLYa_MDL</li>
+<li>HMF_SHP_SLYa_MAT1a, HMF_SHP_SLYa_MAT1b, HMF_SHP_SLYa_HGR_MAT</li>
+<li>HMF_SHP_SLYa_1a_Diff, HMF_SHP_SLYa_1a_Norm, HMF_SHP_SLYa_1a_Spec</li>
+<li>HMF_SHP_SLYa_1b_Diff, HMF_SHP_SLYa_1b_Norm, HMF_SHP_SLYa_1b_Spec</li>
+<li>HMF_SHP_SLYa_HGR_Diff, HMF_SHP_SLYa_HGR_Norm, HMF_SHP_SLYa_HGR_Spec</li>
+<li>SHPa</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/8VcP8h4.png" src="https://camo.githubusercontent.com/586f37051687d025bad0d77e1cb2cd3bcb8ff4e67407a0e676f9339ca084a071/68747470733a2f2f692e696d6775722e636f6d2f385663503868342e706e67"></p>
+<p><em><a href="https://i.imgur.com/8VcP8h4.png" rel="nofollow ugc">Figure 13</a></em></p>
+<ol start="15">
+<li>Now to update the names on our assets (see Figure 14)
+<ul>
+<li>First click on what you want to change the name on</li>
+<li>Second go to Object Name and either type the name in or find it in the drop down menu</li>
+<li>Third click Save all Changes</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/NqAbUPd.png" src="https://camo.githubusercontent.com/b1c2543be81319d0fb563aaa0b3fa1443c2798c520775e52d0566e44b0828d97/68747470733a2f2f692e696d6775722e636f6d2f4e7141625550642e706e67"></p>
+<p><em><a href="https://i.imgur.com/NqAbUPd.png" rel="nofollow ugc">Figure 14</a></em></p>
+<ol start="16">
+<li>Now right click on the mesh and click Open Meshplorer (see Figure 15)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/hGky91N.png" src="https://camo.githubusercontent.com/36ff4207172c6e349997e4987eb57b5f58b843b02a065c866bd0300a298c2d09/68747470733a2f2f692e696d6775722e636f6d2f68476b7939314e2e706e67"></p>
+<p><em><a href="https://i.imgur.com/hGky91N.png" rel="nofollow ugc">Figure 15</a></em></p>
+<ol start="17">
+<li>Right click on the mesh in Meshplorer and then one of the replaces (see Figure 16)</li>
+</ol>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="**- For ME2OT/LE2 use Replace single LOD from UDK**"><pre class="notranslate"><code>**- For ME2OT/LE2 use Replace single LOD from UDK**
+</code></pre></div>
+</blockquote>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="**- For ME3OT/LE3 use Replace Mesh from UDK**"><pre class="notranslate"><code>**- For ME3OT/LE3 use Replace Mesh from UDK**
+</code></pre></div>
+</blockquote>
+<p><img alt="" data-canonical-src="https://i.imgur.com/WytYV23.png" src="https://camo.githubusercontent.com/5fd4c99a99c3bb5c8c4ce94d511ae30227f08d2991785c0b9b877b1d49a90959/68747470733a2f2f692e696d6775722e636f6d2f577974595632332e706e67"></p>
+<p><em><a href="https://i.imgur.com/WytYV23.png" rel="nofollow ugc">Figure 16</a></em></p>
+<ol start="18">
+<li>Locate the UPK you made (see Figure 17)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/YMlaoAH.png" src="https://camo.githubusercontent.com/09053e8699cbba636fdab16549dd73a46b82aaad77fca6e520aa4e9ec0feff0a/68747470733a2f2f692e696d6775722e636f6d2f594d6c616f41482e706e67"></p>
+<p><em><a href="https://i.imgur.com/YMlaoAH.png" rel="nofollow ugc">Figure 17</a></em></p>
+<p><strong>Quick FBX Information</strong> - Skip to Step 19 if you are importing PSK</p>
+<ul>
+<li>In your PCC you may run into Yaw issues on import if you made your UPK with an FBX these are fixable don't worry. The yaw issue will look like this (see FBX Figure 01)</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/63v2H1i.png" src="https://camo.githubusercontent.com/1635c3421773264fcc79dba1c4091560fb1599600365fae9b1fb2841f07a00cb/68747470733a2f2f692e696d6775722e636f6d2f363376324831692e706e67"></p>
+<p><em><a href="https://i.imgur.com/63v2H1i.png" rel="nofollow ugc">FBX Figure 01</a></em></p>
+<ul>
+<li>To fix Yaw issues, open your package in Package editor once you've saved your mesh in meshplorer</li>
+<li>Either by right clicking the mesh and go to package editor (see FBX Figure 04)</li>
+<li>Or opening package editor by the normal means</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/qQhFIe3.png" src="https://camo.githubusercontent.com/c5a2c11e676241bd1eb092193ea6dac4009b28c563f060c38137b1d3346399fd/68747470733a2f2f692e696d6775722e636f6d2f715168464965332e706e67"></p>
+<p><em><a href="https://i.imgur.com/qQhFIe3.png" rel="nofollow ugc">FBX Figure 02</a></em></p>
+<ul>
+<li>Now go to Binary Interpreter with your mesh selected and click Parse Binary (see FBX Figure 03)</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/q3mwKrv.png" src="https://camo.githubusercontent.com/70c341cb2d7b327a75c1a4d03fa926d831c2edb76d461406a54369208ba25157/68747470733a2f2f692e696d6775722e636f6d2f71336d774b72762e706e67"></p>
+<p><em><a href="https://i.imgur.com/q3mwKrv.png" rel="nofollow ugc">FBX Figure 03</a></em></p>
+<ul>
+<li>Find the section that says Rotation Origin (see FBX Figure 04)</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/VG3eWWB.png" src="https://camo.githubusercontent.com/4e48a29fa3525d814cc071450a49cde97e203be17ae057317593d3e6cc106c0c/68747470733a2f2f692e696d6775722e636f6d2f564733655757422e706e67"></p>
+<p><em><a href="https://i.imgur.com/VG3eWWB.png" rel="nofollow ugc">FBX Figure 04</a></em></p>
+<ul>
+<li>In the highlighted area change the non 00 values to 00 (see FBX Figure 05)</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/VG3eWWB.png" src="https://camo.githubusercontent.com/4e48a29fa3525d814cc071450a49cde97e203be17ae057317593d3e6cc106c0c/68747470733a2f2f692e696d6775722e636f6d2f564733655757422e706e67"></p>
+<p><em><a href="https://i.imgur.com/VG3eWWB.png" rel="nofollow ugc">FBX Figure 05</a></em></p>
+<ul>
+<li>Once all values are 00 in the yellow area Save Hex Changes, parse binary again just to confirm under Rotation Origin that Yaw is now 0 (see FBX Figure 06)</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/vTMM2Nc.png" src="https://camo.githubusercontent.com/d1440e20c20933a47d5a34e7dbc8051cefceba1a985a924bbcad5861aa3dbd47/68747470733a2f2f692e696d6775722e636f6d2f76544d4d324e632e706e67"></p>
+<p><em><a href="https://i.imgur.com/vTMM2Nc.png" rel="nofollow ugc">FBX Figure 06</a></em></p>
+<p>Now you are ready to move on to step 19</p>
+<ol start="19">
+<li>This happens when the mesh you imported over doesn't have enough Materials applied as you need (see Figure 18)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/lgYEqGb.png" src="https://camo.githubusercontent.com/485780d5002956c6658a7900205b42661c4d9c83fbb2115422df0e6ae580d435/68747470733a2f2f692e696d6775722e636f6d2f6c6759457147622e706e67"></p>
+<p><em><a href="https://i.imgur.com/lgYEqGb.png" rel="nofollow ugc">Figure 18</a></em></p>
+<ol start="20">
+<li>To fix this lets click on the Material (1) then click on Add Array Element (2) (see Figure 19)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/UL76N3M.png" src="https://camo.githubusercontent.com/b8c85b7a3bc076a06d40e6adf3141e2ea9e71e67f606572bbefc96299d13f240/68747470733a2f2f692e696d6775722e636f6d2f554c37364e334d2e706e67"></p>
+<p><em><a href="https://i.imgur.com/UL76N3M.png" rel="nofollow ugc">Figure 19</a></em></p>
+<ol start="21">
+<li>Now a button will appear called Set click that to apply the additional Material slots (see Figure 20)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/nxf4tZ8.png" src="https://camo.githubusercontent.com/cacb68ef0185dab5afb45cdd6d796bbe357fbe7dc27657df675cb8c9c3c276fd/68747470733a2f2f692e696d6775722e636f6d2f6e786634745a382e706e67"></p>
+<p><em><a href="https://i.imgur.com/nxf4tZ8.png" rel="nofollow ugc">Figure 20</a></em></p>
+<ol start="22">
+<li>Now to assign our Materials we need to look at our new PCC in Package Editor at the same time as Meshplorer (see Figure 21)
+<ul>
+<li>Look at the number next to our other materials. In the example it is 856</li>
+<li>Click on one of the blank (null) material slots in Meshplorer</li>
+<li>Type in the number from the material in the PCC so 856</li>
+<li>Click Set</li>
+<li>Repeat for other needed materials</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/bJ8PkFF.png" src="https://camo.githubusercontent.com/89a0f28e8523b6c5aae897b53e881813c9a01c794232daddcee656aec987490f/68747470733a2f2f692e696d6775722e636f6d2f624a38506b46462e706e67"></p>
+<p><em><a href="https://i.imgur.com/bJ8PkFF.png" rel="nofollow ugc">Figure 21</a></em></p>
+<ol start="23">
+<li>Now as you can see all the mesh parts are now showing. Press CTRL + Shift + S to save what you've done (see Figure 22)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/VHz3ujv.png" src="https://camo.githubusercontent.com/f938304b9b48c39eaf78c1bf70332e472260b96028c251aa5e1ad3cf17a27999/68747470733a2f2f692e696d6775722e636f6d2f56487a33756a762e706e67"></p>
+<p><em><a href="https://i.imgur.com/VHz3ujv.png" rel="nofollow ugc">Figure 22</a></em></p>
+<ol start="24">
+<li>Now lets go back to our DLC PCC we are making, and start importing our textures. If you leave the Meshplorer open it will update with the textures as you go (see Figure 23)
+<ul>
+<li>(1) Click on your texture in the package editor</li>
+<li>(2) Click on the Texture tab</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/rmpl8vc.png" src="https://camo.githubusercontent.com/9d05376209774e9272e2f448e4428d660bc46c0ed26ec3914a87414ea473875e/68747470733a2f2f692e696d6775722e636f6d2f726d706c3876632e706e67"></p>
+<p><em><a href="https://i.imgur.com/rmpl8vc.png" rel="nofollow ugc">Figure 23</a></em></p>
+<ol start="25">
+<li>Now click on CharTextures (1) under Texture Cache and select Create new TFC (2) (see Figure 24)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/eJmqsyL.png" src="https://camo.githubusercontent.com/6110de43b2537cd48e1ceae67b883270a82314cd18d4115878ec1604c42832b8/68747470733a2f2f692e696d6775722e636f6d2f654a6d7173794c2e706e67"></p>
+<p><em><a href="https://i.imgur.com/eJmqsyL.png" rel="nofollow ugc">Figure 24</a></em></p>
+<ol start="26">
+<li>Now click on Replace from File (see Figure 25)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/20JP2EY.png" src="https://camo.githubusercontent.com/4a9c2538d2c647d78b8564d3b4348f8cdb68f6aaa9126e7dd12775a177957b83/68747470733a2f2f692e696d6775722e636f6d2f32304a503245592e706e67"></p>
+<p><em><a href="https://i.imgur.com/20JP2EY.png" rel="nofollow ugc">Figure 25</a></em></p>
+<ol start="27">
+<li>Locate your texture, click it then click open (see Figure 26)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/wsHTc3T.png" src="https://camo.githubusercontent.com/921956cdd6a0035c522fca2d8de10ad91242bcefa276a3149fbfbab179fe7cf8/68747470733a2f2f692e696d6775722e636f6d2f777348546333542e706e67"></p>
+<p><em><a href="https://i.imgur.com/wsHTc3T.png" rel="nofollow ugc">Figure 26</a></em></p>
+<ol start="28">
+<li>Leave what it auto puts into the name (1) as in order to work it needs to match your DLC name and then click OK (2) (see Figure 27)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/4PfQy0G.png" src="https://camo.githubusercontent.com/30280064d97130a2525d297f118d6267a4502bd3071a5fde83b69acee52a2076/68747470733a2f2f692e696d6775722e636f6d2f345066517930472e706e67"></p>
+<p><em><a href="https://i.imgur.com/4PfQy0G.png" rel="nofollow ugc">Figure 27</a></em></p>
+<ol start="29">
+<li>Now on our next texture instead of select Create new TFC under CharTextures (1) we select our new tfc so for me it is Textures_DLC_MOD_PadmesAdditions.tfc (see Figure 28)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/khgVop6.png" src="https://camo.githubusercontent.com/6b2bde02705197d4827673c23774be10fda6e641922918ce123f0d98979db458/68747470733a2f2f692e696d6775722e636f6d2f6b6867566f70362e706e67"></p>
+<p><em><a href="https://i.imgur.com/khgVop6.png" rel="nofollow ugc">Figure 28</a></em></p>
+<ol start="30">
+<li>Repeat step 26 + 27 of clicking Replace from File and locating your texture and clicking open until you have them all done</li>
+<li>Now select your model (1) and in the first tab Interpreter (2) and open up the (3) LODInfo as so (see Figure 29)
+<ul>
+<li>Open up bEnableShadowCasting: Bool array (4) and TriangleSorting: Enum array (5)</li>
+<li>for ME2/LE2 you should only see bEnableShadowCasting: Bool array</li>
+<li>Click on (A) Item 0: True then (B) Add Array Element (there needs to be same amount as Materials)</li>
+<li>For ME3OT/LE3 Click on (C) Item 0: TRISORT_None then (B) Add Array Element (there needs to be same amount as Materials)</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/ytFQXkc.png" src="https://camo.githubusercontent.com/7cd4cc7d5cc9d8e361fcc77b512fedce9c6b674029057b863e4db72ad82b8932/68747470733a2f2f692e696d6775722e636f6d2f79744651586b632e706e67"></p>
+<p><em><a href="https://i.imgur.com/ytFQXkc.png" rel="nofollow ugc">Figure 29</a></em></p>
+<ol start="32">
+<li>For the Item 0: False click on them (1) then switch it to (2) True and click (3) Set (see Figure 30)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/D0fyPJb.png" src="https://camo.githubusercontent.com/61ca291ce9873ea2a7d44fec3839f639fa5a7a2ac1fd8989bd4f4f01a608a6cc/68747470733a2f2f692e696d6775722e636f6d2f44306679504a622e706e67"></p>
+<p><em><a href="https://i.imgur.com/D0fyPJb.png" rel="nofollow ugc">Figure 30</a></em></p>
+<ol start="33">
+<li>For the (1) Item 0: None (ME3OT/LE3) click on the drop down menu that says (2) None click (3) Item 0: TRISORT_None then click (4) Set (see Figure 31)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/Hfd3gK7.png" src="https://camo.githubusercontent.com/7ef840bb730d33b56aec67db7d688dd593b796c0e65a382feda2d7c410a27e7f/68747470733a2f2f692e696d6775722e636f6d2f48666433674b372e706e67"></p>
+<p><em><a href="https://i.imgur.com/Hfd3gK7.png" rel="nofollow ugc">Figure 31</a></em></p>
+<ol start="34">
+<li>Press Ctrl + Shift + S to save then close your package if you mesh isn't refreshed and reopen the package to see them applied (see Figure 32)</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/mXHRlxA.png" src="https://camo.githubusercontent.com/90f9e203946e6bb3857e08d51a59d2a390c554419562c4e91bf8088c3ab580cb/68747470733a2f2f692e696d6775722e636f6d2f6d5848526c78412e706e67"></p>
+<p><em><a href="https://i.imgur.com/mXHRlxA.png" rel="nofollow ugc">Figure 32</a></em></p>
+<ol start="35">
+<li>Congratulations your PCC is now finished</li>
+</ol>
+<div class="markdown-heading"><h1 class="heading-element">Editing your BioGame.ini for ME2OT/LE2</h1><a aria-label="Permalink: Editing your BioGame.ini for ME2OT/LE2" class="anchor" href="#editing-your-biogameini-for-me2otle2" id="user-content-editing-your-biogameini-for-me2otle2"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This part of the tutorial will be repeating a few things from this tutorial for <a href="How-to-make-your-LE2-Coal-Edits-into-the-more-compatible-DLC-Mods.html" rel="nofollow ugc">ME2OT/LE2</a> and this one for <a href="How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format.html" rel="nofollow ugc">ME3OT/LE3</a>
+So this presumes you know roughly what I am talking about and already have set up a BioGame.ini in your DLC folder that we will now edit:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[SFXGame.SFXPawn_Player]
+ +FullBodyAppearances=(ID=9000,Type=CustomizableType_Torso,Mesh=(Male=&quot;BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL&quot;,
+Female=&quot;BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL&quot;
+,bHasBreather=False,bHideHead=False,bHideHair=False)
+,GameEffects=(&quot;SFXGame.SFXGameEffect_Gear_N7Torso&quot;),PlotFlag=-1)"><pre class="notranslate"><code>[SFXGame.SFXPawn_Player]
+ +FullBodyAppearances=(ID=9000,Type=CustomizableType_Torso,Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",
+Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"
+,bHasBreather=False,bHideHead=False,bHideHair=False)
+,GameEffects=("SFXGame.SFXGameEffect_Gear_N7Torso"),PlotFlag=-1)
+</code></pre></div>
+<ul>
+<li>Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"</li>
+<li>This bit is broken down to the name of your (1) PCC then the name of their (2) link (folder) then the name of the (3) model (see Figure 33)</li>
+<li>Though most naming conventions work to be on the safe side I follow the same naming conventions the game uses
+<ul>
+<li>for example for the middle piece "SLYa" I've noticed all meshes seem to use 4 letters, 3 Capital letters and 1 lower case.</li>
+</ul>
+</li>
+<li>bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice</li>
+<li>PlotFlag=-1 means it is automatically in the locker</li>
+<li>PlotFlag=66 means it is automatically in the locker for Female Shepards only
+<ul>
+<li>so if making an outfit just for a female Shepard use 66 to have it auto unlocked to the locker</li>
+</ul>
+</li>
+<li>PlotFlag=26000 means it is automatically in the locker for Male Shepards only
+<ul>
+<li>so if making an outfit just for a male Shepard use 26000 to have it auto unlocked to the locker</li>
+</ul>
+</li>
+<li>Make sure each new outfit/armour is on a new line</li>
+<li>ID=9000 this was a random number I chose but for each new outfit line it must be unique
+<ul>
+<li>So to be on safe side anything greater than 220 this is due to the LE2 mod EGM using the ID's below this.</li>
+</ul>
+</li>
+</ul>
+<p><img alt="" data-canonical-src="https://i.imgur.com/GjKCe9V.png" src="https://camo.githubusercontent.com/b2ce7a4f5519eb604dba1eccf0a2418e4a22b00c2e6f10a6df91098bb5b5e40e/68747470733a2f2f692e696d6775722e636f6d2f476a4b436539562e706e67"></p>
+<p><em><a href="https://i.imgur.com/GjKCe9V.png" rel="nofollow ugc">Figure 33</a></em></p>
+<ol start="2">
+<li>This would then be for adding it to casual</li>
+</ol>
+<blockquote>
+<p>[SFXGame.SFXPawn_Player]
++CasualAppearances=(Mesh=(ID=9000,Type=CustomizableType_Torso,Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL",bHasBreather=False,bHideHead=False,bHideHair=False),PlotFlag=-1)</p>
+</blockquote>
+<ul>
+<li>In vanilla the ID and type is usually after the mesh section, however some have found adding it to the front stops it from not showing in the locker</li>
+</ul>
+<ol start="3">
+<li>If wanting to add a material swap, say you make a duplicate material of your mesh but your diffuse is another colour you want to add as an option.</li>
+</ol>
+<blockquote>
+<p>+CasualAppearances=(Mesh=(ID=9000,Type=CustomizableType_Torso,Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",MaleMaterialOverride="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MAT_1a",Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL",FemaleMaterialOverride="biog_hmf_arm_cth_r.CTHa.HMF_ARM_CTHa_MAT_1a",bHasBreather=False,bHideHead=False,bHideHair=False),PlotFlag=-1)</p>
+</blockquote>
+<ol start="4">
+<li>And then for adding it to both:</li>
+</ol>
+<blockquote>
+<p>[SFXGame.SFXPawn_Player]
++FullBodyAppearances=(ID=9000,Type=CustomizableType_Torso,,Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL",bHasBreather=False,bHideHead=False,bHideHair=False),GameEffects=("SFXGame.SFXGameEffect_Gear_N7Torso"),PlotFlag=-1)
++CasualAppearances=(ID=9001,Type=CustomizableType_Torso,Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL",Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL",bHasBreather=False,bHideHead=False,bHideHair=False),PlotFlag=-1)</p>
+</blockquote>
+<ul>
+<li>For FullBody/Torso the material line does not work. The new material needs to be added directly to a copy of the mesh in the PCC and added as an extra option</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">Editing your BioGame.xml for ME3OT/LE3</h1><a aria-label="Permalink: Editing your BioGame.xml for ME3OT/LE3" class="anchor" href="#editing-your-biogamexml-for-me3otle3" id="user-content-editing-your-biogamexml-for-me3otle3"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This part of the tutorial will be repeating a few things from the linked tutorials at the beginning of this one.
+So this presumes you know what I am talking about and already have set up a BioGame.xml in your unpacked Default_DLC_MOD_YOURMODNAME.bin</p>
+<ol>
+<li>This is an example for ME3OT/LE3 (see Figure 34)
+<ul>
+<li>Female="BioG_HMF_N7Slayer_R.SLYa.HMF_SHP_SLYa_MDL"</li>
+<li>This bit is broken down to the name of your (1) PCC then the name of their (2) link then the name of the (3) model (see Figure 33)</li>
+<li>bHasBreather=True,bHideHead=True,bHideHair=True = This means it hides the head and hair and also applies the radio like effect to Sheps voice</li>
+<li>PlotFlag=-1 means it is automatically in the locker</li>
+<li>PlotFlag=17662 means it is automatically in the locker for Female Shepards only
+<ul>
+<li>so if making an outfit just for a female Shepard use 17772 to have it auto unlocked to the locker</li>
+</ul>
+</li>
+<li>PlotFlag=26000 means it is automatically in the locker for Male Shepards only
+<ul>
+<li>so if making an outfit just for a male Shepard use 26000 to have it auto unlocked to the locker</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://i.imgur.com/yePH3rP.png" src="https://camo.githubusercontent.com/a874fe9e5bd73f5df285aa713efd079a285ebb86a818526a45e4e35eee4e3f6d/68747470733a2f2f692e696d6775722e636f6d2f796550483372502e706e67"></p>
+<p><em><a href="https://i.imgur.com/yePH3rP.png" rel="nofollow ugc">Figure 34</a></em></p>
+<div class="markdown-heading"><h1 class="heading-element">Editing your BioGame.xml for your outfit to show on the Prologue Scene on Earth</h1><a aria-label="Permalink: Editing your BioGame.xml for your outfit to show on the Prologue Scene on Earth" class="anchor" href="#editing-your-biogamexml-for-your-outfit-to-show-on-the-prologue-scene-on-earth" id="user-content-editing-your-biogamexml-for-your-outfit-to-show-on-the-prologue-scene-on-earth"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Thank you to munchyfly for suggesting the type 4 and type 3 as sadly type 0 didn't work for this</p>
+<p>In your BioGame.xml add the vanilla lines for the prologue outfit (CHTi)</p>
+<blockquote>
+<p>(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",MaleMaterialOverride="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_CLN_MAT_1a",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL",FemaleMaterialOverride="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MAT_1a"),Id=4,PlotFlag=-1,Type=CustomizableType_Torso)
+(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",MaleMaterialOverride="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_DMG_MAT_2a",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL",FemaleMaterialOverride="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MAT_2a"),Id=5,PlotFlag=21752,Type=CustomizableType_Torso)</p>
+</blockquote>
+<ul>
+<li>Changing the Type 2 to Type 4 to remove these lines, sadly Type 0 doesn't work so we first have to remove the lines then add our new lines</li>
+</ul>
+<blockquote>
+<p>(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL"),Id=4,PlotFlag=-1,Type=CustomizableType_Torso)
+(Mesh=(Male="BIOG_HMM_ARM_CTH_R.CTHi.HMM_ARM_CTHi_MDL",Female="biog_hmf_arm_cth_r.CTHi.HMF_ARM_CTHi_MDL"),Id=5,PlotFlag=21752,Type=CustomizableType_Torso)</p>
+</blockquote>
+<ul>
+<li>This example is still showing the vanilla mesh, so you just need to copy the section from your casual/armour</li>
+<li>So for my Jacob armour it would be adding these to each Type 3 line over the vanilla mesh Male="BioG_HMM_JACb_R.JACb.HMM_ARM_JACb_MDL",Female="BioG_HMF_JACb_R.JACb.HMF_ARM_JACb_MDL"</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">Finishing your Mod</h1><a aria-label="Permalink: Finishing your Mod" class="anchor" href="#finishing-your-mod" id="user-content-finishing-your-mod"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>You can now follow the end of this tutorial for <a href="How-to-make-your-LE2-Coal-Edits-into-the-more-compatible-DLC-Mods.html" rel="nofollow ugc">ME2OT/LE2</a> and this one for <a href="How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format.html" rel="nofollow ugc">ME3OT/LE3</a> on how to test your mod and pack it ready for upload to nexusmods.</p>
+<p>I hope the tutorial was helpful</p>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

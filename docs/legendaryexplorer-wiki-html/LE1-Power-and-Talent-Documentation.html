@@ -1,0 +1,1227 @@
+﻿<html>
+
+<head>
+    <title> LE1 Power and Talent Documentation - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/LE1-Power-and-Talent-Documentation"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LE1 Power and Talent Documentation - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="LE1-Power-and-Talent-Documentation.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/LE1-Power-and-Talent-Documentation</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Sun, 10 Nov 2024 21:55:52 GMT</p></aside>
+        <article id="content">
+            <h1>LE1 Power and Talent Documentation - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <p>With the release of LE1 Talent and Power Overhaul, it seemed prudent to
+provide an in-depth reference document outlining precisely how it was
+accomplished. This is not a tutorial itself but is designed to
+complement existing Legendary Explorer (LEX) tutorials.</p>
+<div class="markdown-heading"><h1 class="heading-element">Background</h1><a aria-label="Permalink: Background" class="anchor" href="#background" id="user-content-background"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>In LE2 and LE3, class powers can be customized to one’s desire, and
+custom classes can be created from existing powers with relative ease.
+DropTheSquid’s Bonus Bonus Powers makes this even easier by giving the
+player the ability to do this within the game itself. Even new powers
+can feasibly be created. In fact, Tajfun403 has successfully ported
+combat rolls and biotic dashes from LE3 to LE2 utilizing LEX tools. A
+quick glance at the contents of the <code>CookedPCConsole</code> folder of LE2
+and LE3 can provide a starting point to understand how this was
+accomplished. Individual files for each character class can be seen,
+each containing stats and scripts linked to powers usable by that class.
+For example, the file <code>SFXCharacterClass_Adept</code> will contain all power
+scripts in addition to an object that contains references to all
+abilities usable by that class, listed in the order they appear on the
+squad screen. In contrast, LE1's <code>CookedPCConsole</code> lacks player class
+files, instead featuring a single <code>SFXGameContent_Powers</code> file
+containing only power scripts, with no visible stats or objects that
+could feasibly be used to assign powers to a character.</p>
+<p>This is because information detailing classes and powers is stored
+differently in LE1. During the development of the original Mass Effect,
+Bioware used Unreal Engine 3 before it was fully developed. As a result,
+they fell back on familiar design habits from their in-house engines,
+such as storing large amounts of data in two-dimensional arrays (2DAs).
+These 2DAs resemble spreadsheets and are viewable in Legendary Explorer.
+Existing tutorials on the LEX wiki cover 2DA modification, but the
+actual structure and interconnectivity of these objects can seem quite
+complex. To demystify the system, the functionality and connectivity
+should be mapped starting with the location of all relevant 2DAs. These
+are stored in <code>Engine.pcc</code> within LE1’s <code>CookedPCConsole</code> folder.</p>
+<div class="markdown-heading"><h1 class="heading-element">Class and Talent 2DA System</h1><a aria-label="Permalink: Class and Talent 2DA System" class="anchor" href="#class-and-talent-2da-system" id="user-content-class-and-talent-2da-system"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The important 2DA objects are:</p>
+<ul>
+<li>
+<p><code>Characters_Character</code></p>
+</li>
+<li>
+<p><code>Classes_BaseClass</code></p>
+</li>
+<li>
+<p><code>Classes_ClassTalents</code></p>
+</li>
+<li>
+<p><code>Classes_ClassSpecializations</code></p>
+</li>
+<li>
+<p><code>Talent_TalentEffectLevels</code></p>
+</li>
+<li>
+<p><code>GameProperty_GameProperties</code></p>
+</li>
+<li>
+<p><code>GameProperty_GameEffects</code></p>
+</li>
+<li>
+<p><code>Talent_BonusTalents</code></p>
+</li>
+<li>
+<p><code>Talent_TalentGUI</code></p>
+</li>
+<li>
+<p><code>Powers_Powers</code></p>
+</li>
+<li>
+<p><code>Template_Template</code></p>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element"><code>Characters_Character</code></h2><a aria-label="Permalink: Characters_Character" class="anchor" href="#characters_character" id="user-content-characters_character"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 1" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727170-c49d43e4-518a-4127-a0ba-5fd62b461d0d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjcxNzAtYzQ5ZDQzZTQtNTE4YS00MTI3LWEwYmEtNWZkNjJiNDYxZDBkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJmZmE2OGRkNjM3ZDg3MWQyNTcyMmFjY2U3ZDIzOGNmNzdhOTQ1MGE4ZmJiMWYzNTgxYTU4Mjc3NzZhNTM0MmImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.hoBGITht3delnUZ3hdnh0Tk-gCp7_6Hz3RmgIxh4iqI"></p>
+<p><strong>Figure 1</strong></p>
+
+<p>The <code>Characters_Character</code> 2DA contains labels corresponding to
+squadmates and player classes, with a <code>BaseClassID</code> column used to
+assign classes to characters (e.g., Vanguard is 5, Adept is 2). (Figure
+1). The <code>SuperSoldier</code> class is a test class that contains all talents
+for development purposes.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Classes_BaseClass</code></h2><a aria-label="Permalink: Classes_BaseClass" class="anchor" href="#classes_baseclass" id="user-content-classes_baseclass"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 2" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727212-61dc7a92-3f49-42d0-8db2-30b4b0731441.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjcyMTItNjFkYzdhOTItM2Y0OS00MmQwLThkYjItMzBiNGIwNzMxNDQxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWVhNTlkMjJlMTJkMzIzODllN2I4ZmRiODJmMjNhN2Y5N2E1N2ViZWM1YjRjNWJjMzg4OGY3OWNiMGU4OWYwNGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.WYW5g9BZCoCxJKvSNwWgY2guuRm7Fn71QbkB3vYt378"></p>
+<p><strong>Figure 2</strong></p>
+
+<p>The <code>Classes_BaseClass</code> 2DA defines information visible in-game in the
+Squad and Squad Select screens (Figure 2).</p>
+<p>The <code>IsHuman</code> label could be better thought of as <code>IsPlayer</code> and can
+be seen marked for all player classes.</p>
+<p>The <code>DisplayName</code> field contains a string reference (stringref) that
+specifies the class name shown during character creation and in the
+upper left corner of the Squad Screen, below the character's name.</p>
+<p>The <code>DisplayDescription</code> field provides a description of the class at
+the bottom of the screen during class selection in character creation.</p>
+<p>The next three columns indicate the class strengths, with the numerical
+values corresponding to the strength bars displayed at the bottom of the
+screen when selecting the squad before departing the Normandy. The last
+three columns are vestigial and not visible to players during gameplay.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Classes_ClassTalents</code></h2><a aria-label="Permalink: Classes_ClassTalents" class="anchor" href="#classes_classtalents" id="user-content-classes_classtalents"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 3" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727226-de536fd8-cac3-4844-9964-348f97b69941.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjcyMjYtZGU1MzZmZDgtY2FjMy00ODQ0LTk5NjQtMzQ4Zjk3YjY5OTQxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWViYTU1ZWIwNmU3OGQyZDZiOTFjNmNlNTk1ZGU2MTFlMzEyOGJhNzA2MTcyNDYwNDFkMGM4NTBkNmQ4OWMzMGMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Bh5d6If-HfH2MeVJuy7T--kHAflUDn0sIBbrtWspv48"></p>
+<p><strong>Figure 3</strong></p>
+
+<p>Figure 3 shows a small excerpt of the <code>Classes_ClassTalent</code> 2DA that
+corresponds to the Soldier class. The <code>BaseClassID</code> column can be seen
+to match the <code>BaseClassID</code> in the <code>Characters_Character</code> 2DA. The
+following column, <code>TalentID</code> will be explained further in subsequent
+sections.</p>
+<p>The <code>MaxRank</code> column indicates the maximum number of ranks available
+for each talent, with most entries set to 12, corresponding to the
+talents upgradeable on the Squad screen.</p>
+<p>The <code>LevelOffset</code> column specifies the level the character must be
+before that talent become available. All rows with positive
+<code>LevelOffset</code>s also include a prerequisite. These prerequisites can be
+seen in the <code>PrereqTalent0</code> column. The <code>PrereqRank0</code> column
+specifies how many ranks of that prerequisite are needed before the
+locked talent is available. Rows with negative <code>LevelOffset</code>s have no
+prerequisite talent, with -1 representing a standard amount of ranks
+available at Level 1 (with the amount confined by the <code>PrereqRank0</code>
+column of the corresponding locked talent. So, talent 0 will not have 4
+ranks fully available until level 2, when talent 15 can be unlocked),
+and -12 indicating immediate availability of all ranks at Level 1.</p>
+<p>The <code>LevelsPerRank</code> column denotes the level progression per rank,
+which is one level per rank for all talents.</p>
+<p><code>StartingRank</code> shows the number of ranks filled in when a character of
+this class is spawned.</p>
+<p>The <code>VisualOrder</code> column determines the display order on the talent
+screen, with lower numbers appearing at the top and higher numbers at
+the bottom. To demonstrate this, compare the non-zero numbers with the
+squad screen for the Soldier class in-game. The <code>TalentID</code> values
+correspond to the talents visible in the game. Talents without a
+<code>VisualOrder</code> will be explained later.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Classes_ClassSpecializations</code></h2><a aria-label="Permalink: Classes_ClassSpecializations" class="anchor" href="#classes_classspecializations" id="user-content-classes_classspecializations"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 4" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727243-7785e0ce-e4ee-4738-aad7-aba696867c5c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjcyNDMtNzc4NWUwY2UtZTRlZS00NzM4LWFhZDctYWJhNjk2ODY3YzVjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTk0ZjZkNTgyNGRjOGI4ZWI1MDkyZWMxMjQ0MTg0YjFhMmE1NDFkYjY2MTgyOTU2NWU3MDg4NTY0OWVjYTQ4YWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.xBIHTeTF1jWMJ45Keo20ZW1sfuXG_angiTRkVOQi5pE"></p>
+<p><strong>Figure 4</strong></p>
+
+<p><code>Classes_ClassSpecialization</code> also contains the <code>BaseClassID</code> column
+as seen in other 2DAs (Figure 4). The first two rows have a
+<code>BaseClassID</code> of 0 and thus correspond to the Soldier class.</p>
+<p>The <code>TalentID</code> column from <code>Classes_ClassTalents</code> can be
+cross-referenced with the <code>ReplaceTalentID</code> in
+<code>Classes_ClassSpecialization</code>.</p>
+<p>The <code>BonusID</code> adjacent to that column indicates the talent
+specialization that will be used to replace the corresponding passive
+talent on the Squad screen after the completion of the side mission on
+Luna.</p>
+<p>Similar to the <code>Classes_BaseClass</code> 2DA, the <code>DisplayName</code> and
+<code>DisplayDescription</code> columns contain stringrefs for the names and
+descriptions of the Specialization Talents, such as <code>Shock Trooper</code> or
+<code>Commando</code>, which are displayed on the Squad screen for those talents.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Talent_TalentEffectLevels</code></h2><a aria-label="Permalink: Talent_TalentEffectLevels" class="anchor" href="#talent_talenteffectlevels" id="user-content-talent_talenteffectlevels"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><strong>A:</strong></p>
+<p><img alt="Figure 5a" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727258-ee24f8d6-537f-48b9-9755-85f013f06db4.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjcyNTgtZWUyNGY4ZDYtNTM3Zi00OGI5LTk3NTUtODVmMDEzZjA2ZGI0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWYyNmMxNTQ0YzJlZmE2NGM1MmEzZTAyZmVjYjdkOWE5YjA2ZDNmMzk3Yzk2YzdiZjIzMzZlZjYxNzg5Mjg4NTAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.fMh8IHWX_gCjXqGsCGat7hyIJRFZAdeOYkfp6f8gxeU"></p>
+<p><strong>B:</strong></p>
+<p><img alt="Figure 5b" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727279-d0a47f4b-8760-4b88-a420-0be1dbd96e6d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjcyNzktZDBhNDdmNGItODc2MC00Yjg4LWE0MjAtMGJlMWRiZDk2ZTZkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWYxYzJmODE5ZjdmODlhNjliZDBmYWNjNzY5ZDM0NDFmZWQwMzYyM2VhNzdkNTAzZjI2NmRkZDE1MWQ2ZTQxZGQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.MqUlkPql3RocWMEGPNWOsQLUWP_JoHy-AWsWWDMPk2Y"></p>
+<p><strong>Figure 5</strong></p>
+
+<p><code>Talent_TalentEffectLevels</code> introduces new headers, including
+<code>GameProperty</code> and <code>GameEffect</code>, along with their corresponding
+<code>Label</code> (Figure 5). There are 12 columns representing each rank of a
+talent. These values can be understood better by comparing them to the
+rank descriptions on the squad screen.</p>
+<p>For example, the first talent, 0 (Pistols), is displayed in Figure 5a.
+At level 3, Marksman is unlocked, as indicated by the
+<code>GE_LWMarksman_Enable</code> row being set to 1. This signifies that the
+power is ready for use and can be added to the power wheel, though an
+additional condition for GUI visibility is needed and will be explained
+later. The <code>GE_LWMarksman_MaxDriftRed</code> and
+<code>GE_LWMarksman_MinDriftRed</code> values are both 0.4 at rank 3. According
+to the description, which states “Boosts accuracy by 60%”, this value is
+logical, as a 40% reduction in drift corresponds to a 60% increase in
+accuracy. Other values are self-explanatory. “Kickback” is labeled as
+“Accuracy Cost” in the player-visible description, representing the
+degree to which weapon accuracy is reduced after using the specific
+power associated with this talent.</p>
+<p>Returning to the idea of talents without a <code>VisualOrder</code> seen in the
+<code>Class_ClassTalents</code> 2DA, one such talent is displayed in Figure 5b.
+The <code>Talent_Label</code> of this talent indicates it is a <code>Setup</code> talent,
+which described its intended function. This talent activates various
+game effects that enhance the Soldier class's abilities, such as
+automatically applying the capability to wear light and medium armor.
+The <code>PowerGive</code> <code>GameEffect</code>s in this talent add specific powers to
+the power wheel, including Immunity, Shield Boost, Overkill
+(Suppression), Carnage, Adrenaline Burst, Marksman, and Assassination
+(Critical), once these powers are enabled in their respective
+progressions.</p>
+<p>Additionally, this talent grants access to the First Aid skill, which is
+available to all player classes. It can be used by squadmates when
+health is low but is not enabled by default, thus giving the player
+complete control over medi-gel reserves. Weapon proficiencies can also
+be seen within this talent. In LE1, all classes are proficient with
+every weapon. In OT1, proficiency improved with the corresponding
+talent, explaining why the sniper rifle scope would sway like Shepard
+had just slammed a six pack of Smirnoff and is trying to remember which
+way is the floor and which is the ceiling until approximately eight
+ranks in the talent had been unlocked.</p>
+<div class="markdown-heading"><h2 class="heading-element">
+<code>GameProperty_GameProperties</code> and <code>GameProperty_GameEffects</code>
+</h2><a aria-label="Permalink: GameProperty_GameProperties and GameProperty_GameEffects" class="anchor" href="#gameproperty_gameproperties-and-gameproperty_gameeffects" id="user-content-gameproperty_gameproperties-and-gameproperty_gameeffects"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><strong>A:</strong></p>
+<p><img alt="Figure 6a" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727328-e17a8368-a0bf-4565-8e0c-d1dd39ac1132.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjczMjgtZTE3YTgzNjgtYTBiZi00NTY1LThlMGMtZDFkZDM5YWMxMTMyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWJhYzJjYTU5NzY4OTdjNmRmMzY0YTZiZDE3YWExYmRkMjMzMTg2ZDdhNzUzNzNhNWEyNzM3ZjVhMTE2ZWZmNmMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.p5zkf27Dzsch4-U6i5-l-3RX4g-xcUWcDXQ2BE9MeQY"></p>
+<p><strong>B:</strong></p>
+<p><img alt="Figure 6b" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727341-cc960141-d797-4b00-93ca-c6caf9e9b6fb.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjczNDEtY2M5NjAxNDEtZDc5Ny00YjAwLTkzY2EtYzZjYWY5ZTliNmZiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNhZmU4MDE0ZTBlMGU4ZjUzNzViMTljNDZlYWM0Y2E2YzdjMGRlMmIxZDVkZTFmNzliZTQzNzQ1NzU1ZTc3NmEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.qrLA05830QGcqZSinSY_JMgRlrDBu3DIsGJcQsOliM0"></p>
+<p><strong>Figure 6</strong></p>
+
+<p>Figure 6b displays an excerpt of the <code>GameProperty_GameEffects</code> 2DA
+that contains the game effects for the <code>Throw</code> talent, identified as
+talent 49 in the <code>Talent_TalentEffectsLevel</code> 2DA. In
+<code>Talent_TalentEffectsLevel</code>, the <code>GameEffect</code> column contains values
+that correspond to the row labels of <code>GameProperty_GameEffects</code>.
+Similarly, the <code>GameEffect_Label</code> column of
+<code>Talent_TalentEffectsLevel</code> corresponds to the <code>Label</code> column of
+<code>GameProperty_GameEffects</code>.</p>
+<p>The <code>Class</code> column specifies the type of game effect, with certain
+game effect classes labeled with variable types like <code>float</code> or
+<code>bool</code>. The class names that include the word <code>parameter</code> vary from
+talent to talent and are used to store information unique to that power.
+For example, Throw imparts force and damage on a target, so these custom
+parameters are included. Thus, the power can pull that information from
+the effects levels 2DA.</p>
+<p>The <code>csid</code> column is consistently marked as 1, and while it is
+required, it does not affect anything in-game.</p>
+<p>Subsequent columns are paired as <code>property</code> and <code>value</code>. A game
+effect can be viewed as an object with four variables:
+<code>m_attributename</code>, <code>m_powername</code>, <code>m_aspect</code>, and <code>m_modifier</code>.
+<code>m_attributename</code> denotes the specific attribute controlled by the
+game effect. For instance, the second row has a value of
+<code>m_CastingTime</code> for its <code>m_attributename</code>, which means this
+attribute controls the base casting time for a power. The
+<code>m_powername</code> property indicates which row in the <code>Powers_Powers</code>
+2DA should be referenced for that specific power, such as <code>TK_Throw</code>,
+which will be explained further later.</p>
+<p>The <code>m_aspect</code> property specifies whether the values in the <code>LevelX</code>
+columns of the <code>Talent_TalentEffectsLevel</code> 2DA are base values or
+modifiers. The <code>m_modifier</code> column remains empty for base values but
+is present for modifiers, identifying the modifier type as a <code>sum</code>,
+<code>float</code>, or <code>layer</code>.</p>
+<p>A <code>sum</code> modifier adds its value to the base value, a <code>float</code> acts as
+a percentage increase, and a <code>layer</code> reduces a base value by a
+percentage. For example, if a power deals <code>m_Damage</code> of 20 points with
+a float modifier of 0.5, the actual damage becomes 30 points, which is
+displayed in-game as “Increases damage of X power by 50%”.</p>
+<p>Conversely, a layer modifier is a float value that is directly
+multiplied by the base value, resulting in an overall reduction, e.g., a
+<code>m_CooldownTime</code> of 45 can have a layer modifier of 0.9, which would
+reduce the base value by 10% to 40.5 points.</p>
+<p>Modifier game effects are named similarly to their base counterparts,
+but with <code>\_S</code>, <code>\_F</code>, or <code>\_L</code> suffixes. These typically are not
+contained within the talent that unlocks the power but are instead used
+within passive talents such as “Nemesis”.</p>
+<p>Resistance modifiers may seem counterintuitive, often appearing as a
+<code>layer</code> modifier that implies a reduction in resistance. Instead, this
+reduces the damage values applied to the character. For instance, taking
+ranks in Combat Armor will cause incoming damage to be multiplied by the
+damage resistance game effect, thus reducing the actual damage taken.</p>
+<p>Game Properties can be conceptualized as a container of Game Effects.
+For example, the Throw ability has a Game Property of 17, or
+<code>GP_TKThrowCoreGFX</code> (Figure 6a), which contains Game Effects 53-64 as
+seen in the <code>Talent_TalentEffectLevels</code> 2DA. Three types of game
+properties are defined in the third column of
+<code>GameProperty_GameProperties </code> (Figure 6a). For talents that include
+powers, the relevant types are <code>GPT_Static</code> and <code>GPT_Instant</code>, where
+<code>GPT</code> stands for “Game Property Timer”.</p>
+<p>In this context, <code>static</code> refers to a property that is continuously
+applied without a time limit and is not a one-time occurrence. This can
+be observed in the Property and Value sets on the right-hand side of the
+table, where the property <code>m_bTicked</code> is set to 0, indicating
+persistence without a time limit.</p>
+<p>Statistics for powers are stored in static game properties, as seen in
+the <code>Talent_TalentEffectsLevel</code> 2DA, where all stats for Throw are
+stored in <code>GP_TKThrowCoreGFX</code>, a static game property. Each talent
+containing a power includes a static <code>Core</code> game property.</p>
+<p>Modifiers are typically placed in a separate static game property that
+specifies the modifier's function. For example, a game effect that
+increases the <code>m_Force</code> of Throw would be stored in
+<code>GP_TKThrow_ForceInc</code>.</p>
+<p>Every power has an associated <code>PowerGive</code> Game Property, which is a
+<code>GPT_Instant</code> Game Property. This type means it is executed once,
+typically when a character is spawned, adding the power to the power
+wheel. In the case of NPCs, this addition makes the ability available
+for AI utilization.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Powers_Powers</code></h2><a aria-label="Permalink: Powers_Powers" class="anchor" href="#powers_powers" id="user-content-powers_powers"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 7" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727359-0212cd6c-f855-4c1e-a139-83427ac60d5c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjczNTktMDIxMmNkNmMtZjg1NS00YzFlLWExMzktODM0MjdhYzYwZDVjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTMzMWE2NzU5YWY2ZWVjMTBkNWMwMzRhYTVlN2M1MTVlZDhjZGJiODBkY2Q2MDBiMTJlNjI4MWZhYjk3Zjk1ZmYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.P2-KL3QlKnmNNvjKXc4221WTrMCTvFQZEXlj8u7gjSE"></p>
+<p><strong>Figure 7</strong></p>
+
+<p><code>Powers_Powers</code> controls the visual and functional elements that are
+executed when a power is activated. The power <code>TK_Throw</code> is shown in
+Figure 7 as an example (one line of the table is displayed in five parts
+for ease of illustration). The <code>Label</code> column with the power name
+corresponds to the <code>m_powername</code> value in the
+<code>GameProperty_GameEffects</code> 2DA.</p>
+<p>The <code>DisplayName</code> column contains the stringref of the power name,
+which is generally unused in-game. Following this, the <code>Description</code>
+column shows what appears when hovering over a power in the power wheel.
+The power name is displayed in bold, with the rest of the description
+appearing beneath it, formatted by the game based upon line breaks
+within the stringref.</p>
+<p>The <code>Type</code> column defines the type of power, which can be <code>Target</code>,
+<code>Party</code>, <code>MELEE</code>, or <code>Cylinder</code>. <code>Target</code> powers are typically
+hitscan and activate where the player is pointing. <code>Party</code> powers
+generally apply buffs or debuffs to the caster or the caster’s squad.
+<code>MELEE</code> powers operate within melee range. <code>Cylinder</code> powers are
+projectiles.</p>
+<p>The <code>Effect</code> column specifies the effect type of the power, such as
+<code>ATTACK</code>, <code>Disable</code>, <code>DEFENSE</code>, <code>Heal</code>, <code>BUFF</code>, <code>Suicide</code>,
+or <code>Death</code>. <code>ATTACK</code> applies the power to the targeted area,
+<code>Disable</code> applies a debuff, <code>DEFENSE</code> restricts incoming damage, and
+<code>Heal</code> restores health. <code>BUFF</code> enhances the caster’s stats or alters
+weapon firing modes. <code>Suicide</code> causes the caster to die upon casting,
+while <code>Death</code> triggers the power when the caster dies.</p>
+<p>The <code>Icon</code> column displays what appears in the power wheel when the
+power is available, with Throw’s icon being 25 (Figure 7).
+<code>ImpactText</code> displays text over the target’s health bar when hit,
+typically left blank but can be used to add words like “In Stasis” or
+“Hacked” for specific powers. The <code>RequiredWeapon</code> column ensures the
+icon appears only if the corresponding weapon is equipped, for instance,
+cycling between Marksman, Overkill, Carnage, and Assassination based on
+the weapon.</p>
+<p>The <code>Anim</code> column specifies an instance path to an animation object
+which is triggered whenever the power is activated. The optional
+<code>CoverAnim</code> column plays a different animation when the player is in
+cover, useful for powers cast without breaking cover. It should be noted
+that animations can be freely ported between games. The animation’s rate
+is directly influenced by the <code>CastingTime</code> parameter seen in Figure
+6b. Longer casting times result in the animation playing out more slowly
+than faster casting times.</p>
+<p>The <code>VFXAppearance</code> column determines the visual effect applied when
+the power is cast. <code>NoiseRelease</code> and <code>NoiseImpact</code> indicate whether
+a sound effect plays when the power is cast or impacts the target (it is
+unclear whether this value actually affects anything in-game. Typically
+sounds are controlled directly by VFX). <code>ImpactShape</code> is primarily
+used for melee powers, defining the effect area in front of the caster.
+The next four columns are vestigial and unused in the vanilla game.</p>
+<p><code>CasterCanMove</code> indicates whether the character’s movement is disabled
+during casting. <code>AimType</code> can be either <code>CameraTrace</code> or
+<code>SelectedTarget</code>, determining whether the power hits the selected
+target or where the camera is pointing. A <code>CameraTrace</code> power can be
+fired over the shoulder of a <code>SelectedTarget</code> without hitting them.
+<code>RequiredResource</code> specifies if a resource is depleted upon using the
+power, such as medi-gel or omni-gel for First Aid or Mako repairs,
+respectively. <code>HUDType</code> determines whether the player or squadmate can
+see and cast the power from the power wheel.</p>
+<p>The script column refers to the specific Unrealscript class controlling
+the power’s action upon casting. Lastly, the parameters columns match
+various listed parameters in the <code>GameProperty_GameEffects</code> 2DA and
+can be directly accessed from an Unrealscript function.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Talent_BonusTalents</code></h2><a aria-label="Permalink: Talent_BonusTalents" class="anchor" href="#talent_bonustalents" id="user-content-talent_bonustalents"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 8" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727373-a86cbab8-4805-480b-85a6-acac43fcc392.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjczNzMtYTg2Y2JhYjgtNDgwNS00ODBiLTg1YTYtYWNhYzQzZmNjMzkyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJjNTNkZGRjMDM4OTBiOTg3ZDc2OTQ3NzY3ZTc1MWZiZTZlM2RlN2I1NzBkNGRmNmYzYjFhMDk0ZmIzM2JhYWEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.eNHLqVcc8b3EwR7WDKawjNJKPnWUJX0M9gaQr1oAQuE"></p>
+<p><strong>Figure 8</strong></p>
+
+<p><code>Talent_BonusTalents</code> is utilized when a bonus talent is selected at
+the character creation screen and serves as the counterpart to the
+<code>Classes_ClassSpecialization</code> 2DA. The replacement passive talent is
+routed through this 2DA using one of the first 11 rows to substitute the
+original passive class talent (Figure 8).</p>
+<p>The rest of the rows correspond to a specific bonus talent. Each bonus
+talent is associated with two rows. The first row is a talent that
+provides the <code>PowerGive</code> effect, enabling the player to use the power.
+The second row represents the talent itself to be added to the list. The
+<code>VisualOrder</code> is set to 85, indicating that the talent should be
+inserted into the class talent list between talents with <code>VisualOrder</code>
+values of 80 and 90.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Talent_TalentGUI</code></h2><a aria-label="Permalink: Talent_TalentGUI" class="anchor" href="#talent_talentgui" id="user-content-talent_talentgui"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 9" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727380-886c4e0b-894a-46b5-9419-c1eb1b87b90a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjczODAtODg2YzRlMGItODk0YS00NmI1LTk0MTktYzFlYjFiODdiOTBhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTViMTliOGU0YjdhODY3NjE1MDQzYWFmYWI0ZGNmZDI5Y2NkNjhhZTQ4YjRiOGYxNDUxMDc3YjhjZDIwOGY0NGImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.fa3puJHMov46lxUq6_mSfb291gCrz5QUh2CnVb9DLj8"></p>
+<p><strong>Figure 9</strong></p>
+
+<p>The <code>Talent_TalentGUI</code> 2DA contains the interface for the Squad
+screen, with each row corresponding to a specific talent listed by row
+numbers. The <code>DisplayName</code> labels each talent row on the Squad screen,
+while the <code>DisplayDescription</code> appears in the box below when the
+player hovers over the talent name. The <code>UnlockName</code> and
+<code>UnlockBlurb</code> columns provide notifications such as <code>Unlock X</code> and
+<code>X unlocked</code> when a talent with a prerequisite is unlocked. Icons
+follow the same rules as those in the <code>Powers_Powers</code> 2DA. The
+<code>NameX</code> and <code>UnlockBlurbX</code> columns are used for the pop-up window
+which appears when a power is unlocked. The <code>DescriptionX</code> boxes
+contain stringrefs that display the text in the box below when hovering
+over that talent rank.</p>
+<div class="markdown-heading"><h2 class="heading-element"><code>Template_Template</code></h2><a aria-label="Permalink: Template_Template" class="anchor" href="#template_template" id="user-content-template_template"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727441-e69c00d2-09ac-4e57-8795-e33c43761ace.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc0NDEtZTY5YzAwZDItMDlhYy00ZTU3LTg3OTUtZTMzYzQzNzYxYWNlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWVmZDRmZTkwMWYxMmEwMWRhZjkwNDJiN2FjYzQxMGIzMWIxMmQ1YWZjMjYzNGM1YzlhOGJlNzc1YTRhNzA4MzcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.HpTpGxGx22k6S6Zftjqu0dIxrEX02Q82oY4a6OrT0po" width="480">
+<p><strong>Figure 10</strong></p>
+
+<p>The last 2DA is <code>Template_Template</code> located in the package export
+<code>BIOG_2DA_LevelUp_X</code> (Figure 10). This governs which auto level up
+tables are assigned to which class. Examining Figure 10, the
+<code>BaseClassID</code> is once again present; however, the most important
+element of this 2DA is the row label. Which row each class is located
+within governs which <code>Template</code> is used when calculating talent ranks
+during auto level up. An excerpt of the Soldier Auto Level Up table,
+<code>Template_10</code>, is displayed in Figure 11.</p>
+
+<img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727482-b6c5f592-d83a-4bdd-8837-c0d76520feb0.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc0ODItYjZjNWY1OTItZDgzYS00YmRkLTg4MzctYzBkNzY1MjBmZWIwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWJjOWNiYjgzNmE3ODRiYTg1ZTc5MjNhMDNlNTY2MjNhYWRjNGUwNzZkZTc2ZWRkZmUxY2YyNWMxMzM0NTM4OGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.5aDRh4wgSzXrUPDhqo3sJhIBm5qaao8j2p_MnrWRBc0" width="180">
+<p><strong>Figure 11</strong></p>
+
+<p>This may be the least intuitive 2DA of the system. There are only two
+columns present, <code>TalentID</code> and <code>Rank</code>. There are 60 levels possible
+in the game, but only 48 rows in the table. Additionally, each row
+contains only one talent, and choosing auto level up on the Squad screen
+assigns talent ranks to multiple talents.</p>
+<p>The logic that governs assignment of talent ranks per level is native
+but can be gleaned by comparing each table to what occurs whenever an
+auto level up is performed in-game.</p>
+<p>For Classic Levels 1-5, each level unlocks three talent points to be
+assigned to ranks. Soldiers begin with a rank assigned in Assault Rifles
+(7) and Combat Armor (30). Pressing the auto level up button assigns one
+rank to Assault Rifles (7), one to Combat Armor (30), and one to Assault
+Training (35). This repeats for levels 2 and 3. At level 4, suddenly,
+one rank is assigned to Assault Rifles (7), and two ranks are assigned
+to the passive Soldier Talent. This reveals the logic undergirding the
+table.</p>
+<p>When auto level up is pressed, the game locates the first row of the 2DA
+and ascertains if the number of ranks listed in the <code>Rank</code> column have
+been assigned to the talent listed in the <code>TalentID</code> column. If the
+number is less than what is listed in that cell, it assigns one rank to
+the talent if one or more ranks have previously been taken in the
+talent, and two ranks if no ranks have yet been assigned to the talent.
+It then moves on to the next row and repeats this process.</p>
+<p>Using this knowledge, an auto level up table for a custom class can be
+created. The easiest method is to mirror an extant table with the list
+of updated talents for the custom class.</p>
+<div class="markdown-heading"><h1 class="heading-element">Unrealscript Components</h1><a aria-label="Permalink: Unrealscript Components" class="anchor" href="#unrealscript-components" id="user-content-unrealscript-components"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 12a" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727502-8452bdd0-7741-4687-bbc7-aad891607811.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc1MDItODQ1MmJkZDAtNzc0MS00Njg3LWJiYzctYWFkODkxNjA3ODExLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTdmNWIzYzY3MGIwZjRlNmJiY2Q2ZTUxOWIyMTMwMWU1NmMzYzlmZDRhOGI1N2VjMGZhOWM3YjY2ZTU3ZDZlZjAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.U-sM4jfJLtHZvIlUV8hj1vMHtB2-wUlX1wRLqTffGfs">
+<br>
+<img alt="Figure 12b" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727507-33d3f4ea-0db9-490d-8b27-a803fdabcd28.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc1MDctMzNkM2Y0ZWEtMGRiOS00OTBkLThiMjctYTgwM2ZkYWJjZDI4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTViM2U0Njk3NWE3MjVjNGI3Y2IxNjNmNzI0NmZkOGI2ZGQxMTQ0YTJkMTI4ZTZjN2M1ZjM1MzQxMjE1OTc2ZjYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.dfAezb7cZ2TXLsdk4TYb1SH6Iy45WnJkWfJME-LnBOs"></p>
+<p><strong>Figure 12</strong></p>
+
+<p>With the network of 2DAs mapped, it is now possible to move forward into
+the Unrealscript components that govern power function. Reference
+materials are available for the construction and syntax of UnrealScript
+classes, functions, and variables, as well as for understanding how LEX
+interprets the bytecode it generates. Although there are minor
+differences between LEXscript and Unrealscript, the term “Unrealscript”
+will be used going forward to represent LEXscript. Further details on
+the differences of the two languages are available in the Legendary
+Explorer documentation on GitHub.</p>
+<p>To begin, the <code>BioPower</code> and <code>BioPowerScript</code> classes will need to
+be explored. It should be noted that within the <code>BioPower</code> class, all
+functions except one are marked as “native” and lack an executable
+script body. This indicates that these functions are implemented in C++
+and compiled directly into the executable file. Reverse-engineering
+these functions is a complex process, involving assembly code that would
+need to be deobfuscated to approximate the original source code. With an
+understanding of that code, modification is possible with ASI mods;
+however, this requires both a well-rounded knowledge of C++ and of the
+offsets of the native functions within the executable. Both are likely
+beyond the knowledge of the average modder, so these will have to remain
+an obstacle to work around.</p>
+<p>Figure 12 is an image of the instance variables where information from
+the 2DA tables is stored within the <code>BioPower</code> class. There is one
+non-native function (not shown) that allows access to the parameters
+listed within the <code>Powers_Powers</code> 2DA. For modification or creation of
+powers, no adjustments to this class should be necessary. In fact, any
+modification to a native class is strongly discouraged. Any disruption
+of the visible compilation chain will create a disconnect with the
+compiled C++ code that backs the class, which could result in
+instability and game crashes.</p>
+
+<p><img alt="Figure 13" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727662-1c81e0de-c050-4257-b6e4-a363ec3004f5.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc2NjItMWM4MWUwZGUtYzA1MC00MjU3LWI2ZTQtYTM2M2VjMzAwNGY1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTZlMjIzZjk3N2ExMjY5YjVmNGFjY2ZmYmViZjljMjkyYjY2YjM4NzU2Mjg3MzhhOWYxYzAxYTY4MTEwMWYxMWYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.JtRHx-_1BGi9Wob8gI_5EXStpWzF1OqgjV40DPe_ce4"></p>
+<p><strong>Figure 13</strong></p>
+
+<p>The ubiquity of the <code>BioComplexFloatStructAttribute</code> <code>enum</code> is
+immediately noticeable. The<code> enum</code>'s structure is shown in Figure 13.</p>
+<p>Although the <code>enum</code> may appear complex, only two variables are
+significant: <code>m_Current</code> and <code>m_Base</code>. <code>m_Base</code> represents the
+value specified by the rows in the <code>Talent_TalentEffectLevels</code> 2DA for
+the talent. <code>m_Current</code> denotes the value after modifiers have been
+applied and is the value used in-game.</p>
+
+<p><img alt="Figure 14" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727682-c41f36e6-2c88-41b9-98f0-7bb36f194677.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc2ODItYzQxZjM2ZTYtMmM4OC00MWI5LTk4ZjAtN2JiMzZmMTk0Njc3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTVjZDM5MmMyNDlkZGNjOTI1YWVhYzkwMmRlZTVkZDgxMWI1ZDBlYzdmMzEwYThlODk2MzE4ZmUzMDA3MWRlNjQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-0rgPC0fAwQ44dZE3BTIQESLGnsfRHkEDTKhc9z42hk"></p>
+<p><strong>Figure 14</strong></p>
+
+<p>In the <code>BioPowerScript</code> class, three functions are labeled as
+“native”. The first two are primarily handled by the game, while the
+third is a utility function that returns a ground location when provided
+with a vector position in the level (Figure 14). The <code>AdjustCooldown</code>
+function appears to be vestigial and does not return any useful
+information. The remaining functions describe the power's action.</p>
+<p><code>OnImpact</code> is the parent function executed whenever a power affects a
+target. The game provides parameters to this function, including
+<code>oCaster</code> (the pawn that initiated the power), <code>fCasterStability</code>
+(the source of this value is unclear, and it is typically 1.0 and
+unused), <code>oImpacted</code> (the pawn hit by the ability), and
+<code>nPreviouslyImpacted</code> (which increments the achievement for power
+usage).</p>
+<p><code>StartPhase</code> and <code>EndPhase</code> are executed during casting, with
+<code>StartPhase</code> running before casting begins and EndPhase running when
+it concludes. These functions include a variable for an <code>enum</code>
+detailing the exact phase of casting (e.g., <code>BIO_POWER_NOT_STARTED</code>,
+<code>BIO_POWER_CASTING</code>, <code>BIO_POWER_RELEASE</code>, <code>BIO_POWER_USING</code>, and
+<code>BIO_POWER_FINISHED</code>), along with <code>oCaster</code> and <code>fDuration</code> (the
+intended duration of the power, as specified in the previously detailed
+2DAs).</p>
+<p>The <code>CanStartPower</code> function can interrupt casting if a certain
+parameter is not met; however, for most powers, this function is
+inactive since powers can usually be cast if they are not on cooldown.</p>
+<p><code>InitializePowerScript</code> is the very first function executed for every
+power, detailing anything required before casting begins. By default,
+this includes assigning the name of the power being used to the instance
+variable <code>m_nmPower</code>.</p>
+
+<p><img alt="Figure 15" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727704-65774bf3-2150-4092-a221-ec66d575824d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3MDQtNjU3NzRiZjMtMjE1MC00MDkyLWEyMjEtZWM2NmQ1NzU4MjRkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTk4ODQxMDE2ODhjNTMyMmQ1NTYyMjUxN2M3NzA2NGMxMGFmY2VjYjM1ZmRmNzc2ZTc0OGU3NWU5YzgzOGE5ODgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.2F2owuLd19K6zpRItkLNfmZPP06mtpuKD1yE46M-U_o"></p>
+<p><strong>Figure 15</strong></p>
+
+<p>The <code>BioPowerScript</code> class extends into the <code>BioPowerScriptDesign</code>
+class within the <code>SFXGameContent_Powers</code> file, where all functions of
+this class can be observed (Figure 15). These functions serve as
+utilities managing the specifics of power effects. This class acts as
+the parent to all scripts executing various powers.</p>
+
+<p><img alt="Figure 16" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727719-31976617-594d-436a-b982-782a1196dd7b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3MTktMzE5NzY2MTctNTk0ZC00MzZhLWI5ODItNzgyYTExOTZkZDdiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU3YTc5YjA0ZDg1ZWQyZDJiNjdkZDRmMzI4YTEwY2I5ZjFjNGZiZmFkMTM4YjkzOTdkN2MxOTBiZWQxNzk0NGEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.mBMBC8h6yGtL22LdipB3h-Ub73LeOrE50mw6_mXyjfE"></p>
+<p><strong>Figure 16</strong></p>
+
+<p>The class responsible for running the Throw power, <code>BioThrowScript</code>,
+is identified in the <code>Power_Powers</code> 2DA. Examining the <code>StartPhase</code>
+of that power reveals how all components integrate (Figure 16). The
+parameters listed in <code>Power_Powers</code> are visible here once again, with
+values that can be traced back through all relevant 2DAs. The
+<code>m_ThrowForce</code> parameter is present in both <code>Power_Powers</code> and
+<code>GameProperties_GameEffects</code>. Locating <code>m_ThrowForce</code> as a parameter
+in <code>GameProperties_GameEffects</code> identifies the game effect referenced
+in <code>Talent_TalentEffectsLevels</code>, with the rank of the power in
+<code>Talent_TalentEffectsLevels</code> determining the value of that parameter.</p>
+
+<p><img alt="Figure 17" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727729-c7cbe597-3a2c-4ebb-a567-c3532a0475d9.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3MjktYzdjYmU1OTctM2EyYy00ZWJiLWE1NjctYzM1MzJhMDQ3NWQ5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc5MzUyMWZkY2I4MDk1OWY4MGYxMTc1MDM5ZDZjYWFhMDRkZGVjNmEyMGZiNGVlMmI2MzRkYjBmMDAyNTM2ZWEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.pjRyO0mHb5BC-Xb9TEHOooyeYM-2K75f5mvE_KROp1c"></p>
+<p><strong>Figure 17</strong></p>
+
+<p>When examining the <code>OnImpact</code> function of the same power, the sequence
+of events occurring when the power hits an enemy is revealed (Figure
+17). The initial part of this function verifies the target being hit.
+The function is designed to exit if the target is either dead or allied
+with the caster, preventing unintended interactions with allies.</p>
+<p>Subsequently, the function determines the type of damage inflicted,
+which is set by default properties associated with the class and
+modified by elements from the talent 2DAs. The function compares the
+“physics level” of the impacted target with that of the power. This
+attribute, assigned to various actors, approximates their weight. For
+instance, casting Singularity with a single rank on a krogan results in
+no effect but upgrading Singularity to level 12 causes the krogan to be
+lifted due to the physics level of Singularity surpassing that of the
+krogan. In Throw, the physics level determines whether the target is
+affected by <code>m_bIgnorePhysicsThreshold</code>, which dictates whether the
+target is bodily thrown or simply withstands the attack's force.</p>
+<p>The subsequent part of the function, present in every vanilla power
+available to the player, increments the achievement counter for power
+usage. The function then performs calculations to determine the
+trajectory and damage to the target. It calculates the difference
+between the caster and the target’s location, normalizing this into a
+vector that is a mathematical representation of a directional arrow.
+Modifications to the damage are computed based on the target's biotic
+resistance and momentum from the force multiplied by the direction.
+Finally, a function is called to apply these calculated effects.</p>
+
+<p><img alt="Figure 18" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727736-a13b7374-58d8-462f-badf-7c3e473720a5.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3MzYtYTEzYjczNzQtNThkOC00NjJmLWJhZGYtN2MzZTQ3MzcyMGE1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTgyZmY2ZmFjNzg4NTMzODRkM2ZmYzQ4ZGU0MWI1NjFiZmFlNDdmOTAyMzg5NGU3MjBiMjQ5YzYyMTEzMzcxOTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gCblLbbhKJLHsJgomIwMVoR5PxWUsm272w97E9G37Ug"></p>
+<p><strong>Figure 18</strong></p>
+
+<p>The <code>EffectTakeDamage</code> function from the list of effects in
+<code>BioPowerScriptDesign</code> provides insight into the mechanics when an
+actor takes damage (Figure 18). Initially, the AI Controller of the
+caster is retrieved, to be fed into a function later. Damage is then
+calculated based on the proximity of the impacted actor to the point of
+impact, with actors further away receiving less damage than those hit
+directly. After calculating this distance, the game creates a game
+property to apply to the impacted actor, incorporating all gathered
+information.</p>
+
+<p><img alt="Figure 19" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727748-0ad847b7-99a6-4604-b078-fee73c8097dd.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3NDgtMGFkODQ3YjctOTlhNi00NjA0LWIwNzgtZmVlNzNjODA5N2RkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQ4ZjZiODVkYzg3MjY2YmQ4NjYyZDc4MzlhNGM4MmY1ZDQ3NmUzMDVhYzg4ZjgwMWFkMGIzYTI1Njc2ZDJlNTQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.PJ_PdhRvWdSpviNSJHDRLts4CGaYNJo0XflbLVp874U"></p>
+<p><strong>Figure 19</strong></p>
+
+<p>However, the function that applies this property is native (Figure 19).
+Thus, a mod developer has to rely on the game to perform as expected; a
+bit of a troublesome prospect. This illustrates a recurring issue in
+LE1, where important processes are inaccessible to the average modder
+behind native barriers. It is advised to verify if vanilla objects use
+native functions as anticipated, as unexpected behavior may lead to game
+instability and difficulties in tracing crashes.</p>
+<p>One example of this unexpected behavior is the native function
+<code>SetBaseFloatValue</code> in the <code>BioAttributes</code> class which deallocates
+memory dedicated to an array prior to garbage collection, which runs
+counterintuitive to its name. When garbage collection is run, the game
+attempts to deallocate memory that has already been cleared. This
+results in a heap corruption and a game crash. However, since this
+behavior is native, no debugging information can easily be obtained
+without some knowledge of native function offsets and the ability to
+apply this knowledge to a minidump file.</p>
+
+<p><img alt="Figure 20" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727762-cabf8417-fdb3-4932-b9aa-6dc89a984551.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3NjItY2FiZjg0MTctZmRiMy00OTMyLWI5YWEtNmRjODlhOTg0NTUxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWVlN2FjYmYwMWZkNGQxNWIwNjgyZDRiMGRhZWZiNTliODhmMjhiOTZlMGRhYjY5YWMwOTA4MWM2NDA4OWNhZGEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.D8shM51LV8PokLM0PZfTkrY5utAv1PUBEongjWvSCzc"></p>
+<p><strong>Figure 20</strong></p>
+
+<p>The fundamental architecture of LE1’s internal power functions has been
+established, but clearly, it is possible to port powers across games, so
+how was this accomplished? To begin, LE2’s <code>SFXGame</code> should be
+explored, starting with its version of <code>BioPowerScript</code> (Figure 20).</p>
+<p>Familiar functions are clearly present, but now they’re buried under an
+avalanche of functions that LE1 does not have. Notably, greater
+complexity in power functionality is allowed via the presence of a
+<code>Tick</code> function. In Unreal Engine 3, the <code>Tick</code> function is
+typically a function reserved for Actors, enabling real-time control by
+executing a function every frame (for instance, 60 times per second at
+60 FPS). BioWare extended this functionality to powers in LE2, allowing
+for complex interactions such as power projectiles and dynamic responses
+to in-game events, like Tactical Cloak disengaging when a weapon is
+fired. In contrast, LE1 powers are relatively simple, either executing
+an immediate action or adhering to a fixed time limit, unaffected by
+player or enemy actions. The absence of a <code>Tick</code> function in LE1
+imposes limitations on the capabilities of its powers, making porting of
+more intricate powers from later games appear impossible. However, this
+was achieved through a clever workaround.</p>
+<p>Non-actor objects lack <code>Tick</code> functions, but a simulation of one can
+be created by leveraging an <code>Actor</code>'s <code>Tick</code> via <code>Timer</code>s.
+<code>Timer</code>s are used to execute a function after a specified duration,
+measured in seconds, and can be associated with an <code>Actor</code>. By
+configuring the timer to trigger frequently (essentially every tick) and
+attaching it to the caster of the power, the power script can simulate a
+ticking function. This allows for real-time control over the power,
+effectively mimicking the <code>Tick</code> function within LE1.</p>
+<p>Through this method, the essential components are in place: stat storage
+(2DAs), scripts (extending from <code>BioPowerScriptDesign</code>), and precise
+control mechanisms (<code>Timer</code>s). These elements enable the creation of
+more complex powers within LE1. However, power creation also involves
+animations, sounds, and visual effects, which will be addressed next.</p>
+<div class="markdown-heading"><h1 class="heading-element">Visual Effects and Particle Systems</h1><a aria-label="Permalink: Visual Effects and Particle Systems" class="anchor" href="#visual-effects-and-particle-systems" id="user-content-visual-effects-and-particle-systems"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<p><img alt="Figure 21" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727769-eae14b80-e936-4516-b6d2-298e94fc977a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3NjktZWFlMTRiODAtZTkzNi00NTE2LWI2ZDItMjk4ZTk0ZmM5NzdhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTMxNDE1YzY5NWU0OWIxNzM5MzQzY2RkMTlhYTU4ZDc4Y2M1YzY1OWE4NmUwOTlhZmIzNDA5OTJlYjFkMDcwODcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.PUVZ_8do2xu_u1Gp_eYm7bi4EAGarykuJRI9troy1pU"></p>
+<p><strong>Figure 21</strong></p>
+
+<p>In the <code>Powers_Powers</code> 2DA, the column labeled <code>VFXAppearance</code>
+contains an instanced path to an object (Figure 9). For vanilla powers,
+these objects are located in the file <code>BIOC_Materials.pcc</code>. Upon
+opening this file and locating the specified object, seven basic
+components of a power’s VFX appearance are identified, with six visible
+in Figure 21. The components are as follows:</p>
+<ol>
+<li>
+<p><code>PlayerCrust</code>: The visual effect applied to the caster upon
+power activation, such as the biotic aura seen during the casting of
+Throw.</p>
+</li>
+<li>
+<p><code>FramebufferEffect</code>: The effect applied to the screen when the
+power is cast, such as the slight screen warp that occurs when
+biotic powers are activated.</p>
+</li>
+<li>
+<p><code>TargetCrust</code>: The visual effect applied to the target when
+struck by the power.</p>
+</li>
+<li>
+<p><code>WorldImpactVisualEffect</code>: The visual effect that occurs when
+the power hits a solid object.</p>
+</li>
+<li>
+<p><code>nmProjectileAttachPoint</code>: The specific point on the caster’s
+body from which the power originates (e.g., the right hand,
+indicated by <code>RightWrist</code>).</p>
+</li>
+<li>
+<p><code>vfxReleaseEffect</code>: The effect that occurs when the associated
+<code>BioPowerScript</code> reaches the <code>EndPhase</code>. In Figure 9, this is
+another type of framebuffer.</p>
+</li>
+<li>
+<p><code>vfxProjectileEffect</code>: This component of <code>VFXAppearance</code> can
+be found within the <code>Throw_Proj_VFX_Appearance</code> export in the same
+package folder as the export in Figure 21 (Figure 22). This
+component represents the appearance of the projectile. While vanilla
+player powers do not include projectiles, biotic enemies utilize
+them, allowing the player the potential to dodge out of the way of
+the incoming attack.</p>
+</li>
+</ol>
+
+<p><img alt="Figure 22" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727789-65669cd4-4274-4885-9ae5-1ba720ccb2d2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc3ODktNjU2NjljZDQtNDI3NC00ODg1LTlhZTUtMWJhNzIwY2NiMmQyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNlNGE3YjE1MmI4MTUxN2E4MDNiNTBkZTFjMmRlODI2M2UzYTVhYTYzNWQzMjZjNTI5MDg1NTkzYTAxY2JhYjEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-F62U5TyEvBndMJF9qriivK6xdbHMNSvzeyw5_keDTo"></p>
+<p><strong>Figure 22</strong></p>
+
+<p>It is important to note that as this exploration of VFX continues, the
+effects in-game will become less straightforward. Working with VFX often
+involves significant trial and error due to interactions with the game’s
+native code and the power’s stats. Consequently, not all elements listed
+in LEX may correspond directly to in-game effects in an intuitive
+manner. Therefore, VFX editing typically requires frequent backups,
+along with a methodical approach of hypothesis testing and verification.</p>
+<p>The elements within the VFX template will be systematically analyzed,
+starting with <code>BioCurveDrivenParameters</code>. These parameters serve as
+modifiers that can be applied to the Effects Material. Two variables are
+typically associated with this information: the <code>enum</code> and the name
+variable. The <code>enum</code> functions as a label, while the name variable
+directly influences the in-game visuals.</p>
+
+<p><img alt="Figure 23" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727808-3eb5f7aa-11eb-40cf-ac1d-36e555aadbd0.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc4MDgtM2ViNWY3YWEtMTFlYi00MGNmLWFjMWQtMzZlNTU1YWFkYmQwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTkzZjE3NTQ1NjlhZWFhMmM0NjdlOTYwZjU3MTc0NmNjMzk2MjE4M2JkNTU3YjQ5YzZlN2FkZThkOGY2NjQwYzAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.LIN-B135VlnRtWqsSHG_umb-8ej17nDLECU1-lnUZ_4"></p>
+<p><strong>Figure 23</strong></p>
+
+<p>Each <code>BioCurveDrivenParameter</code> includes specific elements. The
+parameter name determines which aspect of the effects material is
+affected, varying depending on the material. Additionally, a lookup
+table (LUT) of values is present. This LUT represents a baked curve of
+floats, each float adjusts intensity of the specific effect of the
+material defined via the <code>sParameterName</code>. It should be noted that
+adjusting these LUTs and time scales may not be intuitive to effects
+seen in-game. It is recommended to set high values and then observe the
+effects to determine how to best adjust each parameter (Figure 23).</p>
+<p>The <code>Lifetime</code> of the effects material within the VFX template also
+interacts with these parameters. The combination of these elements
+determines the duration for which the effect remains visible in-game.
+This duration is further influenced by the stats of the power associated
+with the VFX template. The precise interaction of these elements is
+complex and could require a substantial amount of trial and error.</p>
+<p>Regarding the <code>SoundCue</code> element, existing tutorials on importing
+sound into the game can be used to link aa sound directly to the
+specific visual effect.</p>
+
+<p><img alt="Figure 24" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727823-724a620d-3945-46a4-8353-39ed72aeabb4.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc4MjMtNzI0YTYyMGQtMzk0NS00NmE0LTgzNTMtMzllZDcyYWVhYmI0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFmMDIwMGNjMDhiNzE1MmY3YWQ0ZDk5M2M3NzQ5MWEyMzg2N2IzMTlkMGVjNTcwMDA0ZDhjNjZmNzc3N2VmOGImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.R9c046x7W_tIIGyvG_cMAs4QqDzUpWAXnzbwjufM0DA"></p>
+<p><strong>Figure 24</strong></p>
+
+
+<p><img alt="Figure 25" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727839-c53dc3ba-8e96-4dd5-83d3-d3df04158845.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc4MzktYzUzZGMzYmEtOGU5Ni00ZGQ1LTgzZDMtZDNkZjA0MTU4ODQ1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWRiN2E0NDdiNmU2YzgyYmRjYWE1NDgyN2VkZjE3MzU0MTU2NTllZDQxYTViYzg5ZTY4NTJlZWNkNzA4YWRiMDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.EQ4WSG5PtODcjWsvB3amaycC49womuOUpZ9nFExNeVc"></p>
+<p><strong>Figure 25</strong></p>
+
+<p>Within a <code>Prefab</code>, a relatively simple object is observed, containing
+an archetype array (Figure 24). Delving further into the archetype
+reveals several key elements (Figure 25). These include a vector and
+rotator that determine the location of the archetype relative to the
+pawn it is attached to, a tag identifying it as an emitter, a Name
+corresponding to the bone on the pawn to which the archetype is
+attached, and a float labeled <code>CreationTime</code>.</p>
+<p>Modifications to the relative location settings are generally
+unnecessary unless precise adjustments are required, and
+<code>CreationTime</code> can also be disregarded. The Tag, which is consistent
+across all archetypes, is not particularly useful for developers and is
+therefore best left unchanged. The primary focus should be on the bone
+attachment, which may be modified if necessary, and the
+<code>ParticleSystemComponent</code>.</p>
+
+<p><img alt="Figure 26" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727854-db387f0a-1f06-4b8f-b657-55e85f159998.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc4NTQtZGIzODdmMGEtMWYwNi00YjhmLWI2NTctNTVlODVmMTU5OTk4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTAyOGFhMzE3NWYxNzZmYWU3Mzg1NmRhYjdiZDRmNDUwM2ExMThiZmIxODk4NDI2YzIzOWI0MjZkZDU4ZjA5ZmUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.7UHVnT8XMRTX7SqCmLHKtS7ZnTB--4aDLN7o44b889A"></p>
+<p><strong>Figure 26</strong></p>
+
+<p>Within the <code>ParticleSystemComponent</code>, various properties are present,
+though not all require attention (Figure 26). Properties such as
+<code>OldPosition</code>, <code>ReplacementPrimitive</code>,<code> LightingChannels</code>, and
+<code>TickGroup</code> can be safely ignored.<code> InstanceParameters</code> typically do
+not need modification but can be adjusted to set attributes like the
+color of the effect. However, not all changes may produce noticeable
+effects in-game. The focus should be on the template, where the actual
+<code>ParticleSystem</code> is stored.</p>
+
+<p><img alt="Figure 27" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727872-6ca8cc20-4603-45b0-9cc7-d83993f525af.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc4NzItNmNhOGNjMjAtNDYwMy00NWIwLTljYzctZDgzOTkzZjUyNWFmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTZiYjgzMGQ5YWRhYmZjYzYwN2Y2OWFiNWU1YmQyNmE4NWIxZmMzNmM2N2Y3NTVkYzFmNTVkZmRhODE3MGJhYTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.aSoHu-209k-mz-qLZvaFNkwhpIbo89AQMs7VngzDwQo"></p>
+<p><strong>Figure 27</strong></p>
+
+<p>In the template, several properties may be present, but the emitters
+list is the primary concern, as it comprises the system (Figure 27).
+Other properties can generally be left untouched, as they remain
+consistent across most systems.</p>
+<p>When examining an emitter, a list of <code>LODLevels</code> and an
+<code>EmitterName</code> are observed (Figure 28). Both parameters are important:
+<code>EmitterName</code> assists in identifying an emitter for developers, while
+<code>LODLevels</code> control the detail displayed at various distances on
+screen. To ensure modifications are effective, all <code>LODLevels</code> should
+be modified in a block when any changes are made. Further analysis of
+the <code>LODLevel</code> reveals a complex structure, which will be explored in
+detail (Figure 29).</p>
+
+<p><img alt="Figure 28" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727895-a8149490-15fb-4845-a564-6ad747b7de3e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc4OTUtYTgxNDk0OTAtMTVmYi00ODQ1LWE1NjQtNmFkNzQ3YjdkZTNlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE2NDcwYWE3MTk0Yjg1NWMwNjBjMmRhZWM1OTZkZmI4NDJmY2Q1YzJlYmI4Njc0YjQzZGE0MWZlZWMyYjFjNWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.WsuRS7xxfp3stNAJ451oKIjGBnfilZZ2mS-jG8RqAAs"></p>
+<p><strong>Figure 28</strong></p>
+
+
+<p><img alt="Figure 29" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727904-c9b258e9-e5be-4d0a-ab1b-7500a4e4bd82.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc5MDQtYzliMjU4ZTktZTViZS00ZDBhLWFiMWItNzUwMGE0ZTRiZDgyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTBmODBmY2JhMzA3MGQxOGNkYjE5MTU0YWMwZjIzNjRiNWRkMTQyMzk3YjEwYTRlYjlkNGRkZWJmN2Y1MmVhMGImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.ppijnEzL5i_ry9aNhhy-FmdfcTyKzB1NAjfOrJC71es"></p>
+<p><strong>Figure 29</strong></p>
+
+<p>The <code>RequiredModule</code> is the most critical module within the list, as
+it contains the material used by the emitter (Figure 30). When porting
+particle systems between games, it is essential to address every
+<code>RequiredModule</code> because materials cloned from another game will not
+function correctly by default and will need to be replaced with a
+suitable donor material.</p>
+<p>The primary focus should be on the material itself, which must be
+replaced when integrating new systems. The original material’s specific
+properties should be examined, particularly the <code>boolean</code> properties
+(Figure 31). Properties such as <code>bUsedWithParticleSprites</code>,
+<code>bUsedWithBeamTrails</code>, and <code>bUsedWithParticleSubUV</code> are crucial. To
+find a compatible material in-game, the Asset Database can be used to
+filter available materials based on these required <code>Boolean</code>
+properties. Once a suitable donor material is identified, the material
+in the <code>RequiredModule</code> can be replaced, followed by verification of
+the associated textures listed in the binary interpreter tab, which may
+need to be adjusted (Figure 32).</p>
+
+<p><img alt="Figure 30" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727913-d08a2465-aa84-4d21-9789-a7bd63ede420.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc5MTMtZDA4YTI0NjUtYWE4NC00ZDIxLTk3ODktYTdiZDYzZWRlNDIwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE1ODkxNDA2MTk4YjgyNzNkN2QzMGNhZGE2NjBmZWQ5ZGM1MGQ4M2M0MGYzZWIwOTE0OGU0ZmE4N2FiODAzNDMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.NUvD46eEAnz2HpcCns57tSZUSploJnI2sM3E1W5EeQk"></p>
+<p><strong>Figure 30</strong></p>
+
+
+<p><img alt="Figure 31" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727941-6cc85d8b-a3df-4c26-a1f9-f6e5dec4dde3.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc5NDEtNmNjODVkOGItYTNkZi00YzI2LWExZjktZjZlNWRlYzRkZGUzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU0NjU3NDc4NGFlNTA0MWE2YzZkZmFlZGE1MmQ4MDNjN2M0N2ZhYTI2Nzk5NzlkMTI0NjM3MmQ0NzI1OTU1YjMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.oZHnCMjZnLJt400aKBAZ-1QqBDMroZYwhUjx4gYJG50"></p>
+<p><strong>Figure 31</strong></p>
+
+
+<p><img alt="Figure 32" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727965-6fbe5f71-1f4c-4251-87fd-6ea55cc7e858.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc5NjUtNmZiZTVmNzEtMWY0Yy00MjUxLTg3ZmQtNmVhNTVjYzdlODU4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTI4NzU5NjZlZjk1ZTc0NzdhZjRjZWJiMDBlOWEwZWZmOTI0MmZlYzBhMzA5NjI5OTFhOTVmNGRjMmJiOTY2MzUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.qsqG-CC4X-b-kavo83QUCXNkGrFizhA9VXchMXyG0Y4"></p>
+<p><strong>Figure 32</strong></p>
+
+<p>It is recommended to locate a material that matches both the <code>boolean</code>
+properties and the number of materials in the binary as closely as
+possible to the original material. Although an exact match may not
+always be feasible, the goal is to find a material that closely
+resembles the original. Achieving this requires a process of trial and
+error. The material's behavior within the particle system should be
+tested by repeatedly booting the game and triggering the particle
+system. Observing these behaviors will inform whether the selected
+material is suitable. Once this process is complete, attention can be
+redirected to the other modules.</p>
+
+<p><img alt="Figure 33" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384727978-8a6ced44-3ba0-4d76-8e09-d7eaba73e861.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3Mjc5NzgtOGE2Y2VkNDQtM2JhMC00ZDc2LThlMDktZDdlYWJhNzNlODYxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWJjMzkwMmNjZWZjOWJkNTlkMTEzNjM1NTIwM2RiMDgwMmY5NTkzYWQwMjk5YmUxNTZjYTZlNDUyZGZjMGFlZmEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.y5mhTjCKmuV_jN1gGKpQk16ZaAx-49QRzRrOOuAHjqA"></p>
+<p><strong>Figure 33</strong></p>
+
+<p>As an example, <code>ParticleModuleSize</code> is displayed in Figure 33. Similar
+to other modules, it contains a <code>LookupTable</code> (LUT) with minimum and
+maximum values. This LUT is responsible for setting the size of the
+particles and adjusting them throughout the lifetime of the particle
+system. LEX also includes a <code>Particle Module</code> tab (Figure 34), this
+can be helpful when editing <code>Color</code> and <code>ColorOverLife</code> modules as
+it provides a visual into how vector values translate into an RGB color.
+When modifying these parameters, it is essential to adjust the LUT and
+the minimum and maximum values simultaneously, as the minimum and
+maximum settings may alter the final particle size from the intended
+values. Understanding how these changes will impact the particle system
+is challenging without observing the effects in-game. Therefore, it is
+advised to use a process of backing up, making educated guesses, and
+testing to achieve the desired outcome.</p>
+
+<p><img alt="Figure 34" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728002-2fa3a667-2ed8-49a3-b1cc-1d0744e14939.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwMDItMmZhM2E2NjctMmVkOC00OWEzLWIxY2MtMWQwNzQ0ZTE0OTM5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWIyOGJhNTEyYmY2ZjU2ZmRkMDdlMmVhNGYyZWZkY2E1ZmRhOWFiZTAwMWI2OWYzOTIwMjUxMmY3YWE5Zjc5YWImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.zGR-ezlzztd5-Ni0wfMHkfdCsZN3GXM1UWya4dkhwh4"></p>
+<p><strong>Figure 34</strong></p>
+
+
+<p><img alt="Figure 35" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728007-4a8ce035-6752-4560-9b6c-04c2c7647d03.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwMDctNGE4Y2UwMzUtNjc1Mi00NTYwLTliNmMtMDRjMmM3NjQ3ZDAzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTcxMDQzMDkzYzU4Nzk0ZjU2NGJkY2IzMDgzYWRiNjg1MjRiMmIyNjlkNTY4YTU5NDU2NTkzZmYyZmI4NTI4MmUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.IqIiVErIoIgysaODKXGxIXtj8EtLj3mXC4bSqH9sabM"></p>
+<p><strong>Figure 35</strong></p>
+
+<p>Another crucial module for defining the overall shape of certain effects
+is the <code>TypeDataModule</code>. This module can be observed in the particle
+system associated with the Singularity impact effect in vanilla LE1
+(Figure 35). Within the <code>TypeDataModule</code>, two key properties are
+highlighted: the mesh and the <code>bOverrideMaterial</code> <code>boolean</code> (Figure
+36).</p>
+
+<p><img alt="Figure 36" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728017-c5d8eb95-c034-4f79-b489-5d2c44d56fee.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwMTctYzVkOGViOTUtYzAzNC00Zjc5LWI0ODktNWQyYzQ0ZDU2ZmVlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg0Yzg2YWEzNmFhMWY0NmM5OTI2ZDBhZmY4MjVkMzUyMGRjMjBiOTBjOGI4ODViOTJiYzEwNGIwMjZhYzgxNWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Raf2gbyhQw7wnzh2m3oQoGPMLnjcQekcIVKZ3N85BfA"></p>
+<p><strong>Figure 36</strong></p>
+
+<p>The mesh is always a <code>StaticMesh</code>, which the game utilizes to shape
+the particle system’s effect. The <code>bOverrideMaterial</code> property enables
+toggling between the material specified by the <code>RequiredModule</code> and
+the material associated with the <code>StaticMesh</code> in the binary tab. It is
+highly recommended to keep this property enabled to maintain precise
+control over the material via the <code>RequiredModule</code>. This setting also
+allows the same mesh to be used across multiple particle systems.</p>
+<div class="markdown-heading"><h1 class="heading-element">User Interface and Scaleform Elements</h1><a aria-label="Permalink: User Interface and Scaleform Elements" class="anchor" href="#user-interface-and-scaleform-elements" id="user-content-user-interface-and-scaleform-elements"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The last component involves the integration of new icons into the UI.
+The basegame of LE1 includes 26 icons, among these are icons for each
+weapon and power. Examining the <code>Icon</code> column of the <code>Powers_Powers</code>
+2DA in Figure 9 and the <code>Icon#</code> columns of the <code>Talent_TalentGUI</code>
+2DA in Figure 11 reveals which specific icons are associated with each
+ability. For instance, icon 25 is associated with the Throw ability.</p>
+<p>These integers are associated with frames of a sprite within a scaleform
+object. Scaleform objects are embedded Shockwave Flash (SWF) files
+within PC-Console (PCC) package files (scaleform is a middleware that
+allows an interface between flash objects and game engines).
+Specifically, the objects most associated with talents and powers are
+<code>GUI_SF_CharacterRecord.CharacterRecord</code>,
+<code>GUI_SF_CharacterRecord.PC_CharacterRecord</code>, <code>GUI_SF_HUD.ME_HUD</code>,
+<code>GUI_SF_HUD.PC_ME_HUD</code>, and <code>gui_sf_utility.WindowPop</code>.</p>
+<p><code>GUI_SF_CharacterRecord.CharacterRecord</code> and
+<code>GUI_SF_CharacterRecord.PC_CharacterRecord</code> control the squad screen.
+The ability icons stored in these SWFs are used in the level block UI,
+popping up over a block whenever a power is about to be unlocked. Which
+SWF is utilized depends on the type of UI displayed for the player. The
+former is used when the player is using a controller whereas the latter
+is used when the player is using a mouse and keyboard.</p>
+<p><code>GUI_SF_HUD.ME_HUD</code> and <code>GUI_SF_HUD.PC_ME_HUD</code> control the power
+wheel. The ability icons stored in these SWFs are used whenever the
+power wheel is pulled up on the player’s screen. As with the Character
+Record SWFs, which object is used is dependent on the input used by the
+player during gameplay.</p>
+<p>Lastly, <code>gui_sf_utility.WindowPop</code> contains the icons used whenever a
+pop up appears on screen (e.g. when a power is upgraded on the Squad
+screen, the pop up that appears that provides more information).</p>
+<p>Scaleform editing is a rather fiddly type of modding that is prone to
+unexpected behavior. The oft-repeated mantra of “backup, guess, and
+check” is even more important for this component, as any change to a
+scaleform object may unexpectedly break unrelated elements and require
+restoration to correct.</p>
+<p>With this stated, it is advised to not use the basegame SWFs that are
+located in the <code>Startup</code> files. Modder DropTheSquid’s HUD Enhancements
+mod both provides a more functionally flexible HUD for end users and
+does not suffer from the propensity of UI elements to behave in
+unexpected manners whenever an element is edited (Figure 37).</p>
+
+<p><img alt="Figure 37a" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728039-1617c4f8-b0f3-446e-b6f4-9af4f1fe0136.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwMzktMTYxN2M0ZjgtYjBmMy00NDZlLWI2ZjQtOWFmNGYxZmUwMTM2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWI5ZWQ0NzNjNzk1MDU4MTY5ODdjYjc1MWZlZmM3ZGY3NzVjYzc0NzkxZGNlN2E3M2M3OTcwMTRiOWM0ZmFjMmUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.hP_a30_yRFTBo3Z58AtyZ3jlktoAJFHEncW0ZrOjz_Y">
+<img alt="Figure 37b" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728055-3078b438-5270-42ff-a837-5baf5fe02e17.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwNTUtMzA3OGI0MzgtNTI3MC00MmZmLWE4MzctNWJhZjVmZTAyZTE3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQ1ODU0MWIyZWE1OTQwODVmYjE0MGZlMzcyYzU4ZTg4MmU3NWU5MDkyOWQ2M2IwZWFkZWJkMTQ3YmU3YzQxMWQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.z9QfoPSWm0BltVuvbrguNzfyh0TUE8QLlpEXg3KqneQ"></p>
+<p><strong>Figure 37</strong></p>
+
+<p>As seen in LEX scaleform tutorials, JPEXS, an open-source flash
+decompiler can be used to open exported SWF files from LEX. Once a SWF
+is opened, the icon library for each UI can be located. This will take
+the form of a sprite with frames that cycle through each icon. It should
+be noted that there may be multiple copies of this sprite. Each of these
+copies will be used in different elements of the HUD. Thus, any
+modification to one copy should be duplicated on each copy. For the HUD
+Enhancements SWF <code>GUI_SF_HUD_Enhanced.ME_HUD</code>, the icon sprites that
+are used in game are 210, 479, 912, 1220, 1335, and 1557.</p>
+<p>Shapes and sprites can be copied from SWFs exported from other Mass
+Effect games. Alternatively, JPEXS supports the importation of Scalable
+Vector Graphic (SVG) files.</p>
+<p>The frames of each sprite can be pulled either from shapes, which is
+done for every icon in vanilla LE1, or other sprites, which is done for
+some icons in later games. Careful importation and adjustments of
+sprites from later games can be done to expand the list of possible
+icons in each Icon Sprite. However, given that adjustment of SWFs is a
+very volatile process, <em>any</em> change to any sprite or shape should be
+tested in-game to ensure no existing UI elements have been adversely
+affected in form, function, or both.</p>
+
+<p><img alt="Figure 38" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728078-783e9cd1-d4a8-400b-8e1e-f1f335009082.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwNzgtNzgzZTljZDEtZDRhOC00MDBiLThlMWUtZjFmMzM1MDA5MDgyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc0MTE1ZGI1OGFiNGJhMDNhNWYwYmJhMTNjZmU5ZDQxZjBkZWJjMDU1M2M4NDk2NzA1ZTVjM2UwZmRmY2JiZjkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.6z7su5STu6B1Bukh00dLHDyCVIMQ9A4NMXQaG7ehVRU"></p>
+<p><strong>Figure 38</strong></p>
+
+<p>There are a few flags which should always be set whenever an icon is
+added to the frame list in a sprite. <code>placeFlagHasMatrix</code> allows fine
+control of the exact dimensions and location of the icon within the
+frame. <code>placeFlagHasCharacter</code> determines the shape or sprite for the
+icon. <code>placeFlagHasMove</code> overrides the previous icon shape and
+replaces it with the current icon.</p>
+
+<p><img alt="Figure 39" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728090-751f1379-029c-4dd9-bed8-fadb05466c5f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgwOTAtNzUxZjEzNzktMDI5Yy00ZGQ5LWJlZDgtZmFkYjA1NDY2YzVmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTVkOWUyYzI5MTIyYzk2MWY0OTFlNGI3MDMxODcxM2RmODQ3ZDRlYjQzYmY3ZDRhNDc4NGVlYmEyZTIxN2I0MzcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.PGKQL2iisdG9jTTLc90WEb2l3pIY1c0HkVTs1ENFvRI"></p>
+<p><strong>Figure 39</strong></p>
+
+<p>A sprite can contain multiple layers of shapes as seen in Figure 39.
+Since SVGs are, by nature, very simple objects, layering them within
+JPEXS allows the creation of more complex icons with fine details. LE2
+and LE3 use this method frequently. Thus, the migration of a sprite
+between SWFs of different games involves the importation of multiple
+objects. To minimize the impact on the recipient SWF, each shape
+component of the sprite should be imported one at a time. Then, the
+sprite itself can be recreated using the parameters seen in the donor
+SWF.</p>
+<p>Occasionally, drastic impact to UI elements is entirely unavoidable, as
+extending the frames of the icon sprite will shift the file offsets of
+all subsequent elements, creating a snowball effect which could lead to
+the side effects seen in Figure 40.</p>
+
+<p><img alt="Figure 40" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/95185489/384728103-266102d7-9095-43d7-9d1c-7421b14d1f4b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk2MzEsIm5iZiI6MTc3ODg5OTMzMSwicGF0aCI6Ii85NTE4NTQ4OS8zODQ3MjgxMDMtMjY2MTAyZDctOTA5NS00M2Q3LTlkMWMtNzQyMWIxNGQxZjRiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyNDIxMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNiOTY2NzkxMGZmYjc0MmY2OGYzMjlkMjRiMGI1ZDM2NjM2MWZhNGNlMDNjMGE2ZTliODgyNTg1YTU4MGJjNjMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Yxv5U0UqbI0qDBigKz_aCX2Pn9O7_S4BlUpI02omvGI"></p>
+<p><strong>Figure 40</strong></p>
+
+<p>Power and Talent Overhaul solves this problem by keeping the basegame
+SWF file offsets of <code>GUI_SF_CharacterRecord.PC_CharacterRecord</code> in
+place and cloning the sprite labeled <code>TalentHilightBlock</code> to the end
+of the sprite list with the name <code>TalentHilightBlock2</code>. The
+ActionScript that references this sprite was then rerouted by editing
+line 2396 of the associated pcode to instead reference
+<code>TalentHilightBlock2</code>. This succeeded in adding onto the talent icon
+list while retaining the formatting of all elements in the Squad screen.
+Counterintuitively, this affects the icon list for both the mouse and
+keyboard Squad screen and the controller Squad screen, eliminating the
+need to extend this workaround to
+<code>GUI_SF_CharacterRecord.CharacterRecord</code>.</p>
+<p>The last element, <code>gui_sf_utility.WindowPop</code> is by far the simplest,
+as the lack of colored elements prevents the possible formatting impact
+of file offset editing seen in other SWFs. The sprite with the icon list
+in this is 341.</p>
+<p>It is essential to check how the size and position of each icon
+translates to its appearance in game. Depending on where the sprite is
+used, the icons could appear larger, smaller, or in a different
+position. Similar to VFX editing, scaleform modification always requires
+extensive testing to ensure what is seen in JPEXS translates
+appropriately to the in-game UI.</p>
+<div class="markdown-heading"><h1 class="heading-element">Conclusion</h1><a aria-label="Permalink: Conclusion" class="anchor" href="#conclusion" id="user-content-conclusion"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>LE1’s underlying talent and power architecture may be far more complex
+than later games in the series; however, the modification of powers and
+indeed, the importation of abilities from later games is entirely
+feasible. Functionalities that LE1 obstinately does not have can be
+emulated through innovative workarounds and careful manipulation of 2DA
+files. Visual effects can be ported and adapted by modifying VFX
+templates, particle systems, and materials, requiring extensive trial
+and error due to the complexity of their interactions with game code.
+The incorporation of new icons into the user interface can be
+accomplished by editing scaleform objects, though this process can often
+lead to unintended side effects that necessitate iterative testing and
+adjustments. A backup-and-test methodology is essential in maintaining
+the stability and functionality of the game throughout all parts of the
+process. Hopefully, the information and strategies outlined provide a
+comprehensive framework for anyone considering modding powers within the
+game.</p>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

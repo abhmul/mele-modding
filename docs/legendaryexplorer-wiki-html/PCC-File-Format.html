@@ -1,0 +1,786 @@
+﻿<html>
+
+<head>
+    <title> PCC File Format - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/PCC-File-Format"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PCC File Format - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="PCC-File-Format.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/PCC-File-Format</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Thu, 10 Jul 2025 12:18:47 GMT</p></aside>
+        <article id="content">
+            <h1>PCC File Format - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p><em>Ported from the ME3Explorer Wiki, original page found <a href="https://me3explorer.fandom.com/wiki/PCC_File_Format" rel="nofollow ugc">here</a></em></p>
+<p>BioWare stores a majority of game resources inside their own proprietary version of Unreal Engine package files, called PCC files. This article covers the uncompressed and compressed structure of PCCs, along with the correlation between file nomenclature and what game resources they store.</p>
+<h1><a href="#compressed-structure" aria-hidden="true" class="anchor" id="compressed-structure"></a>Compressed Structure</h1>
+<p>If the file is compressed, the tables and data are segmented into chunks, each of which contains a variable number of <strong>compressed blocks.</strong></p>
+<!-- raw HTML omitted -->
+<p><em>Schematic representation of the compressed PCC file structure</em></p>
+<h2><a href="#chunks-header" aria-hidden="true" class="anchor" id="chunks-header"></a>Chunks Header</h2>
+<p>Chunks are preceded by a common header, which contains information about the chunks. The chunks header is 16 bytes in size.</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Int32 Uncompressed Offset</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Uncompressed Size</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Compressed Offset</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Compressed Size</td>
+</tr>
+</tbody>
+</table>
+<h2><a href="#chunk-header" aria-hidden="true" class="anchor" id="chunk-header"></a>Chunk Header</h2>
+<p>Each chunk has a header containing information about the raw compressed data contained in block form. The chunk header is also 16 bytes in size. The number of blocks a chunk has can be calculated by dividing the chunk uncompressed size through the block size.</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Int32 Magic Number</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Block Size</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Compressed Size</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Uncompressed Size</td>
+</tr>
+</tbody>
+</table>
+<h2><a href="#block-header" aria-hidden="true" class="anchor" id="block-header"></a>Block Header</h2>
+<p>Each block also has a header. The block header is 8 bytes in size.</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Int32 Compressed Size</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Uncompressed Size</td>
+</tr>
+</tbody>
+</table>
+<h1><a href="#uncompressed-structure" aria-hidden="true" class="anchor" id="uncompressed-structure"></a>Uncompressed Structure</h1>
+<p>All PCC files are divided into five parts: header, name table, import table, export table and data objects.</p>
+<p><img src="https://github.com/user-attachments/assets/2ee503f9-718a-4d66-a5c3-b3b3a3b1bdc0" alt="Pcc_uncompressed" /></p>
+<p><em>Schematic representation of the uncompressed PCC file structure</em></p>
+<h2><a href="#file-header" aria-hidden="true" class="anchor" id="file-header"></a>File Header</h2>
+<p>The <strong>File Header</strong> contains basic information about the structure of the PCC. Below is an example extracted from <code>AreaMap_CitHub_Camps.pcc:</code></p>
+<table>
+<thead>
+<tr>
+<th>Block (hex)</th>
+<th>Bytes (dec)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-3</td>
+<td>4</td>
+<td>Magic Number (0x9E2A83C1)</td>
+</tr>
+<tr>
+<td>4-7</td>
+<td>4</td>
+<td>Version (0xC202AC = 12714668d = 194/684)</td>
+</tr>
+<tr>
+<td>8-B</td>
+<td>4</td>
+<td>0x67C</td>
+</tr>
+<tr>
+<td>C-F</td>
+<td>4</td>
+<td>0xFFFFFFFB = 5</td>
+</tr>
+<tr>
+<td>10-19</td>
+<td>10</td>
+<td>0x4E006F006E006500 (N.o.n.e...)</td>
+</tr>
+<tr>
+<td>1A-1D</td>
+<td>4</td>
+<td>Package Flags (0x8088000D = 2156396557d</td>
+</tr>
+<tr>
+<td>1E-21</td>
+<td>4</td>
+<td>Package Type Indicator (0 = Normal Package, 1 = Patch Package (only for use in Patch_001.sfar)</td>
+</tr>
+<tr>
+<td>22-25</td>
+<td>4</td>
+<td>Name Count (0x23 = 25d)</td>
+</tr>
+<tr>
+<td>26-29</td>
+<td>4</td>
+<td>Pointer to Name Table (0x8E = 142d)</td>
+</tr>
+<tr>
+<td>2A-2D</td>
+<td>4</td>
+<td>Export Count (0x6 = 6d)</td>
+</tr>
+<tr>
+<td>2D-31</td>
+<td>4</td>
+<td>Pointer to Export Table (0x4c8 = 1224d)</td>
+</tr>
+<tr>
+<td>32-35</td>
+<td>4</td>
+<td>Import Count (0x5 = 5d)</td>
+</tr>
+<tr>
+<td>36-39</td>
+<td>4</td>
+<td>Pointer to Import Table (0x43C = 1084h)</td>
+</tr>
+<tr>
+<td>2A-3D</td>
+<td>4</td>
+<td>0x664 = 1636d</td>
+</tr>
+<tr>
+<td>3E-41</td>
+<td>4</td>
+<td>0x67C = 1660h</td>
+</tr>
+<tr>
+<td>42-45</td>
+<td>4</td>
+<td>0x0</td>
+</tr>
+<tr>
+<td>46-49</td>
+<td>4</td>
+<td>0x0</td>
+</tr>
+<tr>
+<td>4A-4D</td>
+<td>4</td>
+<td>0x0</td>
+</tr>
+<tr>
+<td>4E-51</td>
+<td>4</td>
+<td>GUID (0x1241956A = 306287978d)</td>
+</tr>
+<tr>
+<td>52-55</td>
+<td>4</td>
+<td>GUID (0x48ECB3A7 = 1223472039d)</td>
+</tr>
+<tr>
+<td>56-59</td>
+<td>4</td>
+<td>GUID (0x8EDAE68B = 2396710539d)</td>
+</tr>
+<tr>
+<td>5A-5D</td>
+<td>4</td>
+<td>GUID (0xB945722C = 3108336172d)</td>
+</tr>
+<tr>
+<td>5E-61</td>
+<td>4</td>
+<td>Generations (0x1)</td>
+</tr>
+<tr>
+<td>62-65</td>
+<td>4</td>
+<td>Export Count (0x6 = 6d)</td>
+</tr>
+<tr>
+<td>66-69</td>
+<td>4</td>
+<td>Name Count (0x23 = 35d)</td>
+</tr>
+<tr>
+<td>6A-6D</td>
+<td>4</td>
+<td>0x0 = 0d</td>
+</tr>
+<tr>
+<td>6E-71</td>
+<td>4</td>
+<td>Engine (0x18EF = 6383d)</td>
+</tr>
+<tr>
+<td>72-75</td>
+<td>4</td>
+<td>0x3006B = 196715d</td>
+</tr>
+<tr>
+<td>76-79</td>
+<td>4</td>
+<td>0x15330000 = 355663872d</td>
+</tr>
+<tr>
+<td>7A-7D</td>
+<td>4</td>
+<td>0x8AA0000 = 145358848d</td>
+</tr>
+<tr>
+<td>7E-81</td>
+<td>4</td>
+<td>Compression Type (0 = None, 1 = Zlib, 2 = LZO). Unused if Package Flags does not set Compressed bit.</td>
+</tr>
+<tr>
+<td>82-85</td>
+<td>4</td>
+<td>Chunk Count (0x0 or 0x1)</td>
+</tr>
+</tbody>
+</table>
+<h2><a href="#name-table" aria-hidden="true" class="anchor" id="name-table"></a>Name Table</h2>
+<p>The <strong>Name Table</strong> contains any name found inside the package (import classes, exports, and export properties, for example. Each name follows this structure:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Int32 Count</td>
+</tr>
+<tr>
+<td>Count * (-1)</td>
+<td>Each char as WCHAR</td>
+</tr>
+</tbody>
+</table>
+<h2><a href="#import-table" aria-hidden="true" class="anchor" id="import-table"></a>Import Table</h2>
+<p>The <strong>Import Table</strong> contains all classes and objects imported by the PCC. Each entry is 28 bytes in size:</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>Int64 Package Name (entry in Name Table)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int64 Class Name (entry in Name Table)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Int32 Link (entry in Import/Export Table)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Int64 Import Name (entry in Name Table)</td>
+</tr>
+</tbody>
+</table>
+<h2><a href="#export-table" aria-hidden="true" class="anchor" id="export-table"></a>Export Table</h2>
+<p>The Export Table contains all objects stored in the package. Each export can vary in size.</p>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Int32 Class (Object Index)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Super Class (Object Index)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Link</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Object Name (entry in Name Table)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Object Name Number</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Archetype (Object Index)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>UInt64 Object Flags</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Data Size</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Data Offset</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Int32 Count</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>16</td>
+<td>GUID</td>
+</tr>
+<tr>
+<td>(Count * 4)</td>
+<td>Unknown</td>
+</tr>
+</tbody>
+</table>
+<h1><a href="#nomenclature--contents" aria-hidden="true" class="anchor" id="nomenclature--contents"></a>Nomenclature + Contents</h1>
+<p>All PCCs follow various naming conventions that specify the game content they store. The tables below summarize these conventions.</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BioA</td>
+<td>Contain most level content, textures, meshes, etc. Rarely, there will be dialogues and related kismet sequences in these files.</td>
+</tr>
+<tr>
+<td>BioD</td>
+<td>Contain a majority of plot-related game content. This includes dialogues, cutscenes, matinee tracks, camera actors and scene staging, animation data, FaceFX data, kismet sequence objects, VFX content, GAW triggers, achievement triggers, and much more. There are also meshes/materials/effects in these files and there can be textures, as well. BioD PCC files tend to come in &quot;partners,&quot; a main PCC accompanied by a localized version that contains all dialogue-related content.</td>
+</tr>
+<tr>
+<td>BioG</td>
+<td>Human male and female meshes and materials for faces, hair, scalps, clothing, and armor. This includes Shepard.</td>
+</tr>
+<tr>
+<td>BioH</td>
+<td>Hench/Squadmate-specific files. Contain meshes, materials, effects, combat AI, and more.</td>
+</tr>
+<tr>
+<td>BioP</td>
+<td>These are key files. They control very basic things like level streaming, henchmen loading/location/availability, player relocation within a level, and more.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>BioA,</strong> <strong>BioD</strong>, and <strong>BioP</strong> files are organized by plot mission and/or location.</p>
+<table>
+<thead>
+<tr>
+<th>Abbreviation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cat001</td>
+<td>From Ashes DLC</td>
+</tr>
+<tr>
+<td>Cat002</td>
+<td>Priority: Thessia</td>
+</tr>
+<tr>
+<td>Cat003</td>
+<td>Priority: Citadel II (the Coup)</td>
+</tr>
+<tr>
+<td>Cat004</td>
+<td>Priority: Cerberus HQ (Cronos Station)</td>
+</tr>
+<tr>
+<td>CerJcb</td>
+<td>Arrae: Ex-Cerberus Scientists</td>
+</tr>
+<tr>
+<td>CerMir</td>
+<td>Priority: Horizon</td>
+</tr>
+<tr>
+<td>Cit001/2/3/4</td>
+<td>Citadel DLC Missions</td>
+</tr>
+<tr>
+<td>CitApt</td>
+<td>Citadel Apartment (Citadel DLC)</td>
+</tr>
+<tr>
+<td>CitCas</td>
+<td>Silver Coast Casino (Citadel DLC)</td>
+</tr>
+<tr>
+<td>CitSim</td>
+<td>Armax Arsenal Arena (Citadel DLC)</td>
+</tr>
+<tr>
+<td>CitHub</td>
+<td>Citadel Station</td>
+</tr>
+<tr>
+<td>End001</td>
+<td>Priority: Earth (before entering the Citadel)</td>
+</tr>
+<tr>
+<td>End002</td>
+<td>Priority: Earth (inside the Citadel)</td>
+</tr>
+<tr>
+<td>Gth001</td>
+<td>Priority: Perseus Veil &amp; Geth Dreadnought</td>
+</tr>
+<tr>
+<td>Gth002</td>
+<td>Priority: Rannoch</td>
+</tr>
+<tr>
+<td>GthLeg</td>
+<td>Rannoch: Geth Fighter Squadrons</td>
+</tr>
+<tr>
+<td>GthN7A</td>
+<td>Rannoch: Admiral Koris</td>
+</tr>
+<tr>
+<td>Kro001</td>
+<td>Priority: Sur'Kesh</td>
+</tr>
+<tr>
+<td>Kro002</td>
+<td>Priority: Tuchanka</td>
+</tr>
+<tr>
+<td>KroGar</td>
+<td>Priority: Palaven</td>
+</tr>
+<tr>
+<td>KroGru</td>
+<td>Attican Traverse: Krogan Team</td>
+</tr>
+<tr>
+<td>KroN7a</td>
+<td>Tuchanka: Turian Platoon</td>
+</tr>
+<tr>
+<td>KroN7b</td>
+<td>Tuchanka: Bomb</td>
+</tr>
+<tr>
+<td>Lev001/2/3/4</td>
+<td>Leviathan DLC</td>
+</tr>
+<tr>
+<td>MPCer</td>
+<td>N7: Cerberus Lab</td>
+</tr>
+<tr>
+<td>MPDish</td>
+<td>N7: Communication Hub</td>
+</tr>
+<tr>
+<td>MPNov</td>
+<td>N7: Cerberus Fighter Base</td>
+</tr>
+<tr>
+<td>MPRctr</td>
+<td>N7: Fuel Reactors</td>
+</tr>
+<tr>
+<td>MPSlum</td>
+<td>N7: Cerberus Abductions</td>
+</tr>
+<tr>
+<td>MPTwr</td>
+<td>N7: Cerberus Attack</td>
+</tr>
+<tr>
+<td>Nor</td>
+<td>Normandy Ship</td>
+</tr>
+<tr>
+<td>Omg000/1/2A/3/4</td>
+<td>Omega DLC Missions</td>
+</tr>
+<tr>
+<td>OmgHub</td>
+<td>Omega Station (Omega DLC)</td>
+</tr>
+<tr>
+<td>OmgJck</td>
+<td>Grissom Academy: Emergency Evacuation</td>
+</tr>
+<tr>
+<td>ProEar</td>
+<td>Prologue: Earth</td>
+</tr>
+<tr>
+<td>ProMar</td>
+<td>Priority: Mars</td>
+</tr>
+</tbody>
+</table>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

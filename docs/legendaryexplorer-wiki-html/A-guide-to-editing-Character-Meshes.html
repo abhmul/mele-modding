@@ -1,0 +1,700 @@
+﻿<html>
+
+<head>
+    <title> A guide to editing Character Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-to-editing-Character-Meshes"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="A guide to editing Character Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="A-guide-to-editing-Character-Meshes.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/A-guide-to-editing-Character-Meshes</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 23 Mar 2026 21:31:16 GMT</p></aside>
+        <article id="content">
+            <h1>A guide to editing Character Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#introduction" aria-hidden="true" class="anchor" id="introduction"></a>Introduction</h1>
+<p>When replacing meshes for characters such as Squadmates or well known characters you have to edit what is called a pcc. It is these files we edit in order to put our characters into new outfits or give them a new hairstyle.</p>
+<p>If you are looking to edit hair colour, eye colour or skin tint then I advise this tutorial: <a href="https://i.imgur.com/GUF9xJk.png" rel="nofollow ugc">How To Change Hair, Eye, and Skin Color for NPCS</a></p>
+<h1><a href="#patching" aria-hidden="true" class="anchor" id="patching"></a>Patching</h1>
+<p>Originally I was going to write a small section about Patching but then realised it was a broader subject that could do with its own tutorial which is where this <a href="Mounts,-Patching-and-Moddesc-oh-my.html" rel="nofollow ugc">Mounts, Patching, Moddesc oh my</a> comes in.</p>
+<p>I definitely class this is a companion piece to this guide/tutorial due to these types of mods having a high need for compatibility patches. But also because I explain Mounts and how they work, so you get a better idea of why your mod may not be showing if you have another installed for the same character.</p>
+<p>As sometimes the pcc's we use for these characters are shared between multiple characters.</p>
+<p>So I suggest a read of this tutorial as it gives a good idea of how patching works in Mass Effect modding, as well as some tips on creating <a href="Mounts,-Patching-and-Moddesc-oh-my.html#editing-moddesc-to-add-install-options-for-patch-files" rel="nofollow ugc">Installation Groups</a> for your mods. The example is for patches but groups can be used when making multiple outfits for one PCC so users can then choose what they want but not accidentally install two of the same option.</p>
+<p>However don't be discouraged as modding and seeing your mod in action is a great feeling. This is just to give you a heads up on Mounts, Patching and ModDesc for creating groups so you don't feel overwhelmed later if it comes up.</p>
+<p>I also highly suggest to check any patches for the games for files that have been fixed so your mod can include those fixes instead of overriding them. Due to your mod mounting higher than the Patches.</p>
+<p>I also suggest the LE3 Community Patch's optional Framework if it has a character you want to edit included.</p>
+<h1><a href="#tools-well-be-using" aria-hidden="true" class="anchor" id="tools-well-be-using"></a>Tools We'll Be Using</h1>
+<p>Legendary Explorer</p>
+<ul>
+<li>Asset Database</li>
+<li>Package Editor</li>
+<li>Mesh Explorer</li>
+<li>TFC Compactor</li>
+</ul>
+<p>ME3 Tweaks Mod Manager</p>
+<ul>
+<li>ASI Manager (Streaming Levels HUD)</li>
+</ul>
+<p>GIMP (or your preferred photo editing software but for this tutorial I will be showing GIMP as it is what I have access to)</p>
+<h1><a href="#getting-started" aria-hidden="true" class="anchor" id="getting-started"></a>Getting Started</h1>
+<p>From this point onwards I will assume you have your meshes ready for import if not follow these tutorials;</p>
+<ul>
+<li><a href="Guide-to-exporting-and-importing-meshes-(2026).html" rel="nofollow ugc">Guide to exporting and importing meshes (2026)</a></li>
+<li><a href="A-guide-for-Multiple-Material-Meshes.html" rel="nofollow ugc">A guide for Multiple Material Meshes</a></li>
+</ul>
+<h2><a href="#streaming-levels-hud" aria-hidden="true" class="anchor" id="streaming-levels-hud"></a>Streaming Levels HUD</h2>
+<p>The Streaming Levels HUD ASI is super handy to help work out what PCC you want to edit.</p>
+<p>You can find it in ME3 Tweaks Mod Manager &gt; Mod Management &gt; ASI Mod Manager (see image 01)</p>
+<p><img src="https://i.imgur.com/8HVUsON.png" alt="" />
+<a href="https://i.imgur.com/8HVUsON.png" rel="nofollow ugc">Image 01</a></p>
+<p>Once open click on the game you want to install the ASI for, then click on Streaming Levels HUD and then install ASI (see image 02)</p>
+<p><img src="https://i.imgur.com/a4XR8Su.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/a4XR8Su.png" rel="nofollow ugc">Image 02</a></p>
+<p>Then in game you get to the area you want to edit. On top left you will green and yellow text such as image 03 below. In my case I went to the area Garrus is to see what PCC's are being used there.</p>
+<p><img src="https://i.imgur.com/GUF9xJk.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/GUF9xJk.png" rel="nofollow ugc">Image 03</a></p>
+<p>So why do we do this? We do this to better work out what PCC we may need to edit in the area we go to. So when we use asset database we can compare what we search for there with what is being used in the scene we take screenshots of to see currently used packages in that area/scene. This is especially helpful when you are looking for one specific location/scene to edit.</p>
+<h2><a href="#asset-database" aria-hidden="true" class="anchor" id="asset-database"></a>Asset Database</h2>
+<p>Now for companions or others such as Joker or Anderson we need to edit all PCC's their meshes show up in, in order for our edits to show up. Unless you are just editing one instance of them, however its still good to use Asset database. As it is a great tool to use to find these PCC's if you know what you're looking for.</p>
+<p>In Legendary Explorer go to the utilities tab and the asset database (see image 04)</p>
+<p><img src="https://i.imgur.com/ziSnDsn.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ziSnDsn.png" rel="nofollow ugc">Image 04</a></p>
+<p>If you have already scanned the game to create the database for the game you're editing it will look something like this (see image 05)</p>
+<p><img src="https://i.imgur.com/Kl0zvbt.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/Kl0zvbt.png" rel="nofollow ugc">Image 05</a></p>
+<p>For more detailed information on the other tabs we won't be using in this tutorial for Asset Database including setting up the database see this guide <a href="Finding-in-game-assets-quickly-(Asset-Database).html" rel="nofollow ugc">Finding in game assets quickly</a> by <a href="https://www.nexusmods.com/masseffectlegendaryedition/users/10825753" rel="nofollow ugc">Kinkojiro</a></p>
+<p>However if you want to generate a new database go to Database and generate new database (see image 06)</p>
+<p><img src="https://i.imgur.com/4GNLKw8.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/4GNLKw8.png" rel="nofollow ugc">Image 06</a></p>
+<h3><a href="#characters-file-names" aria-hidden="true" class="anchor" id="characters-file-names"></a>Characters File Names</h3>
+<p>Some are straight forward but I will still write them, others have unique code names. So this list will show what they are known as usually in packages as well the short hand used in their unique meshes and textures. When not listed it means they don't have a unique mesh/texture and instead use generic outfits that are shared, and/or use morphs to define a unique face.</p>
+<p>When not using unique assets this does make it a bit harder to locate their packages but this is where the ASI I showed you how to install comes in handy.</p>
+<h3><a href="#le3-character-file-names" aria-hidden="true" class="anchor" id="le3-character-file-names"></a><strong>LE3 Character File Names</strong></h3>
+<p>First you will want <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/13" rel="nofollow ugc">LE3 Community Patch</a> and from that same page the Information For Modders file. This will help you find which files you need to edit for NPCs and which are covered by the patch.</p>
+<p>Table below is for LE3 Squadmates.</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Package</th>
+<th>Assets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ashley</td>
+<td>Ashley</td>
+<td>Ash/Ashley</td>
+</tr>
+<tr>
+<td>Garrus</td>
+<td>Garrus</td>
+<td>Gar/Garrus</td>
+</tr>
+<tr>
+<td>Kaidan</td>
+<td>Kaidan</td>
+<td>Kai/Kaiden</td>
+</tr>
+<tr>
+<td>Liara</td>
+<td>Liara</td>
+<td>Lia/Liara</td>
+</tr>
+<tr>
+<td>James</td>
+<td>Marine</td>
+<td>San/James</td>
+</tr>
+<tr>
+<td>Javik</td>
+<td>Prothean</td>
+<td>Prn/Pro</td>
+</tr>
+<tr>
+<td>Tali</td>
+<td>Tali</td>
+<td>TLI/Tali</td>
+</tr>
+<tr>
+<td>EDI</td>
+<td>EDI</td>
+<td>EDI</td>
+</tr>
+<tr>
+<td>Jack</td>
+<td>Jack</td>
+<td>JCK/Jack</td>
+</tr>
+<tr>
+<td>Aria</td>
+<td>Aria</td>
+<td>ARA/Aria</td>
+</tr>
+<tr>
+<td>Cortez</td>
+<td>Cortez</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Brooks</td>
+<td>Femme</td>
+<td>FTL</td>
+</tr>
+<tr>
+<td>Joker</td>
+<td>Joker</td>
+<td>Joker</td>
+</tr>
+<tr>
+<td>Anderson</td>
+<td>Anderson</td>
+<td>Anderson</td>
+</tr>
+<tr>
+<td>Hackett</td>
+<td>Hackett</td>
+<td>Hackett</td>
+</tr>
+</tbody>
+</table>
+<h3><a href="#le2-character-file-names" aria-hidden="true" class="anchor" id="le2-character-file-names"></a><strong>LE2 Character File Names</strong></h3>
+<p>Please be aware some characters use outfits with generic names rather than part of their character name. Such as Jacob's armour is called HMM_ARM_MEDe. But if you can locate their files, you are halfway there. Another part of this tutorial will be showing how to find what else they use via references.</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Package</th>
+<th>Assets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thane</td>
+<td>Assassin</td>
+<td>THN/Thane</td>
+</tr>
+<tr>
+<td>Jack</td>
+<td>Convict</td>
+<td>JCK/Jack</td>
+</tr>
+<tr>
+<td>Grunt</td>
+<td>Grunt</td>
+<td>GNT/Grunt</td>
+</tr>
+<tr>
+<td>Jacob</td>
+<td>Leading</td>
+<td>JCB/Jacob</td>
+</tr>
+<tr>
+<td>Legion</td>
+<td>Geth</td>
+<td>LEG/Legion</td>
+</tr>
+<tr>
+<td>Garrus</td>
+<td>Garrus</td>
+<td>GAR/Garrus</td>
+</tr>
+<tr>
+<td>Samara</td>
+<td>Mystic</td>
+<td>Sam/Samara</td>
+</tr>
+<tr>
+<td>Mordin</td>
+<td>Professor</td>
+<td>MOR/Mordin</td>
+</tr>
+<tr>
+<td>Tali</td>
+<td>Tali</td>
+<td>TLI/Tali</td>
+</tr>
+<tr>
+<td>Kasumi</td>
+<td>Thief</td>
+<td>KSM/Kasumi</td>
+</tr>
+<tr>
+<td>Zaeed</td>
+<td>Veteran</td>
+<td>Zad/Zaeed</td>
+</tr>
+<tr>
+<td>Miranda</td>
+<td>Vixen</td>
+<td>Mir/Miranda</td>
+</tr>
+</tbody>
+</table>
+<h3><a href="#le1-character-file-names" aria-hidden="true" class="anchor" id="le1-character-file-names"></a><strong>LE1 Character File Names</strong></h3>
+<p>LE1 is now much easier thanks to <a href="https://www.nexusmods.com/masseffectlegendaryedition/users/41770405" rel="nofollow ugc">rondeeno</a> and the <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/23" rel="nofollow ugc">LE1 Community Patch</a> as most NPCs and Squadmates now have their own package files thanks to the framework that was added.</p>
+<p>You will need to download the community patch in order to get some or all of the character files you need to edit.</p>
+<p>Squadmates will have an extra package alongside the BioNPC files, their Hench_C file. Characters like Jenkins due to being a squadmate for a short period also has a Hench_C file. If you don't find a Hench_C file in the patch itself you will want to grab that from the game files.</p>
+<p>Squadmate example:</p>
+<p>Kaidan</p>
+<ul>
+<li>BIOG_HumanMale_Hench_C</li>
+<li>BIONPC_Kaidan</li>
+<li>BIONPC_Kaidan_Normandy</li>
+<li>BIONPC_Kaidan_Romance</li>
+</ul>
+<p>NPC Example:</p>
+<p>Anderson</p>
+<ul>
+<li>BIONPC_Anderson</li>
+<li>BIONPC_Anderson_Casual</li>
+</ul>
+<p>If making new outfits for Squadmates, I suggest <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2513" rel="nofollow ugc">Appearance Modification Menu LE1</a> as an alternative method as that means your outfits will be more easily compatible with mods giving them new hair, heads and such.</p>
+<p>Unless making a overhaul in which case you may want to patch for mods changing their appearance. For example <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2978" rel="nofollow ugc">Becka's Normandy NPC Tweaks (LE1)</a> has a patch for my <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/1471" rel="nofollow ugc">Kaidanhaul and Jokerhaul (LE1)</a></p>
+<h2><a href="#using-asset-database" aria-hidden="true" class="anchor" id="using-asset-database"></a>Using Asset Database</h2>
+<p>Now we have our list we can search for the character we want to work on, in my LE2 examples I will be using Garrus as there is something else I want to show as LE2 has some unique issues that in this case are luckily an easy fix.</p>
+<p>However first lets open up another Asset Database and in one type in the search with the Files tab open the character we're searching for using the tables above to better find them. And here is the why I have in some cases two instances of Asset Database open. It is so I can have both File tab open and the meshes tab open, this way we can compare to see what PCC's actually have the meshes we want to edit in them.</p>
+<p>As in some cases we may have PCC's with the character name that don't actually require editing due to not housing the meshes we want to edit. You could just use the meshes tab but to be on safe side I do have both open in order to compare on what needs editing and what doesn't need editing. (see image 07)</p>
+<p><img src="https://i.imgur.com/vgX9S9w.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/vgX9S9w.png" rel="nofollow ugc">Image 07</a></p>
+<p>Now we click on the mesh in my case TUR_HED_PROGarrus_Damage_MDL as his armours don't have his name in them and then I compare the list of usages on the right with meshes to the list of PCC's in my file search. (see image 08)</p>
+<p>So now to explain which we use when there are more than one, why? Simply that with Legendary Edition patches were made as separate &quot;DLC&quot; and therefore mount higher than the basegame so if we were to use the basegame version of the file we wouldn't have any fixes done in the DLC_METR_Patch01. So if you ever see that latter name when there are duplicates always use that version instead.</p>
+<p>In the Image 08 below I show this highlighted in red. Highlighted in green is the mesh I mentioned and highlighted in yellow are the PCC's I would require. As you can see comparing the right list to the left we do not need to edit the LOC_INT files as they do not contain the meshes.</p>
+<p><img src="https://i.imgur.com/wengGGQ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/wengGGQ.png" rel="nofollow ugc">Image 08</a></p>
+<p>Now we know which ones we want right click on the PCC name on either file tab or meshes tab and click open in Windows explorer (see image 09)</p>
+<p><img src="https://i.imgur.com/wxjkq2Q.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/wxjkq2Q.png" rel="nofollow ugc">Image 09</a></p>
+<p>Now copy this pcc into your mods folder, repeating until you have all the PCC's you require to edit (see image 10)</p>
+<p><img src="https://i.imgur.com/dBMm4u8.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/dBMm4u8.png" rel="nofollow ugc">Image 10</a></p>
+<p>Now for characters like Garrus he has two unique head meshes in LE2 this means I also need to check what PCC's that is in, as that is another mesh I would need to edit. Especially since the mod I am creating will be editing the head. If you want to see the mesh you're clicking on Press Toggle Mesh Rendering at the bottom of the middle bar, with doing this I can see when clicking on TUR_HED_PROGarrus_MDL that is the other mesh I would need to edit. (see image 11)</p>
+<p><img src="https://i.imgur.com/CqMZhvC.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/CqMZhvC.png" rel="nofollow ugc">Image 11</a></p>
+<p>Now as you can see we can now see the mesh in the middle section, as well as another PCC I would require to edit (see image 12)</p>
+<p><img src="https://i.imgur.com/quN34Oz.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/quN34Oz.png" rel="nofollow ugc">Image 12</a></p>
+<p>Now before I start editing these files once I have all the ones I need I copy them to a seperate folder somewhere else, usually my workspace folders. So in case I mess anything up I don't have to do all that again to get the file. Only slightly increases the workflow speed but also a nice thing to do if its a character I also regularly make mods for, as then I have a starting point each time.</p>
+<p>And when I successfully make edits that could then work as a base for other mods I also tend to back those up into their own folders as well. (see image 13)</p>
+<p><img src="https://i.imgur.com/hyr8t62.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/hyr8t62.png" rel="nofollow ugc">Image 13</a></p>
+<h1><a href="#creating-our-mod" aria-hidden="true" class="anchor" id="creating-our-mod"></a>Creating our Mod</h1>
+<p>So now we know how to use asset database and the asi, we can now start making the edits we want to make on the files for our mod idea. For this which is a LE2 mod I will be showing replacing the head, outfit which also include importing new textures and editing material colours. So this will be a combination of import and cloning.</p>
+<p>Now for LE2 the first rule is remember when importing a mesh always use Import as Single LOD. I will be covering this again in the steps but stating it now as well. As it is an important part of LE2 mesh modding.</p>
+<p>I will also be showing how to fix a common bug when editing meshes in LE2, it does happen in LE3 as well and the fix will work there as well but it happens much less in LE3 than it does in LE2. It now has the name of melting face bug and you will see why when we come to editing the head on its own, before we touch outfits.</p>
+<p>Everything shown in this section can be used for LE3 as well, except LE3 does not have a Import as Single-LOD requirement, only when the same bug shows up. Though some still use that automatically as well due to fixing the YAW issue if you forgot to fix it in UDK.</p>
+<p>Another thing you must know before moving onto modding LE2 characters is that squadmates do not have their own Non-Combat outfits for down time like they do in LE3. Instead whatever armour you choose is what they wear on the Normandy for example.</p>
+<p>So if you're planning to make a LE3 mod that just edits their down time outfits, all you need to edit is the _NC variant of their packages. These are the files your squadmates use when on the Normandy and when roaming about in places where they are not wearing armour, such as some citadel scenes.</p>
+<p>If using the LE3 Community Patch Framework you will also have NPC files for characters such as Joker.</p>
+<h2><a href="#editing-the-head" aria-hidden="true" class="anchor" id="editing-the-head"></a>Editing the Head</h2>
+<p>I am starting with the head to show the bug that happens when you are only editing the head. This is so if you decide you only want to edit the head you will know how to fix the bug.</p>
+<p>So we want to first open Package Editor (see Image 14)</p>
+<p><img src="https://i.imgur.com/MKLfumW.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/MKLfumW.png" rel="nofollow ugc">Image 14</a></p>
+<p>Now with Package Editor open we can open our package files by either going to File &gt; Open then locating the PCC in our mod CookedPCConsole folder (see Image 15)</p>
+<p><img src="https://i.imgur.com/ic8zCgK.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ic8zCgK.png" rel="nofollow ugc">Image 15</a></p>
+<p>or dragging our PCC onto the right side of the Package Editor Window (see Image 16)</p>
+<p><img src="https://i.imgur.com/rIQ1aTb.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/rIQ1aTb.png" rel="nofollow ugc">Image 16</a></p>
+<p>Going back to our <a href="A-guide-to-editing-Character-Meshes.html#le2-character-file-names" rel="nofollow ugc">LE2 Character File Names List</a>/<a href="A-guide-to-editing-Character-Meshes.html#le3-character-file-names" rel="nofollow ugc">LE3 Character File Names List</a> we can compare to the file. Such as to make those lists I compared the files.</p>
+<p>In this instance because I am editing Garrus I want to go to BIOG_TUR as TUR is short for Turian and then BIOG_TUR_HED_PROMorph as this is where his head is located. Then open it up and then open up PROGarrus and click on TUR_HED_PROGarrus_Damage_MDL(SKeletalMesh) as this is the head mesh for Garrus as its post recruitment scene so he already has a scarred face. If we click on the Mesh tab we will see the mesh like he did in Asset Database (see Image 17)</p>
+<p><img src="https://i.imgur.com/eRC5tQC.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/eRC5tQC.png" rel="nofollow ugc">Image 17</a></p>
+<h3><a href="#mass-renaming-assets" aria-hidden="true" class="anchor" id="mass-renaming-assets"></a>Mass Renaming Assets</h3>
+<p>Now we're going to edit the names of the meshes and textures first, while I wouldn't have a different version between romance head and default head, this is a way for you to have differences in each scene without the game possibly loading it from another PCC that is streaming in.</p>
+<p>So we go to Tools &gt; Convenience Tools &gt; Search and Replace Names (see image 18)</p>
+<p><img src="https://i.imgur.com/zDmxs9k.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/zDmxs9k.png" rel="nofollow ugc">Image 18</a></p>
+<p>In the first pop up window we want to write the part of the asset names we want to edit, so where it says search text type part of the asset name you want to change, for example mine is HED_PROGarrus and when ready press OK (see Image 19)</p>
+<p><img src="https://i.imgur.com/WLBmn6y.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/WLBmn6y.png" rel="nofollow ugc">Image 19</a></p>
+<p>And now in next window we want to write what we want it changed to, so for me I change replacement text to HED_PROGarrus_ROM ROM being for romance since this is one of his romance PCC's and when ready press OK (see Image 20)</p>
+<p><img src="https://i.imgur.com/dEchWCQ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/dEchWCQ.png" rel="nofollow ugc">Image 20</a></p>
+<p>On next popup press OK, this is just a warning references can break. I personally have not ran into this. But doing this at the start does make it easier to start fresh in case it does. (see image 21)</p>
+<p><img src="https://i.imgur.com/XtFqcB0.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/XtFqcB0.png" rel="nofollow ugc">Image 21</a></p>
+<p>Then you will get a message telling you how many names were replaced, you can press OK (see Image 22)</p>
+<p><img src="https://i.imgur.com/nM0P71h.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/nM0P71h.png" rel="nofollow ugc">Image 22</a></p>
+<h3><a href="#head-textures" aria-hidden="true" class="anchor" id="head-textures"></a>Head Textures</h3>
+<p>Now lets move onto textures so when we import the mesh the textures will look correct on the mesh.</p>
+<p>In my case the textures I need to replace to my Saren based ones are;</p>
+<p>TUR_HED_PROGarrus_ROM_Damage_Norm
+TUR_HED_PROGarrus_ROM_Damage_Diff
+TUR_HED_PROGarrus_ROM_Damage_Spec</p>
+<p>So we click on the first one, go to the texture tab and where it says Texture Cache: with a drop down menu below? We want to change that to Create new TFC and then click on Import from File (see Image 23)</p>
+<p><img src="https://i.imgur.com/vyKObUN.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/vyKObUN.png" rel="nofollow ugc">Image 23</a></p>
+<p>and then we locate our texture in our folders and then click Open (see Image 24)</p>
+<p><img src="https://i.imgur.com/OBzTRKo.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/OBzTRKo.png" rel="nofollow ugc">Image 24</a></p>
+<p>And then this window will pop up (see Image 25)</p>
+<p><img src="https://i.imgur.com/GuzDKFg.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/GuzDKFg.png" rel="nofollow ugc">Image 25</a></p>
+<p>In mine it says Textures_DLC_MOD_Saren_as_Garrus. It should automatically add the name of your DLC mod onto the end, do not change that. Then press OK</p>
+<p>Now Repeat for your other textures making sure to switch the drop down menu on the Texture Cache to your now new TFC (see Image 26)</p>
+<p><img src="https://i.imgur.com/JbLxDtj.png" alt="" />
+<a href="https://i.imgur.com/JbLxDtj.png" rel="nofollow ugc">Image 26</a></p>
+<p>Now when we come to the Spec if you are using a texture you made for LE3 you may need to edit the texture to match LE2 Spec. So first extract the vanilla texture using Export to File (see Image 27) then export it to whatever folder you want.</p>
+<p>This is also a good way to compare the Diffuse and normal maps as well if required, in this case for me I only need to compare my spec map to Garrus' default spec map.</p>
+<p><img src="https://i.imgur.com/LRxOaLz.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/LRxOaLz.png" rel="nofollow ugc">Image 27</a></p>
+<p>Now open the textures in your preferred editing software, mine is GIMP as its the one I have access to. Now with both textures in your editing software we want to split the layers into their channels. For my ME3 spec I made for Saren it has alpha, however LE2 is using DXT1 which means no alpha. We can see what format a texture is in if we go to the properties tab while the texture is selected in Package Editor as seen in Image 28</p>
+<p><img src="https://i.imgur.com/KZW6Vrk.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/KZW6Vrk.png" rel="nofollow ugc">Image 28</a></p>
+<p>Now I know in GIMP I would need to decompose my ME3 texture to RGBA and the LE2 texture to RGB as DXT1 has no alpha channel.</p>
+<p>So with both textures open I go to Colors &gt; Components &gt; Decompose (see Image 29)</p>
+<p><img src="https://i.imgur.com/AthHps2.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/AthHps2.png" rel="nofollow ugc">Image 29</a></p>
+<p>On the next popup for the texture with an Alpha I would choose Color Model: RGBA (see Image 30)</p>
+<p><img src="https://i.imgur.com/978HmZN.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/978HmZN.png" rel="nofollow ugc">Image 30</a></p>
+<p>Then we can see on the right panel the channels have been broken down to layers, the first active one being the Red channel (see Image 31)</p>
+<p><img src="https://i.imgur.com/LtdOSZI.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/LtdOSZI.png" rel="nofollow ugc">Image 31</a></p>
+<p>Now decompose the other texture, for mine it is Color Model: RGB (see Image 32)</p>
+<p><img src="https://i.imgur.com/gzsgyy3.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/gzsgyy3.png" rel="nofollow ugc">Image 32</a></p>
+<p>Now if want to compare side by side rather than switching between windows first close the non decomposed versions of the textures, as we will be recomposing the one we are editing when ready. Then go to Windows &gt; Untick Single-Window Mode (see image 33)</p>
+<ul>
+<li>this will mean you can compare side by side rather than switching between the windows, but only do this if you want. This is just part of my process I thought I would share but is not at all required.</li>
+</ul>
+<p><img src="https://i.imgur.com/neeBMzQ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/neeBMzQ.png" rel="nofollow ugc">Image 33</a></p>
+<p>Now make edits to your texture comparing red channel to red channel, green to green, blue to blue and alpha to alpha as well if required. For example I can see my Spec already needs adjusting on the Red channel. My spec left side and the default/vanilla spec's red channel on the right (see image 34)</p>
+<p><img src="https://i.imgur.com/xXcfKVA.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/xXcfKVA.png" rel="nofollow ugc">Image 34</a></p>
+<p>Once done we are ready to pack our textures back into one layer and all channels applied together. Go to Colors &gt; Components &gt; Compose (see Image 35)</p>
+<p><img src="https://i.imgur.com/o4EO5fI.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/o4EO5fI.png" rel="nofollow ugc">Image 35</a></p>
+<p>Then choose the format you require such as for me it is RGB, also in this window you will see your layers listed below the choice, this shouldn't need touching unless you moved your layers around. When ready press OK (see Image 36)</p>
+<p><img src="https://i.imgur.com/rDImaps.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/rDImaps.png" rel="nofollow ugc">Image 36</a></p>
+<p>Now export your texture and import it into the Package as we previously did for the other textures.</p>
+<p>If you imported a texture multiple times and this was the only edit you was going to do then we would use TFC compactor in order to remove any unused textures such as our previous imports. Such as if you noticed afterwards your imported texture was in a different format to the one you imported over which would cause some visual issues in game.</p>
+<p>For example the texture might show up as extremely bright or be extremely dark.</p>
+<h3><a href="#tfc-compactor" aria-hidden="true" class="anchor" id="tfc-compactor"></a>TFC Compactor</h3>
+<p>Now if we were finished with our meshes and textures we'd want to use TFC compactor to remove any unused textures from the process (see image 37)</p>
+<p><img src="https://i.imgur.com/N1pMXq8.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/N1pMXq8.png" rel="nofollow ugc">Image 37</a></p>
+<p>Once the screen opens you will see something like this in image 38</p>
+<ul>
+<li>where it says Select base compaction directory, click on it and navigate it to your DLC_Mod folder</li>
+</ul>
+<p><img src="https://i.imgur.com/7srDMCi.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/7srDMCi.png" rel="nofollow ugc">Image 38</a></p>
+<p>As you can see in Image 39 mine now says DLC_MOD_Saren_as_Garrus as that is my DLC folder, this is also what is ticked on the left as that is what it will be looking through to unpack and then repack.</p>
+<p>Below you will see a section that says Staging Directory this needs a folder that is empty but also on a drive with space so it can unpack in this folder and repack.</p>
+<p>Mine is D:\MELE\My MELE Mods\tfc</p>
+<p><img src="https://i.imgur.com/IgR8cei.png" alt="" />
+<!-- raw HTML omitted -->![https://i.imgur.com/IgR8cei.png](Image 39)</p>
+<p>Now once this is all sorted we should be allowed to click on Compact TFC, if everything is working it will repack your TFC</p>
+<h3><a href="#head-mesh" aria-hidden="true" class="anchor" id="head-mesh"></a>Head Mesh</h3>
+<p>Now we want to import our edited/new mesh. So to open Mesh Explorer from within the Package Editor so it goes straight to our mesh right click the mesh name, and open in Mesh explorer. In my example I am right clicking on our renamed TUR_HED_PROGarrus_ROM_Damage_MDL(SKeletalMesh) (see Image 40)</p>
+<p><img src="https://i.imgur.com/mfF5VZd.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/mfF5VZd.png" rel="nofollow ugc">Image 40</a></p>
+<p>Now for importing the mesh over the mesh we are editing, right click on the mesh and click Replace from single LOD from UDK (see image 41)</p>
+<ul>
+<li>Don't worry if textures look messed up, once we import the mesh they should look correct</li>
+<li>you can use with Replace Mesh from UDK (as of 07. Nov .2025 I advise best to use this instead)</li>
+<li>or Replace single LOD from UDK. If you run into issues see Melting Face Bug section below.</li>
+</ul>
+<p><img src="https://i.imgur.com/7fVQZxo.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/7fVQZxo.png" rel="nofollow ugc">Image 41</a></p>
+<p>Now if I was to load the game to this scene, the mesh due to having a unique name it should show up with my edits, however Garrus is one of the characters that runs into an unfortunate bug these days named Melting Face bug. If it happens to turn out a character who doesn't have the face bug you will be okay just editing the head mesh,</p>
+<h3><a href="#melting-face-bug" aria-hidden="true" class="anchor" id="melting-face-bug"></a>Melting Face Bug</h3>
+<p>This bug in all 3 games and happens to multiple characters including non squadmates, so if you ever run into it and you will know if you do. This is why I advise to test your mesh edits in both cutscenes and when first entering a place, or when they are idle. Such as Miranda at her desk or Garrus doing his calibrating.</p>
+<p>For characters such as Jack, Garrus, Grunt, Miranda, and some others part of their face mesh will look like its stretching or melting. Some more were discovered as initially we believed it was just Garrus and Miranda, then someone experienced it with Grunt and then with Jack. So I am sure others will run into it as well, this is why its good to be aware of this bug if you plan to make character mods that edit their meshes.</p>
+<p><img src="https://i.imgur.com/jk3zzea.png" alt="" />
+<a href="https://i.imgur.com/jk3zzea.png" rel="nofollow ugc">Melting Face Bug Image Link </a></p>
+<p>If you run into this bug, thankfully there is an easy fix. May take some time depending on amount of Packages you need to edit.</p>
+<p>The fix for LE2 is explained nicely <a href="https://www.nexusmods.com/masseffectlegendaryedition/articles/178" rel="nofollow ugc">here</a> by beccatoria</p>
+<p>For Le1 you want to add the m_nMinAutoLODLevel property in the BioPawnChallengeScaledType and set it to 0 if it isn't already.</p>
+<p>If you were planning on just editing the head mesh you are now finished, and if you haven't already please read <a href="Mounts,-Patching-and-Moddesc-oh-my.html" rel="nofollow ugc">Mounts, Patching, Moddesc oh my</a> that I link again now, but also linked at the beginning of the tutorial.</p>
+<h1><a href="#editing-the-body" aria-hidden="true" class="anchor" id="editing-the-body"></a>Editing the Body</h1>
+<p>Editing the body mesh is the same method as editing the head mesh, so in this next part I will be showing you how to use cloning, and changing references.</p>
+<p>In this case with cloning if the textures aren't imported over the original texture it means texture mods that edit those same textures will edit your mod as well. As long as it is installed before MEM mods. If you don't want the texture able to be edited, after we have finished cloning export the textures and import them straight back in to your DLC tfc like previously with the head. This will give it a new ID.</p>
+<h2><a href="#using-le3-as-an-example" aria-hidden="true" class="anchor" id="using-le3-as-an-example"></a>Using LE3 as an Example</h2>
+<p>So since I've shown editing a character in LE2 now we will edit a character in LE3 since as I said most things follow the same rules, except if importing a mesh we only need to really use Replace single LOD from UDK if we run into issues such as melting face, though it is less common than in 2.</p>
+<p>So for this example I am going to show editing a Non Combat PCC, in this case the one for James &quot;BioH_Marine_00_NC&quot; as if we look at our list from earlier James is Marine in the files.</p>
+<p>If we want to give a character an existing mesh in the game then we can do it via cloning, and then changing the references.</p>
+<p>So with both packages open side by side, the one you are cloning from and the one you are cloning to, locate the assets in the package that has the assets you want to use, and then the folder in the package you are editing you want to clone them to. Drag the asset from the package that has them to the package you are editing for your DLC mod. Clicking clone all references on the pop up window (see image )</p>
+<ul>
+<li>if your materials, textures and mesh are all in different sub folders with other textures and materials, first drag the folder and then its sub folders using Add Only button on pop up window (highlighted in yellow in image 42) and then the material over and clone all references and then the mesh.</li>
+</ul>
+<p><img src="https://i.imgur.com/hMMfbML.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/hMMfbML.png" rel="nofollow ugc">Image 42</a></p>
+<p>Now save, I advise saving each step that is a success so you don't have to repeat this step.</p>
+<p>Now lets change the material and mesh references to our cloned material and mesh. We could use Tools &gt; Convenience Tools &gt; Replace all references to selection or do it manually.</p>
+<ul>
+<li>For the material I only advise using this when the material has more than two or three references
+<ul>
+<li>if there is only 2 manual references (not counting the mesh references as manually we don't have to change those) takes same time as using this tool and then editing the mesh back to its original material. Why would we edit the material back? in cases of some meshes that get shared with others there is a chance the wrong material would load for them if the package you are editing gets streamed in before their file.</li>
+</ul>
+</li>
+<li>For meshes I definitely advise using this tool as it is quite handy.</li>
+</ul>
+<p>So manual, right click the original material and then Find References (see Image 43)</p>
+<p><img src="https://i.imgur.com/d6mmOVZ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/d6mmOVZ.png" rel="nofollow ugc">Image 43</a></p>
+<p>The window that pops up now shows our references, the ones I highlight in Image 44 are the ones I want to edit. So we double click on the first reference.</p>
+<p><img src="https://i.imgur.com/FFhVDEk.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/FFhVDEk.png" rel="nofollow ugc">Image 44</a></p>
+<p>Now on this reference where it says Parent click on this, then in the box above where it shows the number same as the box in my case 1953 (see image 45)</p>
+<p><img src="https://i.imgur.com/Dd4wKxu.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/Dd4wKxu.png" rel="nofollow ugc">Image 45</a></p>
+<p>Now we want to change that number to the one that matches your material and then click Set (see Image 46)</p>
+<p><img src="https://i.imgur.com/TW6SbC6.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/TW6SbC6.png" rel="nofollow ugc">Image 46</a></p>
+<p>Now if you didn't close the references window make it visible again and go through each of the materialconstant refererences until it matches your mesh.</p>
+<p>In some cases if your mesh has more materials you will want to clone the material constant by right clicking it and clicking clone (see image 47)</p>
+<p><img src="https://i.imgur.com/GAAz9oD.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/GAAz9oD.png" rel="nofollow ugc">Image 47</a></p>
+<p>In your new cloned materialconstant change the Parent to the next material on your mesh. the material order must match the material order of the mesh.</p>
+<p>Now we want to make sure the skeletalmeshcomponent has all the material constant references, it is the asset above your material constant, open up Materials tab in this, click on it again just to make sure it is highlighted and press Add Array Element until you have the amount you need. (see Image 48)</p>
+<p><img src="https://i.imgur.com/kbePixz.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/kbePixz.png" rel="nofollow ugc">Image 48</a></p>
+<p>Click on our new item under materials and in the box above as before change the number to match the number of the new material constant and click set (see Image 49)</p>
+<p><img src="https://i.imgur.com/eanJr6d.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/eanJr6d.png" rel="nofollow ugc">Image 49</a></p>
+<p>Repeat for each materialconstant reference the original material had.</p>
+<p>Now for the mesh in package editor highlight the mesh by clicking on it and then go to Tools &gt; Convenience Tools &gt; Replace all references to selection (see image 50)</p>
+<p><img src="https://i.imgur.com/DowAtwQ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/DowAtwQ.png" rel="nofollow ugc">Image 50</a></p>
+<p>The window that pops up type in the number of the mesh on your keyboard and it should find it then press enter and it should select the number you typed, if not try again or scroll to find it and press OK (see Image 51)</p>
+<p><img src="https://i.imgur.com/7cGzN7c.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/7cGzN7c.png" rel="nofollow ugc">Image 51</a></p>
+<p>It will then tell you how many replacements it made.</p>
+<p>Now when you load your mod in non combat areas they character should be wearing the outfit you gave them.</p>
+<h2><a href="#materials-with-tints" aria-hidden="true" class="anchor" id="materials-with-tints"></a>Materials with Tints</h2>
+<p>Now say you have a mesh that is using a material that has tints, so takes the colour from the material rather than the texture itself. Now you want to edit it, I am hoping to show just how to do that in this quick part of the tutorial.</p>
+<p>You will need to change the name of the material, the colours, apply your mod and test in game a few times till you get the exact colour you want.</p>
+<p>Click on your material and here is where you need to change the colours (see Image 52)</p>
+<p><img src="https://i.imgur.com/PaqLejg.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/PaqLejg.png" rel="nofollow ugc">Image 52</a></p>
+<p>As you can also see this is where the emissive is, so you can change the colour here to match your outfit as well. So we will first use the emissive as an example.</p>
+<p>This is what it looks like by default in the game (see Image 53)</p>
+<p><img src="https://i.imgur.com/8TNeC8O.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/8TNeC8O.png" rel="nofollow ugc">Image 53</a></p>
+<p>So now lets open up the emissive section until we the Linear Colour (see Image 54)</p>
+<p><img src="https://i.imgur.com/qoWnImW.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/qoWnImW.png" rel="nofollow ugc">Image 54</a></p>
+<p>Open up the linear drop down menu by clicking on it, then personally I use the Advanced tab and as you can see its showing the blue that we saw in game (see Image 55)</p>
+<p><img src="https://i.imgur.com/TTv597s.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/TTv597s.png" rel="nofollow ugc">Image 55</a></p>
+<p>Pick the colour you want and if you want to already click on the others to change their colours. This is another reason why its good to look at the mesh in game, this way when looking at these tabs you might be able to work out which is which. Then test in game again (see Image 56)</p>
+<p><img src="https://i.imgur.com/VXcxwMH.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/VXcxwMH.png" rel="nofollow ugc">Image 56</a></p>
+<p>Keep editing until you're happy with the colours. This concludes this tutorial I hope it was useful.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

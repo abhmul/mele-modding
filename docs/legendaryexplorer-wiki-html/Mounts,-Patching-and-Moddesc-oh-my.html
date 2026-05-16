@@ -1,0 +1,378 @@
+﻿<html>
+
+<head>
+    <title> Mounts, Patching and Moddesc oh my - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mounts%2C-Patching-and-Moddesc-oh-my"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mounts, Patching and Moddesc oh my - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Mounts,-Patching-and-Moddesc-oh-my.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Mounts%2C-Patching-and-Moddesc-oh-my</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Sun, 20 Feb 2022 15:09:50 GMT</p></aside>
+        <article id="content">
+            <h1>Mounts, Patching and Moddesc oh my - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>So you've probably come across people talking about Patching mods for other mods. And you may be thinking why? or even How? This tutorial is in the hopes to teach you both. Because of focusing on mounts and patches I will go into depth on some subject matters.</p>
+<p>Before I can explain why or how let's first learn what Mounts are.</p>
+<h1><a href="#mounts" aria-hidden="true" class="anchor" id="mounts"></a>Mounts</h1>
+<p>So by now you probably know in ME we install our mods via Content first and then textures but some will be coming from other games and asking what load order should they install content mods.</p>
+<p>This is where Mounts come in. A mount is sort of similar to load order except you don't have to do anything, the mount itself determines what gets priority. The higher the mount number the higher priority it has.</p>
+<p>So if you have two mods. Mod A1 mounts at 4500 and Mod B1 mounts at 6000. Mod B1 will get priority. So if Mod A1 has BioP_Nor and Mod B1 has BioP_Nor, Mod B1's will override Mod A's BioP_Nor. So any edits done in A1 will not appear in game, instead only Mod B1's will only show.</p>
+<p>So unless a mod specifically says to install it first such as when a mod option requires another mod installing first in order to be able to install that option. Then generally the Mount will sort what has priority.</p>
+<p>When creating a mod in ME3 Tweaks Mod Manager's DLC Mod Starter Kit on the right hand side is Existing Known DLC, the numbers to the left of their name are the Mount Priority. The example image below (Image 01) points from the section where you put your mount number to already existing ones on the right. That have currently been added in the database.</p>
+<p><img src="https://i.imgur.com/rYgTRAI.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/rYgTRAI.png" rel="nofollow ugc">Image 01</a></p>
+<p>If making mods that, add, edits or replaces meshes (objects, outfits, NPC edits) it is best to mount on the lower end of the mount list unless your mod includes much more than just meshes.</p>
+<p>This is because if your mod gets overridden its much easier to notice something has gone wrong as the mesh won't show, it also won't break the game. It just visually won't show up. Where a mod that edits or creates new plotbools, conditionals and such are much less easier to notice. In fact you may end up four hours later in the game and notice something has gone wrong then. And then require to load up an earlier save.</p>
+<p><a href="https://me3tweaks.com/mods/known_dlc_mods" rel="nofollow ugc">Known DLC Mods</a>
+You can also see them here. Any marked in red are mounting at the same mount number , and the engine behavior will be undefined. As such, never use the same mount as another mod's, even if it's one of your own, as users can (and will!) try to install both. For the mods to work properly, they will need a unique mount number.</p>
+<p>If you want to know more about the other tabs on the create a mod section see <a href="https://github.com/ME3Tweaks/ME3TweaksModManager/blob/master/documentation/creating_a_mod.md" rel="nofollow ugc">here</a></p>
+<h1><a href="#why" aria-hidden="true" class="anchor" id="why"></a>Why?</h1>
+<p>Now we come onto the why we make patches, so in my example above if a user wanted to use both Mod A1 and Mod B1's version of BioP_Nor a patch would be required by the highest Mounted mod. In this case Mod B1 would be the mod that would need to host the patch as being the higher mounted mod it overrides any edits done by the lower mounted mod. So the higher monuted mod requires to host the patch, whether the lower mounted mod makes the Patch for the other to host, or the host mod creates the patch after getting the go ahead to create it.</p>
+<p>So if Mod A1 has open patch permissions, Mod B1 could create a patch for it.</p>
+<p>So why do we make patches? So users can use mods together that edit the same files.</p>
+<p>For example the biggest example of mods that need patches right now are mods that edit meshes of characters that share the same Package file (PCC)</p>
+<h1><a href="#how" aria-hidden="true" class="anchor" id="how"></a>How</h1>
+<h2><a href="#how-do-i-know-if-my-mod-needs-patching-for" aria-hidden="true" class="anchor" id="how-do-i-know-if-my-mod-needs-patching-for"></a>How do I know if my mod needs Patching for?</h2>
+<p>So first how do you know if your mod needs a patch for another? Personally I keep a list of my mods mount numbers in an excel spreadsheet so its just quicker for me to check my mounts.</p>
+<p>Now if a user comments on your mod asking for a patch you know your mod mount number but then want to check the other mods mount number.</p>
+<h2><a href="#checking-the-mount-of-the-other-mod" aria-hidden="true" class="anchor" id="checking-the-mount-of-the-other-mod"></a>Checking the Mount of the Other Mod</h2>
+<p>First if it has already been added to the database you can go here
+<a href="https://me3tweaks.com/mods/known_dlc_mods" rel="nofollow ugc">Known DLC Mods</a>
+and click on the tab that pertains to you. To see what mount the other mod mounts at.</p>
+<p>If it is higher than yours, then that mod is the one that would require to host the patch. Best to make a note on your main page what mods are not compatible with yours and an extra note if you are fine with them making a patch for your mod. If yours is higher then theirs, yours is the one that needs to host the patch.</p>
+<p>If the mod is not yet in the database, open up Legendary Explorer and go to the Utilities tab and open Mount Editor (See image 02)</p>
+<p><img src="https://i.imgur.com/eJXCPZQ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/eJXCPZQ.png" rel="nofollow ugc">Image 02</a></p>
+<p>When the window pops up it will look like Image 03</p>
+<p><img src="https://i.imgur.com/ylgPfa9.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ylgPfa9.png" rel="nofollow ugc">Image 03</a></p>
+<p>Click on Load Mount File and locate the Mount.dlc in the DLCs CookedPCConsole folder (see Image 04)</p>
+<p><img src="https://i.imgur.com/lkd7wf3.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/lkd7wf3.png" rel="nofollow ugc">Image 04</a></p>
+<p>This example uses my Body Diversity mod folder as you can see in the top bar the Mount.dlc is located in DLC_MOD_Body_Diversity_for_Mshep/CookedPCConsole. Click on it then open.</p>
+<p>Where it says Mount Priority is the Mount number, so this mod is 4447 (see Image 05)</p>
+<p><img src="https://i.imgur.com/oqF38Rd.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/oqF38Rd.png" rel="nofollow ugc">Image 05</a></p>
+<p>Now you've learnt how to manually check the Mount Priority, this is also how you can edit your own Mount if you ever need to update it.</p>
+<h2><a href="#patching-tips" aria-hidden="true" class="anchor" id="patching-tips"></a>Patching Tips</h2>
+<p>Do not make a patch without finding out if the other modder is okay with a patch, in some cases a mod page may already say somewhere its okay with patching, in which case you're good to go. Some also include articles with more information about the mod such as the mount number, whether patching is okay and such.</p>
+<p>For example my Garrus No Visor LE2 has this on the description page (See Image 06)</p>
+<p><img src="https://i.imgur.com/DrKoVaZ.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/DrKoVaZ.png" rel="nofollow ugc">Image 06</a></p>
+<p>Remember, everyone has the right to say no, it's rare these days that someone will say no. But they do have a right to say no, just as you have the right to ask about patches. Sometimes it can be how we talk to someone about patches, how much work is required or even they may not have time to make a patch and keep their own mods up to date while making sure the patch is up to date. So please remember be polite and try to be understanding.</p>
+<h3><a href="#the-mod-includes-assets-i-dont-have-permission-for" aria-hidden="true" class="anchor" id="the-mod-includes-assets-i-dont-have-permission-for"></a>The Mod Includes Assets I don't have Permission for</h3>
+<p>In other cases a mod may have files they cannot give permission for you to patch because they have assets made by a third party. Such as say you got permission from a simmer, you can't give permission to someone else to have that asset in their mods. That person would require getting permission from the same simmer unless they have open permissions. So unless the other person has permissions from the same person they can not include that file that includes their assets.</p>
+<h3><a href="#mod-with-lots-of-editsfiles" aria-hidden="true" class="anchor" id="mod-with-lots-of-editsfiles"></a>Mod with lots of Edits/Files</h3>
+<p>If your mod has many files it may just be too much work for them to implement the patch. Remember modding is a hobby and if both your mods have many files that are the same, it would be a lot of work to patch for.</p>
+<p>However you could offer to make your edits to their files and send them the patched files.</p>
+<p>This also goes for singular packages, if one person makes many edits and you only make a few, it may be a better idea to offer to implement your edits to their files.</p>
+<h2><a href="#example-of-when-i-had-to-make-a-patch" aria-hidden="true" class="anchor" id="example-of-when-i-had-to-make-a-patch"></a>Example of when I had to make a Patch</h2>
+<p>A recent example for me is for my Garrus No Visor LE2 mod which mounts at 4445, I was asked by user if I could make a patch for LE2 Alternative Bodies that mounts at 2600. As both our mods edit BioD_EndGm1_110ROMGarrus.pcc in order for their mods edits to work with mine I had to create the edits from my mod to their BioD_EndGm1_110ROMGarrus.pcc so my patch install option would include both our edits.</p>
+<p>The LE2 Alternative Bodies page had written on it that it was okay for me to create a patch for their mod, so I was good to go to make a patch for their mod in my next update.</p>
+<p>But what about if you're making a mod and want to see what mods edit the same files? So you can preemptively ask or check if a modder is okay with patches so your first version will have patches for those mods.</p>
+<h3><a href="#me3-tweaks-mod-manager-nexusmods-file-search" aria-hidden="true" class="anchor" id="me3-tweaks-mod-manager-nexusmods-file-search"></a>Me3 TWeaks Mod Manager NexusMods File Search</h3>
+<p>Well we can use under tools in ME3 Tweaks Mod Manager the Nexusmods File Search as show in Image 07 to search for mods already added to the database on what files they edit.</p>
+<p><img src="https://i.imgur.com/9NQgxtD.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/9NQgxtD.png" rel="nofollow ugc">Image 07</a></p>
+<p>First click on the game, in this case I click on Mass Effect LE as seen in Image 08</p>
+<p><img src="https://i.imgur.com/ORUTn81.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ORUTn81.png" rel="nofollow ugc">Image 08</a></p>
+<p>Now open up the drop down menu that says Main, Update, Optional etc and change it to Main, Update, Optional and Miscellaneous (see Image 09) As we really don't need to be checking old mod files or archived files.</p>
+<p><img src="https://i.imgur.com/XTCJuIN.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/XTCJuIN.png" rel="nofollow ugc">Image 09</a></p>
+<p>Now in the search bar we want to type in the full name of each PCC we edit including the .pcc or even the other file types if you edit them just include the name and the extension. For example in this case I have to search for BioD_EndGm1_110ROMGarrus.pcc (see image 10)</p>
+<p><img src="https://i.imgur.com/qCvoe0J.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/qCvoe0J.png" rel="nofollow ugc">Image 10</a></p>
+<p>In this you can see my mod edits that file, LE2 Alternative Bodies, Brooks Hair and Some More Default Femshep Replacers also edit that file. However in this case we are focusing on LE2 Alternative Bodies as that is my most recent example of where I made a patch, as it mounts lower than my mod.</p>
+<h3><a href="#creating-the-patch" aria-hidden="true" class="anchor" id="creating-the-patch"></a>Creating the Patch</h3>
+<p>So what do we do now? First create a folder in your mod folder for the patch of the other mod such as the example below in Image 11</p>
+<p><img src="https://i.imgur.com/88sD2Ob.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/88sD2Ob.png" rel="nofollow ugc">Image 11</a></p>
+<p>If you haven't already now download the other mod. Open its mod folder in ME3Tweaks Mod Manager and locate the file you need to create a patch for. Copy and paste it into your new folder in your mod folder such as my example in Image 12</p>
+<p><img src="https://i.imgur.com/ulMR0bc.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ulMR0bc.png" rel="nofollow ugc">Image 12</a></p>
+<p>Now make the same edits you did to your mod to that file. In my case I imported my mesh of Garrus with no visor as well as the fixes to stop his face from melting.</p>
+<p>Do not use the export bin and import bin to add your changes or theirs to the other PCC. Use the drag and drop feature. The export/import .bin can break things and is advised against.</p>
+<h3><a href="#editing-moddesc-to-add-install-options-for-patch-files" aria-hidden="true" class="anchor" id="editing-moddesc-to-add-install-options-for-patch-files"></a>Editing Moddesc to add install options for Patch files</h3>
+<p>Now you've finished your edits to the file from the other mod, you need to make an addition to the moddesc so it can be installed. Right click on your mod name in Me3Tweaks Mod Manager and click Moddesc.ini (see Image 13)</p>
+<p><img src="https://i.imgur.com/x8QHBs6.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/x8QHBs6.png" rel="nofollow ugc">Image 13</a></p>
+<p>In the window that pops up go to the Alternate DLC (Custom DLC) tab and then click + Add new Alternate DLC, then lets fill out the form once you open up your new install option (see image 14) If you haven't previously had an option click + Add new Alternate DLC twice. We will go as if you had to make two options.</p>
+<p><img src="https://i.imgur.com/uzKxIP0.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/uzKxIP0.png" rel="nofollow ugc">Image 14</a></p>
+<p>For both install options add as follows;</p>
+<p>Condition = COND_MANUAL
+This means the user has to pick an option, however one of the options has to have
+CheckedByDefault =  True
+This is required for what we are doing. As it makes a default option automatically ticked.
+(see Image 15)</p>
+<p><img src="https://i.imgur.com/ahlmqwd.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ahlmqwd.png" rel="nofollow ugc">Image 15</a></p>
+<p>Because we are making options where only one has to be picked we also need to make our options part of a group.
+OptionGroup = Casuals
+I named it casuals as the patch was for the casual outfit.
+(see Image 16)</p>
+<p>We make it part of a group so only one gets installed, otherwise whatever option installs last would get priority. This way we make it so the users choose either the non patched version or the patched version.</p>
+<p><img src="https://i.imgur.com/lmQKU8P.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/lmQKU8P.png" rel="nofollow ugc">Image 16</a></p>
+<p>ModOperation is what tells the install option what to do. We do the below version so when the option is installed it adds those files to the customdlc folder you specify in the ModDestDLC I explain next.
+ModOperation = OP_ADD_FOLDERFILES_TO_CUSTOMDLC</p>
+<p>ModDestDLC is how we tell the install option where to add the files. The files need to be directed to your DLC's CookedPCConsole folder starting with the folder that starts with DLC_MOD_</p>
+<p>Such as;
+ModDestDLC = DLC_MOD_LE2_Garrus_No_Visor\CookedPCConsole
+(see Image 17)</p>
+<p><img src="https://i.imgur.com/rIAnp8f.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/rIAnp8f.png" rel="nofollow ugc">Image 17</a></p>
+<p>Now ModAltDLC this has to be named after the folder that includes your optional files. Such as earlier when I made the Casuals_Only_AlternativeBodyPatch for my second install option it would be that such as below;</p>
+<p>First Install Option
+ModAltDLC = Casuals_Only
+(see Image 18)</p>
+<p><img src="https://i.imgur.com/tglGQAB.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/tglGQAB.png" rel="nofollow ugc">Image 18</a></p>
+<p>Second Install Option
+ModAltDLC = Casuals_Only_AlternativeBodyPatch
+(see Image 19)</p>
+<p><img src="https://i.imgur.com/4jUvVmv.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/4jUvVmv.png" rel="nofollow ugc">Image 19</a></p>
+<p>Now why do we do this? So the ModOperation OP_ADD_FOLDERFILES_TO_CUSTOMDLC adds the files from our ModAltDLC folder to the CookedPCConsole of our DLC folder when installing to our game directory.</p>
+<p>These two are pretty straight forward and can be pretty much whatever you want;</p>
+<p>FriendlyName = name you want for the install option
+Description = describe what this option does such as mentioning its the Patch version
+(see image 20)</p>
+<p><img src="https://i.imgur.com/G9lv5fw.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/G9lv5fw.png" rel="nofollow ugc">Image 20</a></p>
+<p>Now this next option isn't always a requirement, but if your mod option relies on another to work it is then definitely required. An example would be the Patch Framework you would need to add this to the option and define the LE3 Community Patch Framework. Otherwise your mod option would not work if the Framework was not installed. In some cases a lot use this also to ensure the modder they are patching for also gets downloads.</p>
+<p>DLCRequirements = here you write the DLC_MOD_Name of the dlc you're patching for or using as part of a base of your mod.
+(see image 21) in this case I add DLC_MOD_LE2AlternativeBodies as that is the name of the DLC_MOD folder in that mod. This makes it that in order to install this option you first have to install the mod that is required. Otherwise it gives the user a greyed out option with the reason the DLC is not installed</p>
+<p><img src="https://i.imgur.com/mBI4YoV.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/mBI4YoV.png" rel="nofollow ugc">Image 21</a></p>
+<h3><a href="#creating-a-no-install-option" aria-hidden="true" class="anchor" id="creating-a-no-install-option"></a>Creating a No Install Option</h3>
+<p>This may only be wanted if you have multiple install options that are groups, you may want to give your users the option to choose non of the options in the group you created, in this case you create another + Add new Alternate DLC.</p>
+<p>Condition = COND_MANUAL
+Just like our previous versions we want this to be manual so the user can choose it (see image 22 pink border)</p>
+<p>ModOperation = OP_NOTHING
+We choose nothing as we want this option to do nothing, so this option is basically the vanilla option. (see image 22 red border)</p>
+<p>OptionGroup = same as the others in the group you want to give this option to in my case Casuals (see image 22 green border)</p>
+<p>FriendlyName = Vanilla Version or describing what it does not do is a good option for the friendly name. For mine its Casuals - Do not Remove Visor
+Description = again just describe the option
+(see image 22 blue border)</p>
+<p><img src="https://i.imgur.com/bifHrkc.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/bifHrkc.png" rel="nofollow ugc">Image 22</a></p>
+<h3><a href="#what-shows-now-when-installing-via-me3tweaks-mod-manager" aria-hidden="true" class="anchor" id="what-shows-now-when-installing-via-me3tweaks-mod-manager"></a>What shows now when installing via me3tweaks mod manager</h3>
+<p><img src="https://i.imgur.com/CaBngWd.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/CaBngWd.png" rel="nofollow ugc">Image 23</a></p>
+<p>As you can see when applying the mod we now see all three options (within red border on Image 23 above) as well as some of the other options including a Patch for No Headgear for Squadmates.</p>
+<p>Now below in Image 24 you can see the greyed out option (I highlighted with the red box) for the LE2 Alternative Bodies Patch, this is because I am using the DLCRequirement option and this is what it looks like to the user when that mod is not installed.</p>
+<p><img src="https://i.imgur.com/ZXaeYYK.png" alt="" />
+<!-- raw HTML omitted --><a href="https://i.imgur.com/ZXaeYYK.png" rel="nofollow ugc">Image 24</a></p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

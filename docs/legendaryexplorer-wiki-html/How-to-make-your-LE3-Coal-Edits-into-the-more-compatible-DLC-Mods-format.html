@@ -1,0 +1,482 @@
+﻿<html>
+
+<head>
+    <title> How to make your LE3 Coal Edits into the more compatible DLC Mods format - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How to make your LE3 Coal Edits into the more compatible DLC Mods format - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-make-your-LE3-Coal-Edits-into-the-more-compatible-DLC-Mods-format</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Sat, 03 Jan 2026 15:57:43 GMT</p></aside>
+        <article id="content">
+            <h1>How to make your LE3 Coal Edits into the more compatible DLC Mods format - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>Whether you're updating your coalesced edits into the DLC mod format or someone just wanting to make their own DLC coal edits. I hope this tutorial will help you. This page is for LE3 though will work for ME3 OT too.</p>
+<h1><a href="#first-we-have-to-make-our-dlc-mod-using-me3-tweaks-mod-manager" aria-hidden="true" class="anchor" id="first-we-have-to-make-our-dlc-mod-using-me3-tweaks-mod-manager"></a>First we have to make our DLC mod using <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2" rel="nofollow ugc">ME3 Tweaks Mod Manager</a></h1>
+<ol>
+<li>Go to tools &gt; Generate new DLC Mod Starter Kit &gt; Pick the game you're making it for. (See Figure 01)</li>
+</ol>
+<p><img src="https://i.imgur.com/OZd7oox.png" alt="" /></p>
+<p><em>Figure 01</em></p>
+<ol start="2">
+<li>Fill in the DLC mod form (See Figure 02) further explanations can be found by hovering over the red exclamation points
+<ul>
+<li>Right side shows used Mount Numbers from the games as well as Mount Numbers used by mods.</li>
+<li>Remember Mount number, TKL number have to be a unique number</li>
+</ul>
+</li>
+</ol>
+<p><img src="https://i.imgur.com/1raWWJG.png" alt="" /></p>
+<p><em>Figure 02</em></p>
+<ol start="3">
+<li>Now to quickly go to your DLC mod folder Right click on your mod in the left panel and click open Mod Folder (see Figure 03)
+<img src="https://i.imgur.com/N6utNEk.png" alt="" /></li>
+</ol>
+<p><em>Figure 03</em></p>
+<h1><a href="#le3-dlc-coal-mods" aria-hidden="true" class="anchor" id="le3-dlc-coal-mods"></a><em>LE3 DLC Coal Mods</em></h1>
+<ol>
+<li>First you want to unpack the games vanilla Coalesced.bin so you have a base to go off of.
+<ul>
+<li>For me it is in C:\Program Files (x86)\Origin Games\Mass Effect Legendary Edition\Game\ME3\BioGame\CookedPCConsole</li>
+</ul>
+</li>
+<li>Copy it into a folder preferably not your DLC folder
+<ul>
+<li>For example I put it in D:\MELE\LE3 Coalesced Edits LE3</li>
+</ul>
+</li>
+<li>Rename the Coalesced.bin just so you know which one it is. So I renamed mine LE3Coalesced.bin (see Figure 04)</li>
+</ol>
+<p><img src="https://i.imgur.com/Hpo6mwm.png" alt="" /></p>
+<p><em>Figure 04</em></p>
+<ol start="4">
+<li>Now drag and drop the Vanilla LE3Coalesced.bin over the ME3 Tweaks Window (see Figure 05)</li>
+</ol>
+<p><img src="https://i.imgur.com/ZveDaEq.png" alt="" /></p>
+<p><em>Figure 05</em></p>
+<ol start="5">
+<li>you should now have a unpacked folder named LE3Coalesced if you named it like mine (see Figure 06)</li>
+</ol>
+<p><img src="https://i.imgur.com/uVxzbhl.png" alt="" /></p>
+<p><em>Figure 06</em></p>
+<ol start="6">
+<li>The folder should have BioGame.xml etc (see Figure 07)</li>
+</ol>
+<p><img src="https://i.imgur.com/KTpNmqp.png" alt="" /></p>
+<p><em>Figure 07</em></p>
+<ol start="7">
+<li>Now in your Default_DLC_MOD_YOURMODNAMEHERE folder CookedPCConsole copy your Default_DLC_MOD_YOURMODNAMEHERE.bin this is your DLC's coalesced file
+<ul>
+<li>mine is in D:\MELE\ME3TweaksModManager\mods\LE3\LE3 Increased Distance for Photo Mode\DLC_MOD_LE3PhotoEdits\CookedPCConsole</li>
+</ul>
+</li>
+</ol>
+<p><img src="https://i.imgur.com/ORVgjyy.png" alt="" /></p>
+<p><em>Figure 08</em></p>
+<ol start="8">
+<li>Now drag and drop your Default_DLC_MOD_YOURMODNAMEHERE.bin over the ME3 Tweaks Window like we did for the vanilla LE3Coalesced.bin (see Figure 09)</li>
+</ol>
+<p><img src="https://i.imgur.com/x7g3U8g.png" alt="" /></p>
+<p><em>Figure 09</em></p>
+<ol start="9">
+<li>Your unpacked Default_DLC_MOD_YOURMODNAMEHERE.bin should look like this (see Figure 10)</li>
+</ol>
+<p><img src="https://i.imgur.com/QDR2eJS.png" alt="" /></p>
+<p><em>Figure 10</em></p>
+<ol start="10">
+<li>Now we can pick what we want to edit, look through the files till you find what you want to find. For the sake of this tutorial I will be showing photomodetetherdistance like I did in my <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/332" rel="nofollow ugc">Increased Distance for Photo Mode</a> so lets open the BioGame.xml</li>
+</ol>
+<ul>
+<li>When editing vanilla or edited Coal files or anything that has long lines in Notepad++ I find it useful to turn on Word Wrap.</li>
+<li>Go to View then click on Word Wrap (see Figure 11)</li>
+</ul>
+<p><img src="https://i.imgur.com/UgI1VUD.png" alt="" /></p>
+<p><em>Figure 11</em></p>
+<ol start="11">
+<li>This is what it looks like when we first open our Vanilla unedited LE3 BioGame.xml (see Figure 12)</li>
+</ol>
+<p><img src="https://i.imgur.com/ggjec61.png" alt="" /></p>
+<p><em>Figure 12</em></p>
+<ol start="12">
+<li>Now let's open the vanilla uniedted LE3Coalesced unpacked BioGame.xml and locate what you want to edit (see Figure 13)
+<ul>
+<li>So we'll find that the property photomodetetherdistance (2) falls under is the section sfxgame.bioplayercontroller (1)</li>
+</ul>
+</li>
+</ol>
+<p><img src="https://i.imgur.com/FO8WQza.png" alt="" /></p>
+<p><em>Figure 13</em></p>
+<ol start="13">
+<li>So first we need to understand some stuff the type/value type:</li>
+</ol>
+<ul>
+<li>
+<p>type=&quot;2&quot;</p>
+<ul>
+<li>this is found in LE3/ME3 Coalesced files and is usually the default value. As you will see with the photomodetetherdistance type</li>
+</ul>
+</li>
+<li>
+<p>types we will use in our edited LE3/ME3 Coalesced edits so to our Default_DLC_MOD_YOURMODNAMEHERE.bin</p>
+<ul>
+<li>0 = this will override a non-array line what this means is that this will not work for outfits even if you are only editing the effects</li>
+<li>3 = Adds the line you have written</li>
+<li>4 = Removes the line you are referencing. Must be vanilla in order to be removed</li>
+</ul>
+</li>
+</ul>
+<ol start="14">
+<li>So in our DLC BioGame.xml (see Figure 14)</li>
+</ol>
+<ul>
+<li>We want to add the sfxgame.bioplayercontroller section under Sections</li>
+<li>Property Name photomodetetherdistance</li>
+<li>Copy the vanilla line Property name=&quot;photomodetetherdistance&quot; type=&quot;2&quot;&gt;1000.0&lt;/Property</li>
+<li>Make the edit you want to make and change type to 0 so it will override the original line</li>
+<li>so for me it becomes Property name=&quot;photomodetetherdistance&quot; type=&quot;0&quot;&gt;100000.0&lt;/Property</li>
+<li>We change it to 0 as we are changing a vanilla line, not adding or removing</li>
+<li>Add /Section</li>
+<li>Add /Sections</li>
+</ul>
+<p><img src="https://i.imgur.com/q50BcYN.png" alt="" /></p>
+<p><em>Figure 14</em></p>
+<ol start="15">
+<li>Now if we have finished our edits save the edited BioGame.xml from our unpacked Default_DLC_MOD_YOURMODNAMEHERE.bin folder</li>
+<li>Drag and drop the Default_DLC_MOD_YOURMODNAME.xml over ME3Tweaks Mod Manager (see Figure 15)</li>
+</ol>
+<p><img src="https://i.imgur.com/9zQWBDj.png" alt="" /></p>
+<p><em>Figure 15</em></p>
+<ol start="17">
+<li>You should now have Default_DLC_MOD_YOURMODNAME.bin in your unpacked DLC coalesced folder (see Figure 16)</li>
+</ol>
+<p><img src="https://i.imgur.com/MOEJG0O.png" alt="" /></p>
+<p><em>Figure 16</em></p>
+<ol start="18">
+<li>Copy and paste your new Default_DLC_MOD_YOURMODNAME.bin into your DLC folder (see Figure 17)</li>
+</ol>
+<p><img src="https://i.imgur.com/y5bmzue.png" alt="" /></p>
+<p><em>Figure 17</em></p>
+<ol start="19">
+<li>Now we are ready to test our mod in game before we think of releasing it (see Figure 18)
+<ul>
+<li>Refresh the list in ME3 Tweaks Mod Manager</li>
+<li>Highlight your mod in the left panel</li>
+<li>Click on Apply Mod</li>
+<li>Click on start game and test your changes</li>
+</ul>
+</li>
+</ol>
+<p><img src="https://i.imgur.com/Y0Et2F0.png" alt="" /></p>
+<p><em>Figure 18</em></p>
+<ol start="20">
+<li>If all is working, you are now ready to deploy your mod into a .7z so you can release it (see Figure 19)
+<ul>
+<li>Right click your mod in the left panel</li>
+<li>Click Deploy mod to 7z file for distribution</li>
+</ul>
+</li>
+</ol>
+<p><img src="https://i.imgur.com/rudu9dM.png" alt="" /></p>
+<p><em>Figure 19</em></p>
+<ol start="21">
+<li>If everything is ticked on the window that pops up you are good to go and hit Deploy to .7z (see figure 20)</li>
+</ol>
+<p><img src="https://i.imgur.com/RxsReFy.png" alt="" /></p>
+<p><em>Figure 20</em></p>
+<ol start="22">
+<li>Save the zip to your desired location and click save (see Figure 21)</li>
+</ol>
+<p><img src="https://i.imgur.com/WLpOOdL.png" alt="" /></p>
+<p><em>Figure 21</em></p>
+<ol start="23">
+<li>Click yes on this pop window to take you to the pop up window that will let you upload the Mount Number, Mod name etc to the database (see Figure 22 + 23)</li>
+</ol>
+<p><img src="https://i.imgur.com/5rFisIR.png" alt="" /></p>
+<p><em>Figure 22</em></p>
+<p><img src="https://i.imgur.com/8GTlNXv.png" alt="" /></p>
+<p><em>Figure 23</em></p>
+<ol start="24">
+<li>Congratulations your mod is now ready to be uploaded to Nexusmods. Can't wait to see what you make</li>
+</ol>
+<p><strong>Other things you may come across in Coelesced files</strong></p>
+<p>True</p>
+<ul>
+<li>whether an action is active</li>
+</ul>
+<p>False</p>
+<ul>
+<li>whether an action is inactive</li>
+</ul>
+<h1><a href="#if-you-are-adding-armourscasuals-these-values-will-come-in-handy" aria-hidden="true" class="anchor" id="if-you-are-adding-armourscasuals-these-values-will-come-in-handy"></a><strong>If you are adding Armours/Casuals these values will come in handy:</strong></h1>
+<p>bHideHead=True or bHideHead=False</p>
+<ul>
+<li>If false the head is not hidden, if true the head is hidden.</li>
+</ul>
+<p>bHideHair=True or bHideHair=False</p>
+<ul>
+<li>If false the hair is not hidden, if true the hair is hidden.</li>
+</ul>
+<p>bHasBreather=True or bHasBreather=False</p>
+<ul>
+<li>If false the breather or better known as the radio is not on. If true the breather/radio is on.</li>
+</ul>
+<p>PlotFlag=-1</p>
+<ul>
+<li>when the PlotFlag is -1 it dictates to the game that the item/outfit should be in the locker as soon as you can access the locker
+<ul>
+<li>If making a mesh for both femshep and Mshep you want to keep the Plot flag as -1</li>
+<li>If making a mesh just for Mshep you want to change the Plotflag from -1 to 26000</li>
+<li>If making a mesh just for femshep you want to change the Plotflag from -1 to 17662</li>
+</ul>
+</li>
+</ul>
+<h1><a href="#little-bit-extra-information-for-addingediting-armourcasuals" aria-hidden="true" class="anchor" id="little-bit-extra-information-for-addingediting-armourcasuals"></a>Little Bit extra information for adding/editing armour/casuals</h1>
+<p>So I decided to add a little example of what adding an outfit to LE3 Fullarmour would look like if you wanted to have no radio on, so it won't hide the head or hair as well. And then explain some of the extra information needed. Hopefully this will come in handy in the future for adding outfits rather than replacing them.</p>
+<p><img src="https://i.imgur.com/L8RdorU.png" alt="" /></p>
+<p>So the (Mesh=(Male=&quot;BIOG_HMM_ARM_CTH_R.CTHa.HMM_ARM_CTHa_MDL&quot;,Female=&quot;biog_hmf_arm_cth_r.CTHa.HMF_ARM_CTHa_MDL&quot;)</p>
+<ul>
+<li>defines what mesh this slot uses. So for this it is the Alliance Uniform for both Male Shep and Female Shep</li>
+<li>BIOG_HMM_ARM_CTH_R is the location</li>
+<li>.CTHa. is the subfolder in the PCC</li>
+<li>HMM_ARM_CTHa_MDL is the model/mesh</li>
+</ul>
+<blockquote>
+<p>GameEffects=(&quot;SFXGameContent.SFXGameEffect_PartBasedArmor_AmmoCapacityBonus&quot;,&quot;SFXGameContent.SFXGameEffect_PartBasedArmor_AmmoCapacityBonus&quot;,&quot;SFXGameContent.SFXGameEffect_PartBasedArmor_WeaponDamageBonus&quot;,&quot;SFXGameContent.SFXGameEffect_PartBasedArmor_ShieldBonus&quot;,&quot;SFXGameContent.SFXGameEffect_PartBasedArmor_HealthBonus&quot;)</p>
+</blockquote>
+<ul>
+<li>This bit defines what bonuses the armour has, which I just copied from another full body armour</li>
+</ul>
+<p>Id=140012,Name=711024,Description=711025,PlotFlag=-1,Type=CustomizableType_Torso</p>
+<ul>
+<li>ID= must be a unique number so for example you wouldn't use 140012 for your mod because it is used in my mod which this example is from. But if you pick a random number it should be hard to end up with the same as someone else's</li>
+<li>Name, Description I copied from another armour as well, as I noticed when null the game sometimes acted weird</li>
+<li>PlotFlag=-1 so from out little key above we know this allows Casuals and Armours to auto be in the locker without having to buy them from anywhere for both Shepards.</li>
+</ul>
+<p>Value type=&quot;3&quot;</p>
+<ul>
+<li>as from our key above we know this means this armour is a new addition to the armours available for Shepard</li>
+</ul>
+<p>(bHasBreather=False,bHideHair=False,bHideHead=False),Id=140012,Type=CustomizableType_Helmet)</p>
+<ul>
+<li>Again from our key above this data tells us that this particular armour doesn't have radio/breather, doesn't hide the head or hair and due to the ID being identical to the fullbodyappearances it means this data is applied to that full armour.</li>
+</ul>
+<p>This is an example of a Casual outfit</p>
+<blockquote>
+<p>(Mesh=(Male=&quot;BIOG_HMM_ARM_CTH_R.CTHb.HMM_ARM_CTHb_MDL&quot;,MaleMaterialOverride=&quot;BIOG_HMM_ARM_CTH_R.CTHb.HMM_ARM_CTHb_MAT_1a&quot;,Female=&quot;biog_hmf_arm_cth_r.CTHb.HMF_ARM_CTHb_MDL&quot;,FemaleMaterialOverride=&quot;biog_hmf_arm_cth_r.CTHb.HMF_ARM_CTHb_MAT_1a&quot;),Id=0,PlotFlag=-1,Type=CustomizableType_Torso)</p>
+</blockquote>
+<p>As you can see in the mesh section we have something different, this is because for Casuals we can define what material it uses. Where in armours we can't.</p>
+<p>So this FemaleMaterialOverride=&quot;biog_hmf_arm_cth_r.CTHb.HMF_ARM_CTHb_MAT_1a&quot;</p>
+<ul>
+<li>is telling the game to override the base material for that mesh with HMF_ARM_CTHb_MAT_1a</li>
+</ul>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,323 @@
+﻿<html>
+
+<head>
+    <title> UnrealScript Code Snippets - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/UnrealScript-Code-Snippets"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UnrealScript Code Snippets - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="UnrealScript-Code-Snippets.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/UnrealScript-Code-Snippets</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 29 Jul 2024 17:32:25 GMT</p></aside>
+        <article id="content">
+            <h1>UnrealScript Code Snippets - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#overview" aria-hidden="true" class="anchor" id="overview"></a>Overview</h1>
+<p>This page contains a bunch of code snippets I find myself using often when writing scripts for Mass Effect games.
+This page is not intended to be beginner-friendly: you should already have some prior programming knowledge in order to make good use of it.</p>
+<p>Feel free to add useful code snippets to this page as you wish.</p>
+<h1><a href="#getting-global-variables" aria-hidden="true" class="anchor" id="getting-global-variables"></a>Getting global variables</h1>
+<p>Getting BioWorldInfo:</p>
+<pre><code>local BioWorldInfo WorldRef;
+
+WorldRef = BioWorldInfo(Class'Engine'.static.GetCurrentWorldInfo());
+</code></pre>
+<p>Getting Player:</p>
+<pre><code>local SFXPawn_Player Player;
+
+// with existing world reference:
+Player = SFXPawn_Player(WorldRef.GetLocalPlayerController().Pawn);
+
+// or directly without a world reference:
+Player = SFXPawn_Player(BioWorldInfo(Class'Engine'.static.GetCurrentWorldInfo()).GetLocalPlayerController().Pawn);
+</code></pre>
+<p>Getting last Tick time:</p>
+<pre><code>WorldRef.DeltaSeconds
+</code></pre>
+<p>Getting current in-game time:</p>
+<pre><code>// Time which does not pause during a pause
+WorldRef.TimeSeconds
+
+// Time which pauses ticking when the game is paused. Available only in ME3/LE3
+// For ME1/2, manual clocks need to be created.
+WorldRef.GameTimeSeconds
+</code></pre>
+<h1><a href="#drawing-on-the-interface" aria-hidden="true" class="anchor" id="drawing-on-the-interface"></a>Drawing on the interface</h1>
+<h3><a href="#how-to-setup" aria-hidden="true" class="anchor" id="how-to-setup"></a>How to setup</h3>
+<p>First, you need to write a function that will be called each Tick (let's call it <code>MyDebugDraw</code>), with a single parameter of type BioHUD:</p>
+<pre><code>function MyDebugDraw(BioHUD HUD)
+{
+
+}
+</code></pre>
+<p>All drawing can be performed through the passed HUD argument.</p>
+<p>Then, you need to subscribe to the game's list of UI painters:</p>
+<pre><code>function EnableDebugPanel(bool bEnable)
+{
+    local BioHUD HUD;
+    
+    HUD = BioHUD(BioWorldInfo(Class'Engine'.static.GetCurrentWorldInfo()).GetLocalPlayerController().myHUD);
+    if (bEnable)
+    {
+        if (HUD.DebugDrawList.Find(MyDebugDraw) == -1)
+        {
+            HUD.DebugDrawList.AddItem(MyDebugDraw);
+        }
+    }
+    else
+    {
+        HUD.DebugDrawList.RemoveItem(MyDebugDraw);
+    }
+}
+</code></pre>
+<h3><a href="#snippets" aria-hidden="true" class="anchor" id="snippets"></a>Snippets</h3>
+<p>Draw info on each Pawn currently spawned in the game:</p>
+<pre><code>public function MyDebugDraw(BioHUD HUD)
+{
+    local BioWorldInfo World;
+    local BioPawn CurrPawn;
+    local Vector ProjectLoc;
+    local TPOV CamPov;
+    
+    World = BioWorldInfo(Class'Engine'.static.GetCurrentWorldInfo());
+    CamPov = WorldRef.GetLocalPlayerController().PlayerCamera.CameraCache.POV;
+    foreach World.AllActors(Class'BioPawn', CurrPawn)
+    {
+        // Required in order to skip drawing data for pawns behind the player's camera
+        // Otherwise, they'd be placed in mirrored position in front of the camera
+        if (Normal(CurrPawn.Location - CamPov.Location) Dot Vector(CamPov.Rotation) &lt; 0.100000001)
+        {
+            continue;
+        }
+
+        // Project returns the screen location of the passed in-world location
+        // In this case, we want to project the middle of pawn's body mass
+        ProjectLoc = HUD.Canvas.Project(CurrPawn.Location);
+
+        // Now set the UI's cursor position to the projected location.
+        // I am doing a float -&gt; int -&gt; float cast in order to round the number to an int, 
+        // because half-pixel locations cause the text to be blurry
+        HUD.Canvas.SetPos(float(int(ProjectLoc.X)), float(int(ProjectLoc.Y)));
+
+        // Now you can write some text
+        // New line is inserted automatically
+        HUD.Canvas.DrawText(&quot;Currently iterating through &quot; $ string(CurrPawn));
+    }
+}
+</code></pre>
+<p>Change font size:</p>
+<pre><code>HUD.Canvas.Font = Class'Engine'.static.GetTinyFont();
+HUD.Canvas.Font = Class'Engine'.static.GetSmallFont();
+HUD.Canvas.Font = Class'Engine'.static.GetMediumFont();
+HUD.Canvas.Font = Class'Engine'.static.GetLargeFont();
+</code></pre>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

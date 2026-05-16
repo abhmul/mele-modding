@@ -1,0 +1,384 @@
+﻿<html>
+
+<head>
+    <title> Creating Startup Files and Adding Custom Conditionals for  ME2 Mods - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-Startup-Files-and-Adding-Custom-Conditionals-for--ME2-Mods"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Creating Startup Files and Adding Custom Conditionals for  ME2 Mods - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Creating-Startup-Files-and-Adding-Custom-Conditionals-for-ME2-Mods.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-Startup-Files-and-Adding-Custom-Conditionals-for--ME2-Mods</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 12 May 2025 22:17:16 GMT</p></aside>
+        <article id="content">
+            <h1>Creating Startup Files and Adding Custom Conditionals for  ME2 Mods - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p><strong>THIS TUTORIAL IS DEPRECATED. While the methods described below will still work, there are easier alternatives. Startup files can now be generated as part of a DLC Starter Kit, including stubs for plot data. Conditionals can now be added more easily than the method discussed below due to script editor improvements. They can be added directly into the BioAutoConditionals class via script editor. Copy the format in any other vanilla startup's BioAutoConditionals class to add new conditionals to your automatically generated Startup file.</strong></p>
+<h1><a href="#creating-startup-files-and-adding-custom-conditionals-for--me2-mods" aria-hidden="true" class="anchor" id="creating-startup-files-and-adding-custom-conditionals-for--me2-mods"></a><strong>Creating Startup Files and Adding Custom Conditionals for  ME2 Mods</strong></h1>
+<p>In Mass Effect 2, it is not possible to override conditionals via DLC mods. This means that to change vanilla conditionals they must be edited in their original locations (<code>PlotManager.pcc</code> for the base game, and the Startup or <code>DLCSharedPlot.pcc</code> files for DLC modules).</p>
+<p>New custom conditionals can be added to DLC mods via a custom Startup file. This is a complex process that involves some hex editing. This tutorial will explain how to create an empty Startup file for your mod, along with new conditionals.</p>
+<p>We will be using an existing DLC Startup file as a base. <code>Startup_PRE_Gamestop_int.pcc</code> is an excellent candidate because it is very small, but includes completely empty entries for conditionals, as well as plot information like state transitions, etc.</p>
+<p><img src="https://i.imgur.com/6Wjym8e.png" alt="" /></p>
+<p><em>Figure 1</em></p>
+<p>In <em>Figure 1</em>, above, you will see <code>PlotManagerAuto</code> in blue – this is for plot transitions, codexes, etc. It will not be covered by this tutorial, but the Plot Editor in ME3Explorer can be used to edit and add items that your mod may then use.</p>
+<p>Red identifies <code>PlotManager</code>, which is where conditionals will be placed. This is the focus of this tutorial.</p>
+<p>Green identifies <code>SFXGame</code> entries – in this case scripts for the Terminus weapons and armour that the base DLC provides as a pre-order bonus. These can be amended for use in mods, or new entries can be added, but doing so is beyond the scope of this tutorial. Removing the unused scripts will be covered.</p>
+<h2><a href="#1-rename-lots-of-things" aria-hidden="true" class="anchor" id="1-rename-lots-of-things"></a><strong>1. Rename lots of things</strong></h2>
+<p>Copy <code>Startup_PRE_Gamestop_int.pcc</code> to your DLC mod, and rename it following the conventions of your own DLC mod’s name. So if your DLC mod’s folder name is <code>DLC_MOD_EXAMPLE</code>, you’d name your startup file <code>STARTUP_MOD_EXAMPLE_INT.pcc</code>.</p>
+<p>We now need to rename all <code>PRE_Gamestop</code> instances within the package file to <code>MOD_EXAMPLE</code>.</p>
+<p>Open the file. Go to the Names tab (red). Search for the old name (blue). This will find the first instance of the name in the package (green). Right-click and choose Edit Name (purple). This will open a pop-up which will let you change the name. Amend it so that it matches the naming conventions for your mod, then search for the next instance. There should be 4 that need changing.</p>
+<p><img src="https://i.imgur.com/MWP5WOa.png" alt="" /></p>
+<p><em>Figure 2</em></p>
+<p>Go back to the Tree View tab, and you will see the changes. It should now look like this (new names highlighted in blue).</p>
+<p><img src="https://i.imgur.com/9wAbSAN.png" alt="" /></p>
+<p><em>Figure 3</em></p>
+<h2><a href="#2-remove-lots-of-things" aria-hidden="true" class="anchor" id="2-remove-lots-of-things"></a><strong>2. Remove lots of things</strong></h2>
+<p>We now need to remove the original Startup content – any old conditionals, plot elements and scripts, etc. As noted,</p>
+<p>Expand Export 17 – <code>SFXGameDLC_MOD_EXAMPLE</code>. There will be six entries. Right-click the first entry, then choose Trash entry and children. Repeat for all six entries under Export 17.</p>
+<p><img src="https://i.imgur.com/0ynmQrL.png" alt="" /></p>
+<p><em>Figure 4</em></p>
+<p>A package called <code>ME3ExplorerTrashPackage</code> will appear at the top of the file. This is fine. ME3Explorer does not remove trashed items, but fixes them in a state where they will not be used or loaded.</p>
+<p>The items we have trashed are still referenced in the Object Referencer. This can also be confirmed if you check for bad references – available under the debugging menu. We must go to Export 14 – <code>Object Referencer</code> (in blue, below) In the right-hand pane, expand <code>ReferencedObjects</code> (red, below).</p>
+<p><img src="https://i.imgur.com/iHTRCSv.png" alt="" /></p>
+<p><em>Figure 5</em></p>
+<p>Scroll all the way down to the bottom of the array to find the trashed packages (green), and then remove them from the array (red). See <em>Figure 6</em>, below.</p>
+<p><img src="https://i.imgur.com/nhHbIb2.png" alt="" /></p>
+<p><em>Figure 6</em></p>
+<p>Okay, we now have a totally empty startup file!</p>
+<h2><a href="#3-load-things" aria-hidden="true" class="anchor" id="3-load-things"></a><strong>3. Load things!</strong></h2>
+<p>The DLC mod has to tell the game to load the Startup file. Essentially, as the name suggests, the file will be loaded on startup and stay loaded throughout play. To do this we need to add it to some .ini files.</p>
+<p>The ME3Tweaks Mod Manager Starter Kit tool will have created a number of files in the DLC mod folder, including BIOEngine.ini. Open this using an appropriate text editor, such as Notepad++.</p>
+<p><img src="https://i.imgur.com/relzjlh.png" alt="" /></p>
+<p><em>Figure 7</em></p>
+<p>The default file will not have the final section (green). You will need to manually add this to the file, then save and close.</p>
+<p>Next we will need a <code>BIOGame.ini</code> file. This will not have been created by default, but can be easily created in Notepad++. Copy the text in <em>Figure 8</em>, and save as <code>BIOGame.ini</code>.</p>
+<p><img src="https://i.imgur.com/05OBfOC.png" alt="" /></p>
+<p><em>Figure 8</em></p>
+<p><strong>NOTE</strong>: if you intend to make use of SFXGame scripts, you will need to add additional lines to both of these files. This is beyond the scope of this tutorial.</p>
+<p>Now, hopefully, the game will load our Startup file. But it’s empty!</p>
+<h2><a href="#4-cloning-in-the-first-conditional" aria-hidden="true" class="anchor" id="4-cloning-in-the-first-conditional"></a><strong>4. Cloning in the first conditional</strong></h2>
+<p>To do this we will be cloning a conditional from an existing file. For this tutorial we will using the Startup file from Kasumi’s DLC – <code>Startup_Kasumi_int.pcc</code>. You can use any conditional, but it should be the first one in the list. Open this file in addition to your own Startup file. We will be dragging and dropping between them.</p>
+<p>Find the first conditional in Kasumi’s Startup file, and drag and drop it over onto your own as shown in <em>Figure 9</em>. You want to drag Export 5 from the Kasumi file and drop it on top of Export 1 in  the Example Mod file.</p>
+<p><img src="https://i.imgur.com/FBSkLTn.png" alt="" /></p>
+<p><em>Figure 9</em></p>
+<p>Choose to Clone the tree (you can also choose Clone All References – in this very specific instance, either works fine).</p>
+<p><img src="https://i.imgur.com/fM3LLZ0.png" alt="" /></p>
+<p><em>Figure 10</em></p>
+<p>The new conditional will appear. It will be misnamed, and not linked to anything correctly, but it’s there!</p>
+<h2><a href="#5-renaming-the-first-conditional" aria-hidden="true" class="anchor" id="5-renaming-the-first-conditional"></a><strong>5. Renaming the first conditional</strong></h2>
+<p>Firstly, we need to name our conditional. It must be a unique number. Vanilla conditionals end below 3000, but various mods use various numbers, and it’s important to try and avoid these if possible. Once you have settled on a unique number you will need to add the name to the package, and then change the name of the conditional. All conditional numbers are preceded by a capital “F”. For the purposes of this tutorial we will name our conditional <code>F5200</code>.</p>
+<p><img src="https://i.imgur.com/2XVTaY6.png" alt="" /></p>
+<p><em>Figure 11</em></p>
+<p>Do this in the following order.</p>
+<ol>
+<li>Tools→Add name (red). Add name <code>F5200</code>.</li>
+<li>In the right-hand pane, choose the metadata pane, then add <code>F5200</code> into the Object Name field (blue).</li>
+<li>Save all changes (yellow).</li>
+</ol>
+<h2><a href="#6-hex-editing-to-link-in-the-new-conditional" aria-hidden="true" class="anchor" id="6-hex-editing-to-link-in-the-new-conditional"></a><strong>6. Hex editing to link in the new conditional</strong></h2>
+<blockquote>
+<p>You may be able to skip this section by using Package Editor's experimental &quot;Relink tree and update functions&quot; feature. Be sure to back up your file BEFORE attempting this. You can find it by ticking &quot;Enable experiments (Warning: dangerous)&quot; under the &quot;Debugging&quot; menu. To use it: highlight the Class (or an individual Function), then select:
+<code>Experiments -&gt; Other people's box of Legos -&gt; Relink children tree and update local functions</code></p>
+</blockquote>
+<p>Okay, this is the most complicated bit. We need to do some hex editing to link up the conditional. For this we need to be familiar with two things.</p>
+<ol>
+<li>the <code>INSERT</code> key on your keyboard. This will toggle the cursor from Insert Mode (where you type and push the text ahead further onwards) and Overtype Mode (where you are overwriting the highlighted character).</li>
+</ol>
+<p><img src="https://i.imgur.com/hccsvPB.png" alt="" /></p>
+<p><em>Figure 12</em></p>
+<ol start="2">
+<li>The Hex Converter, which is available from the Utilities section of ME3Explorer. We will be entering integers (signed or unsigned doesn’t matter in this instance, but the difference is that signed integers can be negative values), and using the Hex Little Endian results. Simply enter the integer and press Enter. The resulting Hex code will always be in a string of 8 hex characters (or 4 pairs, each known as a byte). These characters can be integers 0 – 9 or letters between A and F.</li>
+</ol>
+<p><img src="https://i.imgur.com/frU0RLQ.png" alt="" /></p>
+<p><em>Figure 13</em></p>
+<p>Select the parent export for all the conditionals – in this case, Export 1 – <code>bioautoconditionals</code>. In the right-hand pane, select the Binary Interpreter tab. This is highlighted in green in <em>Figure 14</em>.</p>
+<p><img src="https://i.imgur.com/zeO5PQX.png" alt="" /></p>
+<p><em>Figure 14</em></p>
+<p>There are several things that we must amend. Selecting items on the right will cause the relevant Hex bytes to be highlighted in yellow on the left. This can be seen with the item highlighted in blue – ChildListStart. On the left, 4 hex bytes are highlighted in yellow (also underlined in blue). Further down, Local Functions is shown in red, with the 4 corresponding bytes underlined in red. We must change both of these.</p>
+<h3><a href="#6a-editing-childstartlist" aria-hidden="true" class="anchor" id="6a-editing-childstartlist"></a><strong>6a. Editing ChildStartList</strong></h3>
+<p>This must correspond to the export number for the last conditional in your list of custom conditionals. Currently we have only one conditional – <code>F5200</code>, which is export 19 (shown in purple) – so we need <code>ChildStartList</code> to refer to integer 19. If we were to add <code>F5201</code>, <code>F5202</code> and <code>F5203</code>, then <code>F5203</code> would be the last conditional, and <code>ChildStartList</code> should refer to the export number for <code>F5203</code>.</p>
+<hr />
+<blockquote>
+<p><strong>NOTE</strong>: The conditional <em>names</em> do not need to be in order. Looking at vanilla conditionals, you will see they are often out of order. What is important is that each conditional is linked to another in a one-way chain. The final link in that chain links into <code>ChildStartList</code>. If you follow the procedures described in this tutorial, this will always be the most recent conditional you have added to the file.</p>
+</blockquote>
+<hr />
+<p>In the Hex Converter – again shown in purple – we will enter 19 into the Signed Integer box, hit Enter, and get the Little Endian value – <code>13 00 00 00</code>.</p>
+<p>If needed, toggle the Insert Key so that Overtype Mode is active. Change the current value (<code>00 00 00 00</code>) to the new value – <code>13 00 00 00</code>. In this instance, you just need to overwrite the first byte. Save Hex Changes (orange).</p>
+<h3><a href="#6b-editing-local-functions" aria-hidden="true" class="anchor" id="6b-editing-local-functions"></a><strong>6b. Editing Local Functions</strong></h3>
+<p>This should be equal to the number of new conditionals in the Startup file. Currently it is set to 0 and we want it to be set to 1. Hex for numbers 0 – 9 is very simple. Entering an integer of 1 into the Hex Converter will show Little Endian of <code>01 00 00 00</code>.</p>
+<p>So again ensuring we are in Overtype Mode, we will change the appropriate hex from <code>00 00 00 00</code> to <code>01 00 00 00</code>, and save the changes again.</p>
+<p>This will result in an error. <em><strong>Do not panic</strong></em>. This is because we have added a <code>Local Function</code>, but it doesn’t exist yet in the hex code. We need to add it, which we will do in a minute.</p>
+<p>See below, <em>Figure 15</em> shows the amended <code>ChildStartList</code> (blue) and <code>Local Function</code> (red). It also shows that it is now possible to expand <code>Local Function</code> to see the conditionals, but, of course, they aren’t there, and this leads to an error (green).</p>
+<p><img src="https://i.imgur.com/2RzLyMJ.png" alt="" /></p>
+<p><em>Figure 15</em></p>
+<h3><a href="#6c-adding-the-conditional" aria-hidden="true" class="anchor" id="6c-adding-the-conditional"></a><strong>6c. Adding the conditional</strong></h3>
+<p>The hex code needed to add the conditional has three parts.</p>
+<p>(i) Number relating to the Conditional’s name. We need to go to the Names tab (red) in the package editor, scroll to the end, and find the name we added – <code>F5200</code> – and look at the number to its left (blue). In this case, the number is 575. Entering 575 into the Hex Editor provides Little Endian of <code>3F 02 00 00</code>.</p>
+<p><img src="https://i.imgur.com/Ix6vavZ.png" alt="" /></p>
+<p><em>Figure 16</em></p>
+<p>(ii) The second element is always <code>00 00 00 00</code>. I don’t know why. I don’t know what it refers to. I just know that it works. Do not question the hex code.</p>
+<p>(iii) The export number for the conditional. The conditional is Export 19 and we already calculated this when updating the <code>ChildStartList</code>. The needed hex is <code>13 00 00 00</code>.</p>
+<p>Putting these together gives us the following hex string.</p>
+<p><code>3F 02 00 00 00 00 00 00 13 00 00 00</code>.</p>
+<p>Go back to the Binary Interpreter for the conditionals tree (Export 1).</p>
+<p>Toggle the Insert Key so that it is in Insert Mode. We want to place the cursor <em>after</em> the 4 bytes related to Local Functions, and before the bytes relating to the next item in the binary interpreter. This is directly after the red underlined code in <em>Figure 15</em>.</p>
+<p>Then type in the hex above. Carefully.</p>
+<p>Save changes.</p>
+<p>The error should disappear and it should look like this (the new hex code is underlined in red):</p>
+<p><img src="https://i.imgur.com/k7pL0qd.png" alt="" /></p>
+<p><em>Figure 17</em></p>
+<h2><a href="#7-changing-the-conditional" aria-hidden="true" class="anchor" id="7-changing-the-conditional"></a><strong>7. Changing the conditional</strong></h2>
+<p>Great! We have now added conditional <code>5200</code> to our mod. We can reference this and it should work. But it’s still set to check some random condition from the Kasumi mod and we need to change that.</p>
+<p>Select the new conditional (<em>Figure 18</em>, red), and then choose the Script Viewer tab (blue). The current conditional (copied from Kasumi’s DLC) will be shown (green).</p>
+<p><img src="https://i.imgur.com/Za5H9Ud.png" alt="" /></p>
+<p><em>Figure 18</em></p>
+<p>This conditional is editable as it would be in any text editor, including using copy/paste shortcuts. Looking at other conditionals, and the <a href="Introduction-to-Plot-Management.html" rel="nofollow ugc">Introduction to Plot Management</a> tutorial are excellent ways to learn more about the conditionals and their syntax, but here is a crash course on some commonly used functions.</p>
+<p><code>gv.GetBool(NUMBER)</code> is used to reference plot bools. Used with <code>TRUE</code> or <code>FALSE</code> arguments.</p>
+<p><code>gv.GetInt(NUMBER)</code> is used to reference integers. Used to check if they are lesser than, greater than or equal to numerical values.</p>
+<p><code>==</code> means equal to.
+<code>&gt;=</code> is equal or greater than.
+<code>&lt;=</code> is equal or less than.
+<code>&amp;&amp;</code> means and.
+<code>||</code> means or.</p>
+<p>Brackets do not need to be used if there are only two arguments. If using more than two arguments, brackets must be used following the pattern shown below. An <code>OR</code> statement resets the brackets requirement (again as shown below).</p>
+<p>Here is a complex conditional:</p>
+<p><code>((gv.GetBool(1000) == TRUE &amp;&amp; gv.GetBool(2000) == FALSE) &amp;&amp; gv.GetInt(300) &gt;= 2) &amp;&amp; gv.GetInt(400) == 5 || gv.GetBool(1234) == FALSE &amp;&amp; gv.GetInt(321) &lt;= 4;</code></p>
+<p>This conditional will return true if:</p>
+<p>(1) Bool 1000 is <em>true</em> <strong>and</strong> Bool 2000 is <em>false</em> <strong>and</strong> Integer 300 is <em>equal or greater than</em> 2 <strong>and</strong> Integer 400 <em>equals</em> 5</p>
+<p><strong>OR</strong></p>
+<p>(2) Bool 1234 is <em>false</em> <strong>and</strong> Integer 321 is <em>equal or less</em> than 4.</p>
+<p>If the conditional follows the correct syntax, text at the bottom will note it has been LOG: Parsed! And you can then Compile (EXPERIMENTAL!)</p>
+<p><img src="https://i.imgur.com/IVpGuiK.png" alt="" /></p>
+<p><em>Figure 19</em></p>
+<h2><a href="#8-adding-the-second-conditional" aria-hidden="true" class="anchor" id="8-adding-the-second-conditional"></a><strong>8. Adding the second conditional</strong></h2>
+<p>Surely this is the same as adding the first one? No, not exactly, though the process will be the same from here on out. There are a few differences when it comes to adding new conditionals to the chain.</p>
+<p>Firstly, instead of dragging and dropping, we will simply clone the existing conditional. Right-click on Conditional <code>F5200</code> and choose Clone Tree.</p>
+<p><img src="https://i.imgur.com/cwEHWUz.png" alt="" /></p>
+<p><em>Figure 20</em></p>
+<p>Notice that the cloned conditional is named <code>F5200_0</code>. The “_0” is because there is already something else with the same name. We need to rename the conditional to a unique number and get reset the Object Index from 1 back to 0. (The Object Index is always one higher than the number after the underscore).</p>
+<p>To do this, follow the process described in Step 5 to rename the conditional to a unique number (we will use <code>F5201</code> – <em>Figure 21</em>, in red).</p>
+<p><img src="https://i.imgur.com/21QdTho.png" alt="" /></p>
+<p><em>Figure 21</em></p>
+<p>Next, reset the Object Index to 0 (shown in blue). Save all changes (purple).</p>
+<p>Next, expand <code>F5201</code>’s tree – shown in green in <em>Figure 21</em>. As you can see, each of the entries has an underscore followed by a 0. In turn, select each of them, and on the metadata tab, change the Object Index from 1 to 0, and save the changes.</p>
+<p>Next we have an additional step on a tab not previously used. Go to the Bytecode tab. Select the very top entry – <code>Next item in loading chain: 0</code>. Now, the first conditional <em>should</em> have 0 as the next item in the loading chain. But each subsequent conditional should link to the previous conditional. So <code>F5201</code> should note the export number for <code>F5200</code>. If we add <code>F5202</code>, it should link to <code>F5201</code>, etc.</p>
+<p>So, as we can see in <em>Figure 21</em>, <code>F5200</code>’s export number is 19. Putting this into the Hex Converter gives us Little Endian Hex of <code>13 00 00 00</code>.</p>
+<p>Selecting <code>Next item in loading chain</code> in the top pane of the Bytecode tab highlights the relevant hex in the bottom pane. As previously, we need to toggle the insert key to Overtype Mode, and change the hex so that it refers to the correct export.</p>
+<p>In this case we need to change the hex in the red box in <em>Figure 22</em> from <code>00 00 00 00</code> to <code>13 00 00 00</code>. Then save hex changes (green).</p>
+<p><img src="https://i.imgur.com/EfoFiNd.png" alt="" /></p>
+<p><em>Figure 22</em></p>
+<p>Now, we need to repeat steps <strong>6a, 6b</strong> and <strong>6c</strong> in order to link up the new conditional in the binary interpreter tab for <code>bioautoconditionals</code>.</p>
+<p>Here is how it will look after entering the correct hex and updating everything:</p>
+<p><img src="https://i.imgur.com/DpNwwKW.png" alt="" /></p>
+<p><em>Figure 23</em></p>
+<p>The new conditional is now functional and can be edited per <strong>Step 7</strong>.</p>
+<p>Follow instructions in <strong>Step 8</strong> to add further conditionals.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

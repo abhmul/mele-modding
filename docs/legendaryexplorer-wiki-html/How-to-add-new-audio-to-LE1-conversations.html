@@ -1,0 +1,245 @@
+﻿<html>
+
+<head>
+    <title> How to add new audio to LE1 conversations - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-audio-to-LE1-conversations"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How to add new audio to LE1 conversations - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="How-to-add-new-audio-to-LE1-conversations.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-audio-to-LE1-conversations</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Fri, 03 Mar 2023 23:34:38 GMT</p></aside>
+        <article id="content">
+            <h1>How to add new audio to LE1 conversations - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p><strong>This tutorial was created assuming you know how to make an ISACT Content Bank and ISACT Sample Bank. If not, go take a look at <a href="Editing-LE1-Audio.html" rel="nofollow ugc">Editing LE1 Audio</a> and come back after you see the basics of how this 2005 software works.</strong></p>
+<p><strong>WHAT YOU NEED FOR THIS TUTORIAL:</strong></p>
+<p>ISACT VERSION 1.6.4</p>
+<p><strong>Mass Effect 1 audio replacement is much different than the other two games in the trilogy due to the usage of ISACT.</strong></p>
+<h2><a href="#1---create-your-dialogue-tree" aria-hidden="true" class="anchor" id="1---create-your-dialogue-tree"></a><strong>1 - Create your dialogue tree</strong></h2>
+<p>IF YOU DO NOT KNOW HOW TO DO THIS, I RECOMMENED LOOKING AT THIS BEFORE CONTINUING. I will not be going into depth on how to create a dialogue tree in this tutorial. I highly recommend taking a look at the LEX wiki before attempting this with any knowledge. <a href="Overview-of-the-Dialogue-Editor.html" rel="nofollow ugc">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Overview-of-the-Dialogue-Editor</a></p>
+<p>In order to add new audio, you will need a dialogue tlk file as well as a bioconversation file. Once the dialogue tree is done, you should have something like this in the .pcc where your conversation is located.</p>
+<p><img src="https://user-images.githubusercontent.com/40906382/222429434-20e49493-bfe0-4b66-b5e4-beaf0735d533.PNG" alt="DIALGOUE" /></p>
+<h2><a href="#2---create-your-isb-icb-and-sac-files" aria-hidden="true" class="anchor" id="2---create-your-isb-icb-and-sac-files"></a><strong>2 - Create your ISB, ICB and .SAC files</strong></h2>
+<p>Now what you're going to want to do is open up ISACT. The first step in ISACT is to create an ISB, Project and ICB and save them in the same folder.</p>
+<h2><a href="#3---add-your-audio-files-to-the-isact-sample-bank-aka-isb" aria-hidden="true" class="anchor" id="3---add-your-audio-files-to-the-isact-sample-bank-aka-isb"></a><strong>3 - Add your audio files to the ISACT sample bank aka .ISB</strong></h2>
+<p>Next step is to import your .wav files into the ISACT Sample Bank. You want to do this for every line that you want to be voiced. Your end result should look something like this, in this dialogue there is only three lines so I only have three .wav files in the ISB.</p>
+<p><img src="https://user-images.githubusercontent.com/40906382/222853436-5ae2acb0-7a09-4f6a-a9b1-baea5996628c.PNG" alt="ISACT 1" /></p>
+<h2><a href="#4---create-sound-events-in-the-isact-content-bank-aka-icb" aria-hidden="true" class="anchor" id="4---create-sound-events-in-the-isact-content-bank-aka-icb"></a><strong>4 - Create Sound Events in the ISACT Content Bank aka .ICB</strong></h2>
+<p>This is where dialogue audio editing is much different than regular music editing. Instead of making a &quot;Sound Event&quot; and a &quot;Sound Queue&quot; for each .wav file from the .ISB, you want to give each .wav file its own &quot;Sound Event&quot; only. No &quot;Sound Queue&quot; is required for dialogue editing.</p>
+<p><strong>If you are doing femshep and maleshep audio, you must have two sound events for each gender.</strong></p>
+<p><img src="https://user-images.githubusercontent.com/40906382/222853537-9eb12218-03e2-47ad-a19b-2d5e60264b04.PNG" alt="TLK NUMBERS ISB" /></p>
+<p><strong>The VO numbers also must match the tlk number inside the dialogue file.</strong></p>
+<p><img src="https://user-images.githubusercontent.com/40906382/222853546-30ce8caa-9bc9-4d3e-90f3-b5eb2351c464.PNG" alt="TLK NUMBERS ICB" />
+<img src="https://user-images.githubusercontent.com/40906382/222854759-4ded39d5-6c1c-4268-b842-df1ce3addd92.PNG" alt="tlks" /></p>
+<p>[ph].</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

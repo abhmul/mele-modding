@@ -1,0 +1,370 @@
+﻿<html>
+
+<head>
+    <title> Principles of Facial Animation in LE3 - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Principles-of-Facial-Animation-in-LE3"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Principles of Facial Animation in LE3 - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Principles-of-Facial-Animation-in-LE3.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Principles-of-Facial-Animation-in-LE3</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 24 Jan 2022 20:40:49 GMT</p></aside>
+        <article id="content">
+            <h1>Principles of Facial Animation in LE3 - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#what-is-facefx-and-what-does-it-do" aria-hidden="true" class="anchor" id="what-is-facefx-and-what-does-it-do"></a>What is FaceFX and What Does it Do?</h1>
+<p><a href="https://facefx.com/" rel="nofollow ugc"><em><strong>FaceFX</strong></em></a> is a proprietary facial animation system designed for use with Unreal Engine and created by OC3 Entertainment. It was used in the creation of both the original <em>Mass Effect</em> trilogy and the <em>Legendary Edition</em>. The exact version used was 1.7.3.1 and BioWare made modifications to accommodate Wwise (the audio encoding system ME2, ME3, and LE2 and LE3 use) as well as an internal animation tool, “RoboBrad.” RoboBrad is a system for assisting in generating base performances and setting up default camera shots for scenes. A version of RoboBrad was also used for <em>Dragon Age</em> titles. </p>
+<p>The editing and creation of new FaceFX Animations (<strong>FXA</strong>) for use in the <em>Mass Effect Legendary Edition</em> is possible through the <em><strong>Legendary Explorer</strong></em> (<strong>LEX</strong>) and its bespoke <em><strong>FaceFX Editor</strong></em> (<strong>FFXE</strong>).</p>
+<p>All characters' lip-sync is controlled through FaceFX animation files, referred to in the toolset as <code>FXA</code>s. These files contain instructions that control expressions and mouth shape information, as well as offering more precise control over head movements than can be achieved through the use of <code>Gestures</code> alone.  <code>FXA</code>s work in conjuction with, but separately from, <code>Gestures</code> and <code>Poses</code>. See information on <strong>LEX</strong>'s <strong>Matinee Editor</strong> for more information on these aspects of animation.</p>
+<p><strong>FFXE</strong> is capable of importing and exporting animation data as JSON files.</p>
+<h2><a href="#" aria-hidden="true" class="anchor" id=""></a></h2>
+<p>Tips for Learning</p>
+<ul>
+<li>A basic working familiarity with LEX's <strong>Dialogue Editor</strong> and <strong>Sound Explorer</strong> is highly recommended before getting to grips with <strong>FFXE</strong>. Facial animation is an integral part of dialogue editing. A general understanding of animation in 3D helps greatly as well, however, basic principles are explained.</li>
+<li>FFXE's main complexity comes from the fact that, unlike conventional animation environments, results cannot yet be previewed live. Additionally, lines are animated shape by shape, and results are seen by viewing the conversation in-game. With practise, fewer iterations are necessary before making a line look believable, but be prepared to take some time with FFXE.</li>
+<li>The key for good custom facial animation using FFXE is to understand it is less about strict accuracy, and more about good landmarking. Focusing on getting the larger shapes at the right time will go a long way.</li>
+<li>Focus on getting <code>m_Jaw+</code> right before moving on to other shapes. The jaw is a good landmarker for visualising the line and identifying where to place other shapes.</li>
+<li>To get a good sense of jaw movements, try saying the words aloud with your finger held to your chin.</li>
+<li>Have your line's audio file open in an audio editor like Audacity that shows its data along a marked timeline. This allows for better coordination between what you see and hear.</li>
+</ul>
+<h1><a href="#basic-anatomy-of-the-ffxe" aria-hidden="true" class="anchor" id="basic-anatomy-of-the-ffxe"></a>Basic Anatomy of the FFXE</h1>
+<p><img src="https://camo.githubusercontent.com/1b444169a362aeba18a45402c3793188e45a2b9315fb6ac07c71b60f9abd66c5/68747470733a2f2f696d6775722e636f6d2f6b634171614d432e706e67" alt="" /></p>
+<p>The basic layout of the FFXE, running on LEX's predecessor, ME3Explorer, displaying a line from ME3</p>
+<h2><a href="#-1" aria-hidden="true" class="anchor" id="-1"></a></h2>
+<p>The Animations Column</p>
+<p>The <strong>Animations</strong> column looks very similar across all human and asari <strong>FXA</strong>s, and displays each type of animation available in the <strong>FXA</strong>. Individually, these are called <strong>Tracks</strong>.<br />
+The first 15 tracks in the list are called <em>phonemes</em> in animation terms, and these correspond to the shapes human mouths make when they speak. Not every letter appears on the list, and this is because many sounds share the same shape. Humans and asari share phoneme sets. It should be noted that turians, krogan and salarians each have their own, and their <strong>FXA</strong>s will look different as a result. For more information on specific phonemes, see the <strong>Table of Phonemes</strong> section.</p>
+<p>The tracks labelled <code>Orientation Head </code> and <code>Emphasis Head</code> control the positioning of the head in different ways. Pitch controls up and down, Yaw controls side to side, and Roll deals with tilt. <code>Gaze Eye</code> controls the positioning of the eyes.</p>
+<p>Tracks after these are <code>Gestures</code> and <code>Emotion</code> sets. Many of the <code>Gestures</code> that can be found in <strong>FXA</strong>s are the same as those controlled using the <strong>Matinee Editor</strong>, but the animator has more control over their speed, duration and intensity in <strong>FFXE</strong>.</p>
+<h2><a href="#the-lines-column-and-info-pane" aria-hidden="true" class="anchor" id="the-lines-column-and-info-pane"></a>The Lines Column and Info Pane</h2>
+<p>The <strong>Lines</strong> <strong>Column</strong> shows all FXAs assigned to a specific speaker within a given conversation. It shows their subtitles if available, and the length of the line's associated audio asset. The list is gender-specific. If a Female FXA was opened, only the character's FXAs used when speaking as/to a female will be shown in the column, and vice versa for Male. See “<strong>FFXE and Gender</strong>” for more information on why this is.</p>
+<p>The Info Pane displays information about the FXA's basic name, its <code>WwiseEvent</code> name, and the <code>InterpID</code> it is associated with. It is possible to rename FXA files from within this pane and associate them with different lines, however the applications for this procedure are beyond the scope of this article at present.</p>
+<h2><a href="#-2" aria-hidden="true" class="anchor" id="-2"></a></h2>
+<p>The Timeline Display</p>
+<p>The grey graph area displays a selected track's information, shown as patterns of dots and lines. These dots are called <strong>keys</strong>, and the lines between them are called <strong>tangents</strong>. Animations have minimum and maximum <strong>weight values</strong>. A key tells the game how strongly an animation should be present on the face at a given point in time. The tangent shows how the shape will change in strength over time to get to the next key. Sharp, spiky movements represent rapid, dramatic shifts, and smooth curves represent slower transitions. The movement that occurs between keys is called <strong>tweening</strong>, in animation terms. Understanding and controlling the relationship between keys and tangents is essential for creating convincing animation. On the graph, left and right is backwards and forwards in time respectively, and up and down is weight value. </p>
+<h3><a href="#basic-controls" aria-hidden="true" class="anchor" id="basic-controls"></a>Basic Controls</h3>
+<p><strong>Left-Click</strong>: <br />
+Selects keys. Displays a key's <strong>tangent bezier manipulator</strong>, used for fine control on curves.</p>
+<p><strong>Right Click Menu:</strong><br />
+<strong>Add Key:</strong> Places a key at the exact position of the cursor in both time and weight value. This can be adjusted after the fact.<br />
+<strong>Add Key with 0 Weight:</strong> Places a key at the exact position of the cursor in time, but at 0 weight value. Excellent for quickly establishing peaks and valleys.<br />
+<strong>Offset All Keys After This Point:</strong> Pushes or pulls a track's keys back and forth in time by defined amounts past the point of the cursor only. Entering negative numbers will pull things back in time, positive numbers pushes forward.</p>
+<p><strong>Key Slide:</strong><br />
+To slide a key up or down in weight value (vertical) left-click and drag up or down.<br />
+To slide a key up or down in time (horizontal) hold Shift, left-click and drag.<br />
+To slide a key in both directions at once, hold CTRL, left-click and drag.</p>
+<p> </p>
+<h4><a href="#fixed-time-span" aria-hidden="true" class="anchor" id="fixed-time-span"></a>Fixed Time Span</h4>
+<p>The effects of all tracks stack together to produce an animation. By default, the timeline graph shows each track's information from the first key to the last key in its individual sequence. This means that by default, tracks appear at different proportional ranges to each other. <strong>Fixed Time Span</strong> is a feature that locks the display to defined values in time, and this persists across all tracks, showing them in proportion with each other. This allows for a better understanding of where each track is at any given point in time, and allows the animator to focus in or out.</p>
+<h4><a href="#reference-curve" aria-hidden="true" class="anchor" id="reference-curve"></a>Reference Curve</h4>
+<p>Any track may be set as a Reference Curve by right-clicking it in the Animations column. This displays the track's information behind those of any other track, and displays it proportionally to whatever track is selected.</p>
+<hr />
+<h1><a href="#-3" aria-hidden="true" class="anchor" id="-3"></a></h1>
+<p>FFXE and Gender</p>
+<p>Every line of dialogue has two FXA assets, a male and female variant. Shepard always uses the Male FXA if he is male, and Female FXA if female.<br />
+Mark Meer and Jennifer Hale deliver identical lines with different emphasis and timings. This means that player character lines must often be animated twice, because information that works for one will very often not be accurate for the other. </p>
+<p><strong>Although NPC audio is always stored and delivered from the Male asset section, if the player's Shepard is female, the Female FXA will always be used.</strong> This is an artefact of the localisation infrastructure to accommodate languages other than English. A potentially useful side effect of this is that characters can deliver the same audio asset with different expressions depending on Shepard's gender. For stability reasons, always ensure dialogue lines have a male and female FXA variant. If the dialogue line cannot be encountered by both sexes, both FXA variants should still be present, but only one need be accurate.</p>
+<p>The original animators will have had access to an auto-generation system to compensate for this issue. As of yet, no form of lip-sync automation exists for <strong>FFXE</strong>.</p>
+<h1><a href="#understanding-emotion-sets" aria-hidden="true" class="anchor" id="understanding-emotion-sets"></a>Understanding Emotion Sets</h1>
+<p>In general terms, <strong>Emotion Sets</strong> are “shortcuts” for changing a character's general expression as they speak. Technically speaking, each <strong>Emotion Set</strong> references a facial morph and its intensity, in much the same way that <strong>phonemes</strong> work.</p>
+<p>In the Animations Column, an <strong>Emotion Set</strong> will be a <strong>track</strong> named something like: <code>E_Neutral_Perplexed</code> and generally exhibits values from <code>0</code>  to <code>1</code>.</p>
+<p>Emotion Sets have different letters in front of them. Presumably these affect different areas of the facial morph, however their exact purpose is unknown:<br />
+<code>E S Stern1</code><br />
+<code>E B Stern1</code><br />
+<code>E Y Stern1</code><br />
+<code>E WB Stern1</code><br />
+All of these are individual <strong>tracks</strong>, and often have very similar curves if present together in the same <strong>FXA</strong>. Experimentation is required, but often any one of the correct Emotion Sets will give a generally acceptable effect.</p>
+<h1><a href="#understanding-m_jaw" aria-hidden="true" class="anchor" id="understanding-m_jaw"></a>Understanding m_Jaw+</h1>
+<p><code>m_Jaw+</code> is the track controlling the opening and shutting of the character's jaw, and the biggest landmarker where it comes to speech. Getting good at understanding this will allow you to read along with a line just by looking at its keys. At a value of <code>1</code>, it is all the way open, and a value of <code>0</code> is closed. It is very rare to see the jaw open at a value greater than <code>0.40</code> during typical speech,  with <code>0.60</code> considered the maximum threshold for a widely open jaw. Values higher than this may start to look strange. <br />
+Once a character begins speaking, jaw movements usually fluctuate between <code>0.40</code> and <code>0.20</code>, with sharp dips towards <code>0</code> for plosives and other sounds requiring a closed jaw. Keeping your jaw movements in this range will appear closer to vanilla animation values.</p>
+<p><code>Jaw-</code> does exist, and appears to only really be used to make the jaw flutter closed more during plosive sounds. Most everything required for animation can be achieved through using <code>Jaw+</code> alone.</p>
+<h1><a href="#lip-sync-recipes-in-le3me3" aria-hidden="true" class="anchor" id="lip-sync-recipes-in-le3me3"></a>Lip-Sync Recipes in LE3/ME3</h1>
+<p>The following is a table providing baseline suggestions for how to create various shapes utilising this system. Examples have been collected by studying vanilla FXAs. It should be noted that these are generalised suggestions intended as a starting point, and are not definitive. Further alterations may be required due to delivery of the line. Languages other than English may have different values that work better. These will work for humanoid characters, including humans, asari, and EDI.</p>
+<table>
+<thead>
+<tr>
+<th>Target Sound (IPA)</th>
+<th>As In</th>
+<th><code>m_Jaw+</code> Movements</th>
+<th>Other Phonemes</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b, p</td>
+<td><strong>b</strong>uy, ca<strong>b</strong>,  <!-- raw HTML omitted --><strong>p</strong>ie, ca<strong>p</strong></td>
+<td>At no more than <code>0.06</code> throughout sound</td>
+<td><strong>M:</strong> peak at <code>0.70</code>  <!-- raw HTML omitted --><strong>Jaw-</strong>: peak at <code>0.11</code>  <!-- raw HTML omitted --><strong>Open:</strong> peak cascades off <strong>M</strong>'s completion at <code>0.11</code></td>
+<td>These sounds are referred to as <em>plosives</em>.  <!-- raw HTML omitted -->Sometimes, adding <strong>OW</strong> at a low value   <!-- raw HTML omitted -->can help push the shape further if necessary.</td>
+</tr>
+<tr>
+<td>d, t, dj, tj</td>
+<td><strong>d</strong>ye, ca<strong>d,</strong>  <!-- raw HTML omitted --><strong>t</strong>ea, ca<strong>t,</strong>  <!-- raw HTML omitted --><strong>d</strong>ew, <strong>t</strong>une</td>
+<td>-</td>
+<td><strong>Flap</strong>: peak at <code>0.60</code></td>
+<td>The surrounding sounds dictate jaw state.  <!-- raw HTML omitted --><strong>Flap</strong> controls tongue touching front teeth.</td>
+</tr>
+<tr>
+<td>dʒ</td>
+<td><strong>g</strong>iraffe, <strong>j</strong>ustice,  <!-- raw HTML omitted -->e<strong>dge</strong>, <strong>j</strong>oke</td>
+<td>At no more than <code>0.11</code> throughout sound</td>
+<td><strong>OW</strong>: peak at <code>0.30</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td>ʃ</td>
+<td><strong>Sh</strong>epard, wi<strong>sh</strong>,  <!-- raw HTML omitted -->i<strong>ss</strong>ue, mo<strong>ti</strong>on</td>
+<td>At no more than <code>0.20</code> throughout sound</td>
+<td><strong>OW</strong>: peak at <code>0.40</code></td>
+<td>-</td>
+</tr>
+<tr>
+<td>θ, ð</td>
+<td><strong>th</strong>orn, <strong>th</strong>row,  <!-- raw HTML omitted -->wra<strong>th</strong>, shea<strong>th</strong>e,  <!-- raw HTML omitted --><strong>th</strong>y, fa<strong>th</strong>er, brea<strong>th</strong>e</td>
+<td>At no more than <code>0.20</code> throughout sound</td>
+<td><strong>TH</strong>: peak at <code>0.95</code></td>
+<td>Add <strong>Open</strong> at a low value for a stronger appearance.</td>
+</tr>
+<tr>
+<td>h,  æ,  aɪ,  eɪ,  ɪ, ʌ</td>
+<td><strong>hi</strong>gh, <strong>ha</strong>t, pr<strong>i</strong>ce,   <!-- raw HTML omitted -->f<strong>a</strong>ce, k<strong>i</strong>t, str<strong>u</strong>t</td>
+<td>Peak at <code>0.40</code> over target sound</td>
+<td>-</td>
+<td>Most straight vowel sounds only need  <!-- raw HTML omitted --> the jaw to open wider to look effective.  <!-- raw HTML omitted -->If the shape needs more, use <strong>EH</strong>  or <strong>Open</strong>  <!-- raw HTML omitted -->at low values.</td>
+</tr>
+<tr>
+<td>j</td>
+<td><strong>y</strong>es, <strong>y</strong>ou, hallelu<strong>j</strong>ah</td>
+<td>Peak should cascade off <strong>EE</strong>'s completion with peak at <code>0.20</code></td>
+<td><strong>EE</strong>: peak at <code>0.20</code></td>
+<td>If the next sound is any vowel other than O, release <strong>EE</strong> to <code>0</code> as normal. If the next letter is O, maintain <strong>EE</strong> at <code>0.20</code> throughout the <strong>OW</strong> sound.</td>
+</tr>
+<tr>
+<td>f, v</td>
+<td>lo<strong>v</strong>e, stra<strong>f</strong>e, <strong>v</strong>iolin</td>
+<td>-</td>
+<td><strong>FV</strong>: peak at <code>0.95</code></td>
+<td>This phoneme is slow to form. Whilst most sounds operate well within 0.10s, FV looks best when it is allowed to “dominate” the word's animation. Recommend <code>0.20</code>.</td>
+</tr>
+<tr>
+<td>u, hw, oʊ, uə</td>
+<td>y<strong>ou</strong>, br<strong>ew</strong>, w<strong>oo, wh</strong>ine, foll<strong>ow</strong>er, infl<strong>ue</strong>nce</td>
+<td>At no more than <code>0.11</code> for duration of sound</td>
+<td><strong>OW</strong>: peak at <code>0.60</code>  <!-- raw HTML omitted --><strong>Open</strong>: peak at <code>0.13</code></td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h1><a href="#video-tutorial" aria-hidden="true" class="anchor" id="video-tutorial"></a>Video Tutorial</h1>
+<p>If you learn better by watching, have a look at this <a href="https://youtu.be/R3QNYXRc5Wk" rel="nofollow ugc">resource video</a> which explains these and other topics in detail, on YouTube.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

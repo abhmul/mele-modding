@@ -1,0 +1,236 @@
+﻿<html>
+
+<head>
+    <title> How To Change Hair, Eye, and Skin Color for NPCS - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-To-Change-Hair%2C-Eye%2C-and-Skin-Color-for-NPCS"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How To Change Hair, Eye, and Skin Color for NPCS - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="How-To-Change-Hair,-Eye,-and-Skin-Color-for-NPCS.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-To-Change-Hair%2C-Eye%2C-and-Skin-Color-for-NPCS</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Fri, 18 Oct 2019 04:57:42 GMT</p></aside>
+        <article id="content">
+            <h1>How To Change Hair, Eye, and Skin Color for NPCS - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>Changing hair, skin, and eye color for most NPCs is a relatively simple procces that does not require any texture editing. In this tutorial, we will use Miranda and Kelly as examples.</p>
+<p>Lets say we want to give Miranda blonde hair during her third Citadel meetup. First, we need to find the relvant pcc which is BioD_CitHub_Miranda. Open the file with Package Editor afterwards.</p>
+<p>We than have to go to her hair material. This material is called HMF_HIR_PROMiranda_Mat_1a. For major named NPCs like Jack and Miranda you can just go the material for their unqiue hairstyle. However, for non major NPCs or NPCs with non unique hairstyles like Kelly, the process is somewhat different. This will be expanded upon below.</p>
+<p><img src="https://i.imgur.com/mrWHqTK.png" alt="" /></p>
+<p>Once you get to the hair material, you must open the vector paramater values in the interpreter. There you will see values called Highlight1Color, Highlight2Color, and HED_Hair_Colour_Vector. HED_Hair_Colour_Vector is the main color. The highlights are for highlights. Open these three up and then open up their parameter values. There you will see RGB values. To change the hair color, you have to change these values. I'm going to input the values of 2.62 (R) 1.92(G) and 1.2 (B) because I already know that it will produce the blonde color that I want for this tutorial. You will have to find the RGB values yourselves if you want different colors for any reason.</p>
+<p><img src="https://i.imgur.com/01hX5vH.png" alt="" /></p>
+<p>The reason Miranda's hair looks so bright is because the values I entered were quite high and because I didnt change the highlight colors.</p>
+<p><img src="https://i.imgur.com/KXpWhc5.jpg" alt="" /></p>
+<p>To change eye color. Find the eye material and repeat what was done above. This time you are changing the Eye_Iris_Colour_Vector value.</p>
+<p><img src="https://i.imgur.com/1n6NFWy.png" alt="" /></p>
+<p>Note: For major NPCs like Miranda, changing skin color via vector parameter values is not possible. This is because her textures themselves were made with a specific skin tone in mind.</p>
+<p>As stated above, non major NPCs or NPCs without unique models, like Kelly, operate under a slightly different system. When I have time to finish this tutorial, this will be elaborated upon.</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

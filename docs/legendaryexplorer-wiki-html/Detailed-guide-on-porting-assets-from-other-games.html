@@ -1,0 +1,1354 @@
+﻿<html>
+
+<head>
+    <title> Detailed guide on porting assets from other games - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Detailed-guide-on-porting-assets-from-other-games"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Detailed guide on porting assets from other games - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Detailed-guide-on-porting-assets-from-other-games.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Detailed-guide-on-porting-assets-from-other-games</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Fri, 02 Jan 2026 18:31:27 GMT</p></aside>
+        <article id="content">
+            <h1>Detailed guide on porting assets from other games - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <div class="markdown-heading"><h1 class="heading-element">Introduction</h1><a aria-label="Permalink: Introduction" class="anchor" href="#introduction" id="user-content-introduction"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This is not a Step-by-Step beginner's tutorial, I will try to keep the language concise regarding the steps we'll follow in hopes that people will know what to search for if they find themselves confused by certain functionalities. This guide assumes you already have some familiarity with the tools, and have followed the steps outlined in the two articles below. It will <strong>not</strong> cover adding assets into the game itself:</p>
+<p><a href="A-guide-for-Multiple-Material-Meshes.html" rel="nofollow ugc">A guide for Multiple Material Meshes</a> and <a href="Adding-your-outfit-armour-for-Shepard-as-a-new-asset.html" rel="nofollow ugc">Adding your outfit armour for Shepard as a new asset</a> by padme4000</p>
+<p>I will be using <strong>Blender 3.4</strong>, but everything here should also apply to <strong>4.0+</strong>. Keyboard shortcuts will be written in brackets, for example: [Ctrl+A].</p>
+<p><strong>Quick and Sloppy Glossary:</strong></p>
+<table role="table">
+  <thead>
+    <tr>
+      <th>Term</th>
+      <th>Definition</th>
+      <th>Notes / Examples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Render</strong></td>
+      <td>The process of generating a final image from a 3D scene.</td>
+      <td>In Blender, you can render using <em>Eevee</em> (real-time) or <em>Cycles</em> (offline, physically accurate). In games, rendering happens in real-time during gameplay.</td>
+    </tr>
+    <tr>
+      <td><strong>Texture Baking</strong></td>
+      <td>The process of generating textures from complex meshes and materials.</td>
+      <td>Baking allows games to display complex effects efficiently. Example: <em>AO baking</em> creates shadowed corners in a texture to save memory on engine calculating it dynamically.</td>
+    </tr>
+    <tr>
+      <td><strong>Shader</strong></td>
+      <td>Baseline program that controls and calculates how a surface reacts to light.</td>
+      <td>Shaders define visual effects like reflection, transparency, glow, or surface detail. In Blender, shaders are built with nodes in the <em>Shader Editor</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>Material</strong></td>
+      <td>The combination of textures, shaders, and settings that define a surface’s appearance.</td>
+      <td>Materials tell a model if it looks like metal, skin, cloth, etc., including roughness, colour, and reflectivity.</td>
+    </tr>
+    <tr>
+      <td><strong>Texture Mask</strong></td>
+      <td>A black-and-white or grayscale image that controls where an effect or material applies.</td>
+      <td>White = affected; Black = unaffected. Example: A mask could make paint appear only on certain armour parts or have the material pull skin colour.</td>
+    </tr>
+    <tr>
+      <td><strong>Texture Map</strong></td>
+      <td>A texture or image that stores data for a specific purpose in rendering.</td>
+      <td>Examples: <em>Diffuse/Base Colour Map</em>, <em>Normal Map</em>, <em>Roughness Map</em>, <em>AO Map</em>. Maps define surface colour, lighting, shininess, and shadows.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="markdown-heading"><h1 class="heading-element">Mesh</h1><a aria-label="Permalink: Mesh" class="anchor" href="#mesh" id="user-content-mesh"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading"><h2 class="heading-element">Step 1: Setting up the reference in Blender</h2><a aria-label="Permalink: Step 1: Setting up the reference in Blender" class="anchor" href="#step-1-setting-up-the-reference-in-blender" id="user-content-step-1-setting-up-the-reference-in-blender"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<details>
+<summary><em>(Skip this step if you already know how to set up game assets in Blender to preview animations.)</em></summary>
+<ul>
+<li>
+<p>Import a vanilla mesh into Blender. This will act as your reference later. Choose something simple rather than a full body armour so the T-pose is clearly visible. For this guide, I’m using <em>HMM_ARM_CTHb_MDL</em> and <em>HMM_HED_PROSheppard_MDL</em> for a human male port.</p>
+</li>
+<li>
+<p>In the <strong>Outliner</strong>, right-click → <strong>New Collection</strong>. Name it something like <code>reference</code>, <code>vanilla</code>, or anything you’ll remember later.</p>
+</li>
+<li>
+<p>Select everything [A] and drag everything into the collection.</p>
+</li>
+<li>
+<p>Delete the armature of the head mesh [Delete].</p>
+</li>
+<li>
+<p>Attach the head to the body skeleton by selecting the head mesh and, in the <strong>Modifier Properties</strong> tab, assigning the body armature.</p>
+</li>
+</ul>
+<img alt="1" content-type-secured-asset="image/png" height="450" src="https://private-user-images.githubusercontent.com/62650565/531168359-94608429-be62-49bf-a431-3926bfaca64f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExNjgzNTktOTQ2MDg0MjktYmU2Mi00OWJmLWE0MzEtMzkyNmJmYWNhNjRmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQyZmI4Y2YyZDBiODc2OGU0YzI1YTliZjI1ZTk5NDNiYTIyYmI4YmFiMDA3ODY2YmE5ZTgxNDU2NWIyMjk2YTcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.KyIYr5p-SCVNHoi7SAmhLTOGqgUAZObyKDtiTSf0Qxs" width="200">
+<ul>
+<li>
+<p>With the mesh selected, right-click in the viewport and choose Shade Smooth. This will become relevant later.</p>
+</li>
+<li>
+<p>Select the head mesh and switch to <strong>Weight Paint</strong> mode. <br>
+&nbsp;&nbsp;&nbsp;&nbsp; In <strong>Object Data Properties</strong>, delete every vertex group except: <br>
+&nbsp;&nbsp;&nbsp;&nbsp; – Head <br>
+&nbsp;&nbsp;&nbsp;&nbsp; – Neck <br>
+&nbsp;&nbsp;&nbsp;&nbsp; – Neck1 <br>
+&nbsp;&nbsp;&nbsp;&nbsp; – Chest2 (if applicable)</p>
+</li>
+<li>
+<p>With <strong>Head</strong> vertex group selected, use the Gradient tool to paint the head fully red from the neck up.</p>
+</li>
+</ul>
+<table role="table">
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531166282-31f7690b-ec0d-4b32-8f55-c9c823f44273.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExNjYyODItMzFmNzY5MGItZWMwZC00YjMyLThmNTUtYzljODIzZjQ0MjczLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQyZGU0YzNjYmViNmZiOTBiNzI2NWFlOTc5NjA3Mjg3NjRjMTVhZWFlMWQzZDhkNWE1MTYyYmFlNjMxMTc1YzcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.B2kZiN3w3UkFfhcgroFdbfPYbN0SpHaiEAGwTFkgo8k"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531166292-48075c80-4506-46b2-8934-6bae0c414582.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExNjYyOTItNDgwNzVjODAtNDUwNi00NmIyLTg5MzQtNmJhZTBjNDE0NTgyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTFmYzJiY2Q3YWVhODM3MDg5MDk3MTMxMTJlMjFjNWZhNjYyNDNlNDIxMGUyOTZjNjA4YWM4Yzg0MTM0NjYyNjkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-bhduY6E6xmHnzTgdMKNFCDirrrtxDXzep_WY-5ePZw"></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>I’ll go into the specifics of weighting later. For now, this step prevents facial deformation issues when importing animations for testing, since the game pulls facial animation data from FaceFX.</p>
+</blockquote>
+<ul>
+<li>At this point, the base reference setup is complete. Save a copy of this file, you can reuse it later when working on additional assets.</li>
+</ul>
+</details>
+<div class="markdown-heading"><h2 class="heading-element">Step 2: Setting up the new armour</h2><a aria-label="Permalink: Step 2: Setting up the new armour" class="anchor" href="#step-2-setting-up-the-new-armour" id="user-content-step-2-setting-up-the-new-armour"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>Import the mesh you want to port. The exact process depends on the file format; if Blender doesn’t support it natively, you’ll need a plugin. I'm using an outfit from ghostrunner for this tutorial.</li>
+</ul>
+<img alt="4" content-type-secured-asset="image/png" height="%45" src="https://private-user-images.githubusercontent.com/62650565/531169844-7c3b34d4-b3cd-4edf-89fc-cce0ae467a42.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExNjk4NDQtN2MzYjM0ZDQtYjNjZC00ZWRmLTg5ZmMtY2NlMGFlNDY3YTQyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNiOTg0M2NjZTc1ZTRmM2NmYmYzNGIxYThlMzRiYmRmNWNjMjRhYTJhNGJlNTlmYjkyODBlNGJhMWMzMzJhM2MmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Cs-98Y0QbaL9QxatoJHV9BWtA7hOclONva9u1YOmiIg" width="%45">
+<ul>
+<li>Before you change anything, go into <strong>Edit Mode</strong>, <strong>Select</strong> → <strong>Select All by Trait</strong> → <strong>Non-Manifold [Shift+Ctrl+Alt+M]</strong>
+</li>
+</ul>
+<table role="table" width="100%">
+  <tbody><tr>
+    <td align="center" valign="top" width="40%">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531172159-f6a3d10d-2268-4c68-b469-fc669e9d372d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExNzIxNTktZjZhM2QxMGQtMjI2OC00YzY4LWI0NjktZmM2NjllOWQzNzJkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNjODMxNWI5NzBjN2NjNTZmNmE2OTUzMDAzNzBjOTNmOTE1MGVmNjRlMWFkZTFlMmVkZDJmNzRmOTBlN2FiYWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.giCtMQGFUwMKsQMzCs1orK_uHrp88hGDvI0oBHZCE_s" width="%90">
+    </td>
+    <td valign="top" width="60%">
+      <strong>Edit Mode → Select → Select All by Trait → Non-Manifold</strong><br><br>
+      This selects boundary edges, internal faces, and odd geometry.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="40%">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531172161-cb262a46-9bfa-4d82-af6c-f3e9ff3a0c54.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExNzIxNjEtY2IyNjJhNDYtOWJmYS00ZDgyLWFmNmMtZjNlOWZmM2EwYzU0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg0M2JiNWU2YjMwNjFjYjA0MmYyMTQyZWJhODg0ZTAwOTE5MWMzODY3MGFlNGVlZDJhYTVmMzQ4ZmQzNDc3N2MmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.F-Bw1wN0WSB1nRYwLwY23hNLzYAza-cK_4dClOBEiEE" width="%90">
+    </td>
+    <td valign="top" width="60%">
+      <strong>Mark the selected edges sharp [Ctrl+E]</strong><br><br>
+      This marks the selected edges Sharp.
+    </td>
+  </tr>
+</tbody></table>
+<ul>
+<li>
+<p>Still in Edit Mode, <strong>Select All [A]</strong> and <strong>Merge [M]</strong> → <strong>By Distance</strong>. On the bottom left corner set the <strong>Merge Distance</strong> to <code>0.0001 m</code></p>
+</li>
+<li>
+<p>Repeat this for each separate mesh if applicable. You can select multiple objects and edit them together in <strong>Edit Mode</strong>. These steps prevent tearing later when modifying the mesh while preserving sharp-edge data.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Step 3: Repositioning the asset</h2><a aria-label="Permalink: Step 3: Repositioning the asset" class="anchor" href="#step-3-repositioning-the-asset" id="user-content-step-3-repositioning-the-asset"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<p>Since the imported asset already has a functional skeleton, we’ll use it to position the mesh over the reference. Select the custom armour’s armature and switch to <strong>Pose Mode</strong>.</p>
+</li>
+<li>
+<p>Enable <strong>X-Axis Mirror</strong> and pose the asset over the reference. Take your time here, most of the heavy lifting should happen in this step.</p>
+</li>
+</ul>
+<blockquote>
+<p>If X-Axis Mirror doesn’t work, it’s usually due to bone naming mismatches. This feature relies on strict naming conventions (for example, <code>L_hand_finger_1</code> / <code>R_hand_finger_1</code> or <code>left_hand_finger_1</code> / <code>right_hand_finger_1</code>). You may need to rename bones manually; otherwise, you’ll have to eyeball it.</p>
+</blockquote>
+<table role="table" width="100%">
+  <tbody><tr>
+    <td valign="top" width="55%">
+      <div class="markdown-heading"><h3 class="heading-element">Things to look out for while posing:</h3><a aria-label="Permalink: Things to look out for while posing:" class="anchor" href="#things-to-look-out-for-while-posing" id="user-content-things-to-look-out-for-while-posing"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+      <ul>
+        <li>Use <strong>Local Orientation</strong> for more predictable transformations</li>
+        <li>Work from parent to child (waist → shoulders → arms)</li>
+        <li>Don’t hesitate to use <strong>Scale</strong> and <strong>Move</strong> if needed</li>
+        <li>Mass Effect's T-Pose has shoulders rolled way back which might look unnatural on rest pose but needs to be replicated for it to look good in game</li>
+        <li>Pay special attention that the joints are aligned at the right place; the mass of the limbs is secondary, the rotation comes first</li>
+        <li>For precise editing, in <strong>Edit Mode</strong> → <strong>Bone Properties</strong> → <strong>Relations</strong>, toggle <strong>Connected</strong> and <strong>Inherit Rotation</strong> as needed</li>
+      </ul>
+    </td>
+    <td align="center" valign="top" width="45%">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531185434-9a38eb08-9ab2-4a1a-b54e-1ea5257891f3.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExODU0MzQtOWEzOGViMDgtOWFiMi00YTFhLWI1NGUtMWVhNTI1Nzg5MWYzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE5NzhjMjUxM2E4MWM3ZGIzMGMwYzMxZjZhODIwYjQ5Njc4N2YwYmEwMDFkNzg1Y2QzZWIxOTFiYTUyNjFmYjgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.JvSluhjxaaDszZSIq_rBKixltg_S4FsQab6MnZYgUV8" width="%90">
+    </td>
+  </tr>
+</tbody></table>
+<img alt="8" content-type-secured-asset="image/png" height="%45" src="https://private-user-images.githubusercontent.com/62650565/531189811-3f23fc1a-26fb-43e8-b87a-86e237f8cf9d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExODk4MTEtM2YyM2ZjMWEtMjZmYi00M2U4LWI4N2EtODZlMjM3ZjhjZjlkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQ4NzAxNThkYzhmZDlkZGYwZGYyM2U2Zjg2YTAyMDcyYjhjZWNiNTJhNGU0MGI2MDc1NjVmZGU3ZTUzMDc3YWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.XSyoxNWOUra9CD05Ey-G5VVxhwl-TvkiF9OwKv0G6bc" width="%45">
+<blockquote>
+<p>If you see deformations like these, <strong>do not move on to sculpting yet</strong>. These are usually caused by stressed bones. If they can’t be reverted, you may need to fix them vertex-by-vertex in the next step.</p>
+</blockquote>
+<ul>
+<li>
+<p>Once the mesh is aligned as closely as possible, select all loose parts in <strong>Object Mode</strong> → <strong>Object</strong> → <strong>Join</strong>. You should now have a single mesh.</p>
+</li>
+<li>
+<p>Switch to <strong>Sculpt Mode</strong> to fine-tune areas that posing didn’t fully cover. This step may not be necessary.</p>
+</li>
+<li>
+<p>Use <strong>Elastic Deform</strong>, enable <strong>Y-Axis Mirror</strong>, and gently nudge the mesh to better match the reference.</p>
+</li>
+</ul>
+<table role="table" width="100%">
+  <tbody><tr>
+    <td valign="top" width="40%">
+      <div class="markdown-heading"><h3 class="heading-element">Things to look out for while sculpting:</h3><a aria-label="Permalink: Things to look out for while sculpting:" class="anchor" href="#things-to-look-out-for-while-sculpting" id="user-content-things-to-look-out-for-while-sculpting"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+      <ul>
+        <li>Use <strong>Masks</strong> for precise edits (e.g., adjusting a pinky without affecting the ring finger). To mask a selected area: Edit Mode → hide selection [H] → switch to Sculpt Mode → Mask → Fill Mask → reveal [Alt+H]</li>
+        <li>You can't reliably change the roll/rotation of limbs here. If there's a mismatch, handle it in the posing step.</li>
+        <li>If the mesh has a neck section, it must fully cover the reference neck to prevent clipping with the head morph.</li>
+      </ul>
+    </td>
+    <td align="center" valign="top" width="30%">
+      <strong>Masking</strong><br><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531194348-7e582353-71c5-4f65-8e68-23d983adacdd.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExOTQzNDgtN2U1ODIzNTMtNzFjNS00ZjY1LThlNjgtMjNkOTgzYWRhY2RkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTUyNjY0YTljMTk5MGUxODcwZmRjN2FmM2FiZTYxYzY5ODkyYjNiNzcwYzQzMDQ4ZTQ0MWNlODAxOWYxNmZjYTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.YTLyA7ktFPU2aLPFbTRDq3BGMF5OXSBEHgHIejXCcJU" width="90%">
+    </td>
+    <td align="center" valign="top" width="30%">
+      <strong>Editing</strong><br><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531194361-9f2add55-c10c-48f7-b25c-9f77b4f8420e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzExOTQzNjEtOWYyYWRkNTUtYzEwYy00OGY3LWIyNWMtOWY3N2I0Zjg0MjBlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU0MWFmZjA5OTk4MzEyYmVlYzFjNWRmMDE4NTJjOWI1ZDIzMTViMDRkOGQ2MWY5ZGRmZGM1OTNmMjExODNhMmMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.wedGeVqPWNif4jhzkrJhEj8z89Obmo4OQ6iVB9cpsF0" width="90%">
+    </td>
+  </tr>
+</tbody></table>
+<div class="markdown-heading"><h2 class="heading-element">Step 4: Weighting</h2><a aria-label="Permalink: Step 4: Weighting" class="anchor" href="#step-4-weighting" id="user-content-step-4-weighting"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<p>Once the pose closely matches the reference, proceed to weighting it. While doing this, I strongly recommend opening your reference file in a second Blender window for side-by-side comparison (if you've made a separate file of it during preparation). This is a good point to make a backup save.</p>
+</li>
+<li>
+<p>On the <strong>Modifier Properties</strong> tab of the new asset, apply the existing armature modifier [Ctrl+A]. This bakes the pose into the mesh, you won’t be able to return to the original skeleton after this.</p>
+</li>
+<li>
+<p><strong>Add Modifier</strong> → <strong>Armature</strong> → Select the reference armature under Objects</p>
+</li>
+<li>
+<p>Switch to <strong>Weight Paint</strong> mode. In <strong>Object Data Properties</strong>, you’ll see all vertex groups. Compare them with the reference mesh to understand how they map to Mass Effect bones.</p>
+</li>
+</ul>
+<img alt="11" content-type-secured-asset="image/png" height="%45" src="https://private-user-images.githubusercontent.com/62650565/531203509-c4416224-5a3f-4846-b172-b187e57f8472.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMDM1MDktYzQ0MTYyMjQtNWEzZi00ODQ2LWIxNzItYjE4N2U1N2Y4NDcyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTRhMzk5MTU1YzkzMWY3YzhlOTllYTgzNmI0NTk3ZjE1OTk2ZWYyYmEwNTEyYWZmYmJhZDc5ZDU2YzM0N2MxYTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.XgaUkJ6bqy5PrDRCIlw34pRPYALB5EtzqIvfVPlr1BY" width="%45">
+<div class="markdown-heading"><h3 class="heading-element">If the new mesh already has mostly matching vertex groups</h3><a aria-label="Permalink: If the new mesh already has mostly matching vertex groups" class="anchor" href="#if-the-new-mesh-already-has-mostly-matching-vertex-groups" id="user-content-if-the-new-mesh-already-has-mostly-matching-vertex-groups"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>Rename the groups on the new asset to match the closest reference groups.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">If the mesh has too many or mismatched vertex groups</h3><a aria-label="Permalink: If the mesh has too many or mismatched vertex groups" class="anchor" href="#if-the-mesh-has-too-many-or-mismatched-vertex-groups" id="user-content-if-the-mesh-has-too-many-or-mismatched-vertex-groups"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<details>
+  <summary>Skip renaming and instead use modifiers to combine and subtract weights.</summary>
+<ul>
+<li>To do this, you need to have vanilla vertex groups in the mesh. you can add them one by one or <strong>Add Modifier</strong> → <strong>Data Transfer</strong> with these settings:</li>
+</ul>
+<img alt="12" content-type-secured-asset="image/png" height="260" src="https://private-user-images.githubusercontent.com/62650565/531205196-1007ed02-cd49-4ae4-994e-2542e265b765.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMDUxOTYtMTAwN2VkMDItY2Q0OS00YWU0LTk5NGUtMjU0MmUyNjViNzY1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTFmODc5NzkzMWIyYTlmMGE4N2MxZTM3Y2RjODYyZDY2ZTgxZDcyZjVhZTQyZDc1MzYyOWU4Y2E0MzA0M2IzZDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.9Y6R8Ew42l16GeuETzU66MukUznqoKgtV-WYf9vjYKE" width="200">
+<blockquote>
+<p>Make sure none of the vertex groups share names between the new asset and the reference before doing this. If that's the case rename the new asset's groups.</p>
+</blockquote>
+<ul>
+<li>You’ll now have empty vertex groups matching the reference. Use <strong>Vertex Weight Mix</strong> modifiers to combine or subtract weights until they resemble the reference.</li>
+</ul>
+<table role="table">
+<thead>
+<tr>
+<th>LeftHand</th>
+<th>LeftHandIndex1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531207301-cc2813cb-7c34-4418-87bc-1759b6bac106.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMDczMDEtY2MyODEzY2ItN2MzNC00NDE4LTg3YmMtMTc1OWI2YmFjMTA2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA0NWNmODBkMTAzMGM5NDQ0ZWZmZGQ1MGFhNmJlODU0MGRmOTM3MGZiY2M5MDQxOTE4YTJhMzMzMjdhMGNmODUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.CmCcwa1V3jxMEvijocHDxwd6e92lS4d7XOAkDPAg7Oc"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531207312-1186efb2-35c7-479f-8d93-dbb8e1ba27c6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMDczMTItMTE4NmVmYjItMzVjNy00NzlmLThkOTMtZGJiOGUxYmEyN2M2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQ0MTQ3MjJjMmU0YjJmNDVkZjQwMTMyNjJkNzM2YWQzOGI4ZDQ4OTRmMWFiMTExNTVkNWQ3M2Q4ZGFiNzU1YjImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.8r4_WkDyOO88UzA_ma0Y-uBf--MuPoRC3smz1ZcAJM4"></td>
+</tr>
+</tbody>
+</table>
+<table role="table">
+<thead>
+<tr>
+<th>Combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531207319-eb348646-f6eb-4701-8e29-835f22407878.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMDczMTktZWIzNDg2NDYtZjZlYi00NzAxLThlMjktODM1ZjIyNDA3ODc4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWM4NWZlZWI3ZmJkODc0YzZjM2I1NGYxODFmZjZhZWM3MjcwOWZiOTg2YzdkMDc5N2E2ZWUwMWMxNzJhNTUzZjQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.tHZDvNZIrMCRYKEsLv3g-MbWvRp6uI7-h_kGmDzChgU"> Add a New Modifier → <strong>Vertex Weight Mix</strong>, set <strong>Group A</strong> to be the reference group and <strong>B</strong> to be the weights that'll be combined (or subtracted). On <strong>Vertex Set</strong> select <strong>VGroup B</strong> and <strong>Mix Mod Add</strong> or <strong>Subtract</strong> depending on what you want to do. Add these modifiers until the weights resemble reference's. In the case of the Sample Image, I had to combine all five the LeftHand*1 groups on LeftWrist</td>
+</tr>
+</tbody>
+</table>
+</details>
+<blockquote>
+<div class="markdown-heading"><h3 class="heading-element">Why are we doing this?</h3><a aria-label="Permalink: Why are we doing this?" class="anchor" href="#why-are-we-doing-this" id="user-content-why-are-we-doing-this"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; These assets were weighted by professionals early in the pipeline, and that process can’t be realistically reverse engineered. Leveraging existing weights is faster and far more accurate than manual painting, especially if you’re importing multiple armours with swappable parts from the same source.</p>
+</blockquote>
+<ul>
+<li>Select the reference armature → <strong>File</strong> → <strong>Import</strong> → <strong>Skeletal Anim (.psa)</strong> and load an animation (for example, <code>AM_Cheer01.psa</code>). Now you should be able to preview in real time as you change modifiers or the name of the groups how it looks with animation. For this to work, make sure that the armature modifier is placed at the very end.</li>
+</ul>
+<img alt="16" content-type-secured-asset="image/png" height="280" src="https://private-user-images.githubusercontent.com/62650565/531217137-f803686c-522e-403f-8b54-1374ccbec743.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMTcxMzctZjgwMzY4NmMtNTIyZS00MDNmLThiNTQtMTM3NGNjYmVjNzQzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTkyMmFjZDhlODdjODRmN2QwMTc2NDIwMWY0MTI1MjdiNTJjNmRiMTA3NmZlOGQ1NGEwMjM3YzFkNGJhNzNkYjgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.cSOV_ykQg5kOITanvoVdFEuDU2hbNL_9ttR1Og149JU" width="300">
+<ul>
+<li>There'll probably be some clipping, there's no way to get rid of them all but these can be fine-tuned by hand. In the armature modifier, next to the drop down icon you'll see <strong>On Cage</strong> and <strong>Edit Mode</strong> are untoggled by default, enable them. This way you'll be able to see the animation in <strong>Edit Mode</strong> and select the clipping areas for wight painting.</li>
+</ul>
+<img alt="17" content-type-secured-asset="image/png" height="120" src="https://private-user-images.githubusercontent.com/62650565/531217649-b78937d7-33f8-4a0f-9704-e6fae2ab68ce.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMTc2NDktYjc4OTM3ZDctMzNmOC00YTBmLTk3MDQtZTZmYWUyYWI2OGNlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE2NTQ2OGYyOTljNGM1OWZjZWFlODZhNjVlNTQwNTIwOGYyZjM2NzdiMTNlMzRjZTA2Nzk3YWNiOTIxOTI4Y2EmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9._stX31J7Jn5W_u5sLR_sOzMDhc7fDYMN0X9cCt2wmmk" width="300">
+<table role="table">
+<thead>
+<tr>
+<th>Edit Mode</th>
+<th>Wight Paint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531218169-65042f40-72d4-4c8b-9737-623d5595d219.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMTgxNjktNjUwNDJmNDAtNzJkNC00YzhiLTk3MzctNjIzZDU1OTVkMjE5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTYxY2UxZTI5Zjg4ZmYxYTZkMGZhY2M1ZTU2ZDc2ZTUyMzU3NjRhZDIwZThjZjM1MzM3Yzg0ZDFjZGM0ZGU2YWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.IH26U5HHh-5fRF2WCtKayjcIQqBxS5QIOLKmvPU51HQ"> Isolate the clipping geometry</td>
+<td>
+<img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531218200-e2d498ba-b47b-4cf0-b619-4f64ad140fba.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMTgyMDAtZTJkNDk4YmEtYjQ3Yi00Y2YwLWI2MTktNGY2NGFkMTQwZmJhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA5ODMyMTE1OTY2M2RlNWRhZmU5NGQ1NWVhZGIxYzZiMjUyNjkwMTM4ODA3MjYzMGFlOGQwNjBhN2Y4ZGVmMGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.o0H3J488VFB50Klcm3KaKvgTFQ1LOYrXHfbp8Eemogs"> Enable <strong>Vertex Selection</strong>
+</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p>Now only the selected area will be weight painted.</p>
+</li>
+<li>
+<p>If rigid objects (such as buckles or buttons) seem to be stretching and behaving like cloth, select the rigid geometry and then select a vertex somewhere in the middle of it, then copy weights. This will simulate a more solid material.</p>
+</li>
+</ul>
+<img alt="20" content-type-secured-asset="image/png" height="%45" src="https://private-user-images.githubusercontent.com/62650565/531219532-03846b6b-4bc9-49b0-9934-f498e80ce584.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMTk1MzItMDM4NDZiNmItNGJjOS00OWIwLTk5MzQtZjQ5OGU4MGNlNTg0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTVkZGIwYjRkYzcxY2Q5YjhlMDFiMDczMTgxOTM2ZjNlMDczMjFmNWI0YTlmNWIwMDA5MTRiNjJiMTViNDRkYzAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.I45p93J1hc3u6jg_vlhp1uMzxILWUkYFdmnFayaziPU" width="%45">
+<div class="markdown-heading"><h2 class="heading-element">Step 5: Sharp Edges</h2><a aria-label="Permalink: Step 5: Sharp Edges" class="anchor" href="#step-5-sharp-edges" id="user-content-step-5-sharp-edges"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<table role="table">
+<thead>
+<tr>
+<th>Without Sharp Edges</th>
+<th>With Sharp Edges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531221131-ef266686-6c11-4f19-9a8f-2ba306b61ab2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjExMzEtZWYyNjY2ODYtNmMxMS00ZjE5LTlhOGYtMmJhMzA2YjYxYWIyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNjZmU1ZWUxNTc3YWFhYTJhNGEwNTkzYzQ1Yzc1OTM4NGM1MTczY2U5YzZiOGQ0ZmUzMmQxNTUwMjFhZjAxY2EmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.djYYcxvZS3pfQP0mvwhNEzrQ2fPFQic7glmnLosgFHU"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531221135-817d18ec-f8a0-4ae6-a504-a782c765bc2b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjExMzUtODE3ZDE4ZWMtZjhhMC00YWU2LWE1MDQtYTc4MmM3NjViYzJiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTcwNGMyZjQ3NGVlNWRiZjk5ZTZhOGU3YTc4NDNkNWIyZTJkNTdlZGY3OWVlNWExM2U5OWJjNDM0MGVmYjFjMjUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9._ppgkDM4SlcLj6RXIibCIjgxuG2P35u-puQRBDo-uSw"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p>Sharp edges were preserved earlier, but still it's best to double check on <strong>Edit Mode</strong> to see if there are any changes you'd like to make. Don't need to go overboard with this, UE3's rendering is not robust enough to pick up extremely small details anyway.</p>
+</li>
+<li>
+<p>UE3 does not read sharp-edge flags. Instead, it treats mesh boundaries as sharp. Add an <strong>Edge Split</strong> modifier and disable <strong>Angle</strong>. This physically splits sharp edges so the engine recognises them.</p>
+</li>
+<li>
+<p>Test with multiple animations until you’re satisfied. Once everything looks correct, you can move on to the texture workflow.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">Textures</h1><a aria-label="Permalink: Textures" class="anchor" href="#textures" id="user-content-textures"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading"><h2 class="heading-element">Introduction to textures</h2><a aria-label="Permalink: Introduction to textures" class="anchor" href="#introduction-to-textures" id="user-content-introduction-to-textures"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Channels</h3><a aria-label="Permalink: Channels" class="anchor" href="#channels" id="user-content-channels"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>RGBA channels are a way of storing multiple pieces of image inside a single texture. Each texture pixel is made up of four separate values: Red (R), Green (G), Blue (B), and Alpha (A). Together, these values describe the colour and transparency of that pixel, with each channel typically stored as a number between 0 and 255.</p>
+<p>The RGB channels define the visible colour by mixing red, green, and blue light in different intensities (i.e. a yellow pixel has a value of full red and full green and zero blue (255,255,0)). The Alpha channel usually controls transparency, where lower values mean more transparent and higher values mean more opaque. In real-time graphics and game development, these channels are often reused to store non-colour data (such as roughness, metallic, or masks), making RGBA textures an efficient way to pack multiple material properties into a single image.</p>
+<table role="table">
+<thead>
+<tr>
+<th>RGB Combined</th>
+<th>Red Channel</th>
+<th>Green Channel</th>
+<th>Blue Channel</th>
+<th>Alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531223528-f5a006e7-f941-451f-a322-4ace69d92d61.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjM1MjgtZjVhMDA2ZTctZjk0MS00NTFmLWEzMjItNGFjZTY5ZDkyZDYxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTYxYTJjZmRmNmI4M2RmYzM5YjM4MzQ0NWRjNjNiNjZhZGQ5NDllMjA1OWY4ZDE4ZWQ2ODUzMjQzMzVjYjY4MTQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.D3S9Grg1tQhtBsILvQK9SjHvTwZRJ-I9ND69wCx0GGQ"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531223536-a3701330-0d71-4292-b293-e409ddddc7ea.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjM1MzYtYTM3MDEzMzAtMGQ3MS00MjkyLWIyOTMtZTQwOWRkZGRjN2VhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE0YjE3M2VjODBmNzQ5NmU2MmJhYzFhYTVmODNhM2I2MjRiNmM2ZGFjMGMxNzY5NzA1NmNlZDliNzc3NDRhMzUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.4wVWZ2jf-o4IvHbmvEZoWIRHcJtJVWX_AIi3hdjIQMQ"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531223541-8fbf5cf3-b68d-4ec2-ac10-6a342b26b69e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjM1NDEtOGZiZjVjZjMtYjY4ZC00ZWMyLWFjMTAtNmEzNDJiMjZiNjllLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTcyZTRiMDFmY2QxMTA3MjJiNjYyZmMyOWUzNDlkMmQ0MDNiOGRjYWNkNzA1M2MzOTRkNzJhMTAwMzEyZTIyNzQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.MR2jvNfnvlz16w6-_GxB7XkF7Z7oHHZLmt3KFmf_0xY"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531223845-01d5b2e5-69c6-41c5-b136-7cd5e79c7b04.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjM4NDUtMDFkNWIyZTUtNjljNi00MWM1LWIxMzYtN2NkNWU3OWM3YjA0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTM4NjkxNDc2OTliNjNkZjM3OGRhODk5ZjlhM2I1YTY3N2Q0YjUyYWU2YmJjZmYyNjU3NGUwZTVkOTBiZWJiYTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.dNhCKv3F-wgGSx_cI_M0jY2WWOal9mtAmNPYphovGu4"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531223545-087d8322-a7ec-46f3-aa0c-fdafd15091d2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjM1NDUtMDg3ZDgzMjItYTdlYy00NmYzLWFhMGMtZmRhZmQxNTA5MWQyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJhNmY2YTQ0MGUzYWE4ZDE3ZjkyMDIzN2IzMDg4ZWNmMmQ5OTk2NWIyZGQyMmQ5MDEzMjMwMTU5NjEyYjlkOWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.6nFdaE1uREKsYBXS4LSSeJBwh6Xpfb42v7VUaBAFigk"></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Texture Types</h3><a aria-label="Permalink: Texture Types" class="anchor" href="#texture-types" id="user-content-texture-types"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Different games will store different texture types in different channels, there's no industry standard. This section is for learning what to look for, recognising the texture types and their function. Familiarise yourself with how they look so you can pick them out from assets that are packed in various ways.</p>
+<table role="table" width="100%">
+  <tbody><tr>
+    <th align="center" width="33%"><strong>Base Colour / Albedo</strong></th>
+    <th align="center" width="33%"><strong>Diffuse</strong></th>
+    <th align="center" width="33%"><strong>Ambient Occlusion (AO)</strong></th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531227861-ff89fea2-9d09-44fb-a52a-325e8300e02f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjc4NjEtZmY4OWZlYTItOWQwOS00NGZiLWE1MmEtMzI1ZTgzMDBlMDJmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU4Yzg5NDI3Yzk4ZmY1ZDAyOWIxMmFlOGZhYTI4Y2EzMDU5ZTU4ZDJiZjJlNTM3NzMwODE2Y2M1MDNmZWZhZTImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.OLSb1AC_Tv-nZHBVq76rCh7lkanPUmKwUjehCNwtJIw" width="200"><br><br>
+      The base colour texture defines the surface’s raw colour, without lighting, shadows, or reflections baked in. In physically based rendering (PBR), this map should contain only colour information and no shading. It replaces older “diffuse” maps in modern workflows.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531227891-14239962-4fc6-4a1e-bd8b-c4c25cf8623a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjc4OTEtMTQyMzk5NjItNGZjNi00YTFlLWJkOGItYzRjMjVjZjg2MjNhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFlMzkwNDEzZTdhNjBiY2I0YTRhOGE3MTk0NzI4NmQ3N2MwNDJiZjY4MTg1OGY5ZTU3ZWRiNWVjMDBhNWQzNGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.XBuL7fJFKidv-lu361jLie9GQBS6UD1rj03qaY0eNE0" width="200"><br><br>
+      A diffuse texture is similar to base colour but comes from older, non-PBR workflows. It often includes baked lighting, shading, or ambient occlusion. Diffuse maps are still common in legacy engines but are generally avoided in modern games.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531229730-ab20d97f-85d6-4dc6-87ef-297c4a9018be.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjk3MzAtYWIyMGQ5N2YtODVkNi00ZGM2LTg3ZWYtMjk3YzRhOTAxOGJlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTAzZTYxMWI1YTU5YjUxNmY4YzFkNjgyM2UyZjYwZTdhZjkyNjdjNTlmZDJhNDUwMjgxMWE2ZWUxNjIzODAxMmEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.RazOjvdYtdYvn7SpT073AkYmsK5Z8EsRHwwrXjFBRS4" width="200"><br><br>
+      The ambient occlusion map adds subtle shadowing in crevices, corners, and areas where light is naturally blocked. It enhances depth and grounding, especially in real-time rendering. AO is often multiplied with the base colour or applied separately in the shader.
+    </td>
+  </tr>
+  <tr>
+    <th align="center"><strong>Normal</strong></th>
+    <th align="center"><strong>Roughness</strong></th>
+    <th align="center"><strong>Specular</strong></th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531229715-215f10b6-1a98-44e1-9a9d-f9c7e3339460.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMjk3MTUtMjE1ZjEwYjYtMWE5OC00NGUxLTlhOWQtZjljN2UzMzM5NDYwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWY3NmMwOTIxYmVkMGE2ZjUyN2FiYWQ2ZjZlMDQyMmI2OGI0MmVkZTMyZjRlMDhlODI2Yzg3ZDAzOTkxMDFjMWImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.COffe6wqLH86vONirC_bUaqf6hYyjpXmZjh6TFFHPII" width="200"><br><br>
+      The normal map simulates fine surface detail by altering the direction that light interacts with the surface. It gives the illusion of bumps, grooves, and dents without increasing geometry. Normal maps usually use a bluish colour scheme and store directional data rather than visible colour.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531233332-4c0fcf7a-3f85-4a90-9ccc-a49f75157c2f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMzMzMzItNGMwZmNmN2EtM2Y4NS00YTkwLTljY2MtYTQ5Zjc1MTU3YzJmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTEzMTBhZTQyOWE2NDE3Y2RjYTE2MDlkNmQwMDRiZjFjMzNjOWM5Y2NlOWRiOGUzZDBlNzI0YmE1NWQ2NDYyM2QmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.0JNZZnOz1AfWdH6D9LEv_YMyM8tKxMSfRIYYOqhKXzg" width="200"><br><br>
+      Roughness texture controls how smooth or rough a surface appears. Low roughness values produce sharp, mirror-like reflections, while high values create dull, scattered reflections. This map is a core part of PBR workflows.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531233348-389e02b6-7473-4b0c-b68c-a5727a145bbf.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMzMzNDgtMzg5ZTAyYjYtNzQ3My00YjBjLWI2OGMtYTU3MjdhMTQ1YmJmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTdkYzMxZjI3YTE0MDY2YjMwZDJiMmU4YTc2YzYwMDg1ODQyMmJhMWFlYzM3ZGI3MmQ2NTEyNGI2OWViZTQ4NmEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.xAGelKaIyh5fVwjIKkWwaYWvJPPGZlgeiauE5pJcwcM" width="200"><br><br>
+      A specular map defines how strong and what colour reflections are on a surface. It is commonly used in older or specular-based PBR workflows. In exports from modern games you will likely not find spec maps.
+    </td>
+  </tr>
+  <tr>
+    <th align="center"><strong>Metallic</strong></th>
+    <th align="center"><strong>Emissive</strong></th>
+    <th align="center"><strong>Transparency / Opacity Mask</strong></th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531236875-60966d10-e93d-4116-adf4-4835bc8f51c1.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMzY4NzUtNjA5NjZkMTAtZTkzZC00MTE2LWFkZjQtNDgzNWJjOGY1MWMxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTY1YjE3NTc2YmNmMTk3NGM3NjY2MzM5NzUwM2M3ODdjM2MxZDkwNWVjZDBlMGIzYjliNjRkMzkzZTU0NDJkMzMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.dFzhRh9zekk0GMTRy_ubCuZL8Pot2NFAJJrwwEgC-Gw" width="200"><br><br>
+      Metallic map specifies whether a surface behaves like a metal or a non-metal (dielectric). Metals reflect light differently and inherit their colour from reflections (cubemaps) rather than the base colour. You can recognise these if they're specifically highlighting the metallic parts of the texture.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531236890-2415255b-2b17-40f9-8e89-8a4106547a9a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyMzY4OTAtMjQxNTI1NWItMmIxNy00MGY5LThlODktOGE0MTA2NTQ3YTlhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFiZWVkMjNlYWU1ZWQ3YmEzNTY0OGQyZGJhNDYwMzNjMGYzZDFkNjA4MjNlMjYyYTA1ZjgxYmQ3MGE2ZDE0MDQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.SyH49lexqdkoeVd_Qe4rk4jxytvFEiAN4X21grUKp3Q" width="200"><br><br>
+      Emissive (or emission) texture defines areas of a material that emit light visually, such as screens, LEDs, or glowing symbols. Emissive maps are unaffected by scene lighting and can make objects appear self-lit.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531240652-7be1cb73-f35c-4ff7-84fa-c1418ca0d867.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNDA2NTItN2JlMWNiNzMtZjM1Yy00ZmY3LTg0ZmEtYzE0MThjYTBkODY3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTYzMzdlNmFhM2RiZDc1MjE3NzQxOWVkMzhmMDUzNjA2YzBjN2QzZTUwZTZiZWVhNGM4ZjNkNDNjYmJhY2I1OGMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.jCr7OpuvvUTc0wVO7QtGliCGGNmOmt7RpPezIhPSgIU" width="200"><br><br>
+      Transparency (or opacity) maps control which parts of a surface are see-through. White (or high values) indicate opaque areas, while black (or low values) indicate transparent areas. Masks are commonly used for glass, foliage, and decals. An opacity mask is a binary form of transparency, where pixels are either fully visible or fully invisible. This is commonly used for foliage, fences, or grates, as it is cheaper to render than smooth transparency.
+    </td>
+  </tr>
+  <tr>
+    <th align="center"><strong>Tint Mask</strong></th>
+    <th align="center"><strong>Phong</strong></th>
+    <th align="center"><strong>Cubemap / Environment Map</strong></th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531240657-50499d27-007a-471b-85ae-f4ee6faa768f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNDA2NTctNTA0OTlkMjctMDA3YS00NzFiLTg1YWUtZjRlZTZmYWE3NjhmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTVmMDhmMzkzMTk0YjI2OWI2YTUyMjM4YmY5YmU5ZDhjYTY5NjcxYzEyYWJjM2E4ODcwMGQ3YTM5ZTIyNDgxODAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.5ovReUY-xvhIMSKpoQgEmUWsUVaolpdE1Wv9RTs2i84" width="200"><br><br>
+      Tint mask is used to define which areas of a texture can be recoloured dynamically. Different greyscale or colour regions act as masks that shaders use to apply user-defined or engine-defined colours, commonly used to add customisation. It can work with a pattern texture that applies on top of the Tint Map.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531242329-f6f5a877-c6da-40ef-847d-e80ff7d2eb56.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNDIzMjktZjZmNWE4NzctYzZkYS00MGVmLTg0N2QtZTgwZmY3ZDJlYjU2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQxNGUwNGZjYzNlZTFhZGE5NWFjZmJjNGZhYzdlMDA5ODMzNDYxMGZjMDg2YTFkZTQ5MzExNGJiNzEyZmEwYzQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.iwNqJ8jM3j2imafVPyatEeAWjqJ9zMM3ZzmeAev_-xs" width="200"><br><br>
+      Phong texture is often found in legacy engines or older assets, it multiplies over spec to add a sheen effect. You can recognise it by the area it covers having an iridescent effect over it in the game.
+    </td>
+    <td align="center" valign="top">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531242346-82f93065-14ad-4048-9290-f4ffbc301b95.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNDIzNDYtODJmOTMwNjUtMTRhZC00MDQ4LTkyOTAtZjRmZmJjMzAxYjk1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA5ZDZkNjQ0YjgyNWZjYzZiZGNmYWJkYjZjOWRhMjBjMTBjMmI1OTBlZDk1OTU4MjFiYjFjMTc5MmFiN2YyNGImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.wcymBjWUFN_SOxZGqEdYyo_CoHNJMjEwo5-e87qP2Tk" width="200"><br><br>
+      Cubemaps represent the surrounding environment from a single point in space. It consists of six square faces forming a cube, each capturing a view in a different direction (±X, ±Y, ±Z). It works with a reflective texture.
+    </td>
+  </tr>
+</tbody></table>
+<p>These are the texture types most commonly used in Mass Effect: <br>
+– Normal <br>
+– Diffuse <br>
+– Specular <br>
+– Roughness <br>
+– Metallic <br>
+– Phong <br>
+– Emission</p>
+<blockquote>
+<p>Complex materials and effects will be covered later.</p>
+</blockquote>
+<p>Metallic, Phong, and Emission are optional. The others are essential. We will now go over the workflow for converting and compiling different texture types to generate others. I prefer using Photoshop to visualise compiled textures, but in this tutorial (except for normal maps), I will use Blender. Everything done via nodes can be replicated in any image editor of your choice.</p>
+<div class="markdown-heading"><h2 class="heading-element">Normal</h2><a aria-label="Permalink: Normal" class="anchor" href="#normal" id="user-content-normal"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<details>
+<summary><em>(Skip this step if your normal map is a solid pinkish-blue)</em></summary>
+<p>In Mass Effect, Normal maps store <strong>XYZ</strong> axes in the <strong>RGB</strong> channels.</p>
+<p>Let’s assume we have a normal map like this:</p>
+<table role="table">
+<thead>
+<tr>
+<th>RGB Combined</th>
+<th>Red Channel</th>
+<th>Green Channel</th>
+<th>Blue Channel</th>
+<th>Alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531258070-51aaab5d-0ed5-40d0-b99b-22805c5d4266.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNTgwNzAtNTFhYWFiNWQtMGVkNS00MGQwLWI5OWItMjI4MDVjNWQ0MjY2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFkNWUwMDcwZDg1ZTA3ZGJmZjM0NjViOGMyNTFjMjlkNDNiOWQ4NzQ5YTM2YTRjOTM4YjA4YmY1NzAwOTMyNTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.BU2wRpTJpk05Yn6fW9gDUrgPgkXjzttNB9K-MbN9v1M"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531258105-62f09eba-d49b-42c9-87a0-eced6cb7294c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNTgxMDUtNjJmMDllYmEtZDQ5Yi00MmM5LTg3YTAtZWNlZDZjYjcyOTRjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWEzMTJiOGUxODA0M2MxYjRjZWExNmY5YTYyNmY5YWEyYzZjMDUyMWNmNTYxYjFlODBmYTAwNjdiMGY4MWJlNmYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.zPuplbbvkcBVNfm8nt_rTDDTxrRSFVzMpiPKu6DNOY4"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531258117-dc68b382-3614-4622-91db-0e3dc927009f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNTgxMTctZGM2OGIzODItMzYxNC00NjIyLTkxZGItMGUzZGM5MjcwMDlmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQ4MDE1MDMwYzllMDQ1MWQ5NWNhNDYwYmYyMGFlNWEwYzA2NTBhMzUxMmU4MzM2OGI1YjQxNGY5NjU4ZDUxMTgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.YJKu0hY9rMmeR3PDWONE9SPhsD4AyUPZfu4oSwS2xx4"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531258120-59f6293a-ab5c-4b7b-9e52-a54797515ae9.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNTgxMjAtNTlmNjI5M2EtYWI1Yy00YjdiLTllNTItYTU0Nzk3NTE1YWU5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE3NTExYTQyMjUzYTZmZDVhODViNDY2YmI5NzUzNzY5MTc1NDk1NzcxYTVhMWYxNWI5Nzg2ODc0YjlkZDk2NDEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.mESmCSeoasMlfu25js6zlI4LIl_GAmZCBdWKR__tiL8"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531258129-0c5f8f3c-b4d6-4900-b661-2cfc712a1e53.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNTgxMjktMGM1ZjhmM2MtYjRkNi00OTAwLWI2NjEtMmNmYzcxMmExZTUzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFkNGQyNWRjNTc1NGQ2MTczYWI3N2M0ZWM1MDhiN2E2YzY1YjkzZjNjMzg2MjBhZTZlM2FlMjRmN2M5ZDdhYzImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.jLXuvgsQp1kMX3wPz5Eww4WSyM69xTCkHVW67QVLDgU"></td>
+</tr>
+</tbody>
+</table>
+<p>🟥 <strong>Red Channel (X axis):</strong> Contains side-lit detail, correct as is.</p>
+<p>🟩 <strong>Green Channel (Y axis):</strong> Currently empty; will need data from alpha.</p>
+<p>🟦 <strong>Blue Channel (Z axis):</strong> Stores out-of-surface information, needs to be inverted.</p>
+<p>⬛ <strong>Alpha:</strong> Contains top-down lighting info (Y axis), should be moved to Green Channel.</p>
+<blockquote>
+<p>Blender’s normal baking can be unreliable for this. It’s better to adjust normals in an image editor: Move the alpha to the Green channel, remove the alpha layer, and invert the Blue channel.</p>
+</blockquote>
+<p>Depending on the normal map you have you might have to do different things but this is the logic behind it: <br>
+– Red Channel should look lit from sides <br>
+– Blue Channel should look lit from top/bottom <br>
+– Green Channel should look embossed, and mostly white. Some normals won't have Z axis info at all and it can safely be left completely white. <br>
+– Alpha should be either completely white or shouldn't exist at all.</p>
+</details>
+<p>You should end up with textures that look like these:</p>
+<table role="table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531298683-b6e99f49-7f32-42d3-b6de-2751ad48c82d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg2ODMtYjZlOTlmNDktN2YzMi00MmQzLWI2ZGUtMjc1MWFkNDhjODJkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNhMjdkYjVjMTIzYWEyZGFkYzUxMTMyYThiN2FhODhmMDEzNjQ3ZmE5NDAyYTY1MGIxNWJlNjRiNzAwMmM3ZjImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.1BhtBtdXweCGAuSIS0eZPJE8Wgv7U-zIu22oMzt-EaE"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531298739-7bcff5d6-ae77-47a5-9d46-01245a942916.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg3MzktN2JjZmY1ZDYtYWU3Ny00N2E1LTlkNDYtMDEyNDVhOTQyOTE2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTIxZjNjYTYxZTc2NDI3YWU5ZGYyNTI4OWYzMzFlNjIyOGVmZDk5MTYyYzIzNWRmODA5YWRhMjcyZmExMTg3YTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.PXVqqNaRM_HxrRERIM86QqBVYjuoXBmXG3btL8LDA6U"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531298682-1995a785-6569-4fb4-af56-2a8d82543c42.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg2ODItMTk5NWE3ODUtNjU2OS00ZmI0LWFmNTYtMmE4ZDgyNTQzYzQyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNkZjM2ZDFlNDQ1YWM2OWFkYjkxNTFkMGNmMDQ5YzY1YzdlNzljY2MwMzRjNzAxZDgwYzY1NDI4NTA5NmE2MDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.RFoyoiJCWAOrjxH3ODe7TgqilS5Nk1CZPtrxdSgmgHU"></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">Diffuse</h2><a aria-label="Permalink: Diffuse" class="anchor" href="#diffuse" id="user-content-diffuse"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Assets ported from newer games often only have <strong>Base Color</strong>, which is too flat and bright for Mass Effect. To generate a proper <strong>Diffuse</strong>, you will need <strong>Ambient Occlusion (AO)</strong>.</p>
+<div class="markdown-heading"><h3 class="heading-element">Baking AO:</h3><a aria-label="Permalink: Baking AO:" class="anchor" href="#baking-ao" id="user-content-baking-ao"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<details>
+<summary><em>(Skip this if you already have an AO texture)</em></summary>
+<p>You will have to bake AO for every material you have.</p>
+<blockquote>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; <strong>– Before you start:</strong> <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Separate any overflowing mesh parts (like skirts, butt flaps, or capes). AO calculates shadows from bump maps and surface normals. If overlapping geometry isn’t separated, it will render the surfaces underneath completely black. <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Move overlapping UV islands by offset of 1.00 to either side. <br></p>
+</blockquote>
+<img alt="41" content-type-secured-asset="image/png" height="490" src="https://private-user-images.githubusercontent.com/62650565/531297504-bf05a702-9164-4bae-8259-ad1e8a696e26.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTc1MDQtYmYwNWE3MDItOTE2NC00YmFlLTgyNTktYWQxZThhNjk2ZTI2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTAwYjJiZWIwOGZmMmYwNmU3ZWNmMTRjZDY3YzNiYTFiMjJhM2JjNDVkM2I5YjlhY2QyMjE4NjAwOGU1YWYyYWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.G89FdaBYgvdyd8aTb1XlBtRj5lGjjBI0-lggrhgE3WM" width="500">
+<ul>
+<li>
+<p>In <strong>Shading</strong>, drag and drop the normal map texture.</p>
+</li>
+<li>
+<p>Set <strong>Color Space</strong> to <strong>Non-Color</strong>.</p>
+</li>
+<li>
+<p><strong>Add</strong> → <strong>Vector</strong> → <strong>Normal Map</strong>, and connect it as shown:</p>
+</li>
+</ul>
+<img alt="40" content-type-secured-asset="image/png" height="470" src="https://private-user-images.githubusercontent.com/62650565/531256489-b074ec23-38fe-433f-8fb6-2baa09f5ebf0.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyNTY0ODktYjA3NGVjMjMtMzhmZS00MzNmLThmYjYtMmJhYTA5ZjVlYmYwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWIyNmE4YThjODllZDliZTQ4MTMxMTY5MzQyNmVlZmMyZDBmNmI3ZTM2NWI4YTc1OWJmZWVhODQwOTFkOTM2Y2UmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.N9wfbm3QwJXrvpV11w9tzImSoeR8stFR-CMhlfEV5hk" width="600">
+<ul>
+<li>Repeat for all materials. Your asset should now look similar to this:</li>
+</ul>
+<img alt="46" content-type-secured-asset="image/png" height="%45" src="https://private-user-images.githubusercontent.com/62650565/531297995-7871299c-8799-41f1-8bfe-6d54d7d56f7e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTc5OTUtNzg3MTI5OWMtODc5OS00MWYxLThiZmUtNmQ1NGQ3ZDU2ZjdlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWM0YTYwNTk3Y2E3MTIzNzYyMmM1ZDY2YTcyZjU2OTg4YjEyNDkwYzcxZWNiZTMyNzBhZWQyYTVjNjNkYzI4ZmImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.oeXOiTTgKDe9IFBgwk8_Mlhi0z79fqO9HOFIzEOi17g" width="%45">
+<ul>
+<li>
+<p>Follow <a href="https://www.youtube.com/watch?v=ChxGAcKO92Y" rel="nofollow ugc">this tutorial</a> for baking AO after you've this setup. Remember to hide any separated meshes in the render by clicking the small camera icon next to their layer in the Outliner and make super sure that you've made new texture nodes for every material, and have them selected before baking or it will bake over existing textures.</p>
+</li>
+<li>
+<p>Recommended <strong>Render Properties</strong> for high-quality AO:</p>
+</li>
+</ul>
+<img alt="48" content-type-secured-asset="image/png" height="1610" src="https://private-user-images.githubusercontent.com/62650565/531298497-3e5ff365-121d-422b-af10-67103504f356.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg0OTctM2U1ZmYzNjUtMTIxZC00MjJiLWFmMTAtNjcxMDM1MDRmMzU2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTMwOTY3ZDI4NTYwNjMxOTA4YjgzNzdjZDRmYWVmNjc1MzMzZWYwNGI4NDA4NjM0MGIzZGQ1YzRmYjE4ZDI2YWEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Kz2vJB7RwkiFz6UhIwYOjfsWx_qtPGlgTk8wj2zASY8" width="415">
+<blockquote>
+<p>If you're not familiar with baking process keep the settings low for testing. Higher settings take longer to bake and if it's a bust it can waste a lot of time.</p>
+</blockquote>
+</details>
+<p>You should end up with textures that look like these:</p>
+<table role="table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531298591-93c51886-1289-40f7-8965-181368f9b640.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg1OTEtOTNjNTE4ODYtMTI4OS00MGY3LTg5NjUtMTgxMzY4ZjliNjQwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc3NGVjN2UxYTI0MTU2MGI4ZjFjODI2MDkwYTI5N2MyZjY2NWRmMWI4MDg2ZTFjMzNmMzE0ZTQwYjJkZWY5ZTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.QruNUfZblYTHM3JHEmpqqkEPuGQTGG0C4NoEcGHGJmc"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531298594-d27686b4-2c1e-4c50-b06c-3a499da02acf.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg1OTQtZDI3Njg2YjQtMmMxZS00YzUwLWIwNmMtM2E0OTlkYTAyYWNmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU0Y2FhOGE4ZTIwYWNjNWY5M2RjZDk5ODQ0MjI3MTk0ZTUzZjNmOTZmMzU3NDc0Nzk5ZWNmYjQ2MDcxNjYzNWMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.uSwq66t8qMDFQG1LgQtyblJJLKBUM8TM9H2iQzNuDPw"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531298596-187dbbc2-8013-4ef0-8ff5-ad1805a0b339.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEyOTg1OTYtMTg3ZGJiYzItODAxMy00ZWYwLThmZjUtYWQxODA1YTBiMzM5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTFlZjBmZGQ0NWI5Y2I4NDJlYmU1NjVjYjkyOTJmODNkMjNlNGZmOGYzNjJhZmQ5YzU4NjU5YzhmMDY2MjViM2UmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.D1o7dBFvTZ9xS67Unt0Qvpp-7huWlGLEpRMct9GiXXs"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Go to <strong>Rendering</strong> and set the <strong>Render Pass</strong> to <strong>Diffuse Light</strong>.</li>
+</ul>
+<img alt="49" content-type-secured-asset="image/png" height="380" src="https://private-user-images.githubusercontent.com/62650565/531302261-6bc9e8a9-9929-402b-99b7-ed9e1f003b26.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzMDIyNjEtNmJjOWU4YTktOTkyOS00MDJiLTk5YjctZWQ5ZTFmMDAzYjI2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTliN2UxZmQyYTBjNmZmZWIxNTRlOTYwYTE1YzRmOTkyOGY2NjZhNGExNWEzZTJkNGMwNjVhMmE3MmIwYTMzOGImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.L3SuB1fa2I8UCvvGtAuLd8d2Att8ZzlqYfjGane-vI0" width="400">
+<ul>
+<li>Set up your nodes to multiply AO over Base Colour, adjusting curves to make the AO effect stronger or weaker as needed.</li>
+</ul>
+<table role="table">
+<thead>
+<tr>
+<th>Example Node Setup</th>
+<th>Base Colour</th>
+<th>Base Colour + AO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531302742-994334d6-451d-4ef5-99e3-f99efdd64bcb.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzMDI3NDItOTk0MzM0ZDYtNDUxZC00ZWY1LTk5ZTMtZjk5ZWZkZDY0YmNiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWQ2ZDVjOGFlYTgzNWMxMDcxNWM4MmI1MzBhYzlmNTI3Y2MxOWM3MmU5MzA4MzkzNDc2ZTAxZjlkMmI3NmZhZTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.rvs7onDkWvx8vT7KJ4M106aQyw0dDiPJcwn2FsZa6T4"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531302770-9c7ad658-f9b6-4639-840f-55b41916141f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzMDI3NzAtOWM3YWQ2NTgtZjliNi00NjM5LTg0MGYtNTViNDE5MTYxNDFmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWU2OTliYjAwZDFhZDljOWM2ZDA1NDA4ZGMzNTZjZDE5NmU3YmI2M2MxNWY3NTFmNDczNGI1ZDg3YTJmY2YwM2MmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.roXrfFZAHPNaoh5a5QDnWqIrqwxjAO9tva2dp3dJ5ns"></td>
+<td><img alt="" content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531302783-1c15494d-be4b-4f62-aa5b-f0cf7f9b9d3d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzMDI3ODMtMWMxNTQ5NGQtYmU0Yi00ZjYyLWFhNWItZjBjZjdmOWI5ZDNkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTk2MWQwZjhkZjVmODYxMTNkZTZmZmE2NzNjNjMzYWY1NWU1N2U5NzIyNmE2ZGVmYTlkYzA2ZTQ5Y2U2ZTRmM2ImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.71z9zwvGz2SU07wCRWWXlgtIjsAydXNcHw82Rz1Mopo"></td>
+</tr>
+</tbody>
+</table>
+<table role="table" width="100%">
+  <tbody><tr>
+    <td align="center" valign="top" width="60%">
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531303250-2aaf68ce-7a4a-46c0-b0fa-143e2aa7b22b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzMDMyNTAtMmFhZjY4Y2UtN2E0YS00NmMwLWIwZmEtMTQzZTJhYTdiMjJiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWJkNDY1OWE2YzExOGFjM2Y3ODZlNDFlODk0NTdmYmRiYWNiODQ2YTVmMDE1ZjliNzczZTU0OTc3OGQxZjM0M2ImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.fkYsvonxbv9256QKHI9iR5iMu2mCeZ72iuFCLUsZrMQ" width="90%">
+    </td>
+    <td valign="top" width="90%">
+      <p>
+        A slightly more complex setup might look like this. You’ll need to experiment with the nodes and values to create a diffuse texture that resembles Mass Effect materials. Some useful nodes and functions: <br>
+– <strong>Curves:</strong> Adjusts brightness/contrast of textures. <br> 
+– <strong>Invert:</strong> Reverses the colors; can also be done in Curves. <br> 
+– <strong>Fac (Factor):</strong> Determines how strongly an effect applies. For example, you can apply AO over Base Colour based on Roughness by connecting the texture to the Fac input. <br>
+– <strong>Separate/Combine Color:</strong> Splits or recombines RGB channels. <br> 
+– <strong>Alpha Straight / Channel-Packed:</strong> Options on the texture node for textures that include alpha channels.
+      </p>
+    </td>
+  </tr>
+</tbody></table>
+<ul>
+<li>Once satisfied, create a new <strong>Image Texture</strong> node and bake it. This time, select <strong>Diffuse</strong> in the <strong>Bake</strong> dropdown and uncheck <strong>Direct</strong> and <strong>Indirect</strong>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Specular</h2><a aria-label="Permalink: Specular" class="anchor" href="#specular" id="user-content-specular"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<p>If you don’t have a specular map, you can usually generate one by inverting <strong>Roughness</strong> and multiplying <strong>AO</strong> over it.</p>
+</li>
+<li>
+<p>You can also use a desaturated <strong>Base Colour</strong>, though it’s often unnecessary. Example node setup:</p>
+</li>
+</ul>
+<img alt="54" content-type-secured-asset="image/png" height="%45" src="https://private-user-images.githubusercontent.com/62650565/531306161-a44d6fc3-5d14-4add-9d61-ac07f5cd3c8a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzMDYxNjEtYTQ0ZDZmYzMtNWQxNC00YWRkLTlkNjEtYWMwN2Y1Y2QzYzhhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFkYjM1NDhiNTVkODIyNTlmYmYxNWY3NWY0OGYyNGIzM2ViMDVmMzkzZDFjMTZmMjZlOTljYWYyY2QzMzhmNGEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.O4NzTLlc4tXabvuUq-MVhEiZ8gDDTN3cb-NKIGVYf5M" width="%45">
+<ul>
+<li>Bake the same way as the Diffuse map.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Roughness</h2><a aria-label="Permalink: Roughness" class="anchor" href="#roughness" id="user-content-roughness"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<p>Roughness textures from newer games can usually be used as-is in Mass Effect.</p>
+</li>
+<li>
+<p>When testing in-game, adjust curves or levels as needed to match the desired surface feel.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Metallic</h2><a aria-label="Permalink: Metallic" class="anchor" href="#metallic" id="user-content-metallic"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<p>If you already have a metal mask, treat it the same way as Roughness.</p>
+</li>
+<li>
+<p>If not, you can hand-draw a black-and-white metallic mask for the metal areas and overlay <strong>Roughness</strong> over it.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Phong</h2><a aria-label="Permalink: Phong" class="anchor" href="#phong" id="user-content-phong"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>Create a mask for areas you want to have sheen and multiply <strong>AO</strong> over it.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Emission</h2><a aria-label="Permalink: Emission" class="anchor" href="#emission" id="user-content-emission"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<p>Emission masks generally work out of the box.</p>
+</li>
+<li>
+<p>Mass Effect’s textures tend to be crustier, so adding a slight bloom effect can improve the in-game look.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">Materials</h1><a aria-label="Permalink: Materials" class="anchor" href="#materials" id="user-content-materials"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Materials are what tells the engine what to do with all the textures. When we looked at the packed texture images, we saw different maps were stored in separate channels. A material is what reads them.</p>
+<p>There are multiple ways they're packed in Mass Effect, and multiple ways to read them to find which works best for your setup.</p>
+<div class="markdown-heading"><h2 class="heading-element">Material setup in Mass Effect</h2><a aria-label="Permalink: Material setup in Mass Effect" class="anchor" href="#material-setup-in-mass-effect" id="user-content-material-setup-in-mass-effect"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Master Materials</h3><a aria-label="Permalink: Master Materials" class="anchor" href="#master-materials" id="user-content-master-materials"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p><strong>Master Material</strong> is the base material that tells the engine how to render a mesh.</p>
+<ul>
+<li>
+<p>In LEX, Master Materials can be identified by <code>(Material)</code> next to their name, or by checking the <strong>Metadata</strong> tab; <strong>Class</strong> will be <code>Engine.Material</code>.</p>
+</li>
+<li>
+<p>The <strong>Scalar</strong>, <strong>Vector</strong>, and <strong>Texture</strong> parameters a material uses are listed in the material’s <code>Expressions</code> array property.</p>
+</li>
+<li>
+<p>To view a parameter name, click the corresponding expression in the material and check its <code>ParameterName</code>.</p>
+</li>
+</ul>
+<p>Choosing the right Master Material depends on its intended purpose. For example, a visor material wouldn’t be suitable for clothing, but it could work for a glass necklace.</p>
+<div class="markdown-heading"><h3 class="heading-element">Effect Materials</h3><a aria-label="Permalink: Effect Materials" class="anchor" href="#effect-materials" id="user-content-effect-materials"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Each Master Material can have an assigned <strong>USER material</strong>, which is a stack of effects the game plays under specific conditions.</p>
+<ul>
+<li>
+<p>Example: When a player uses a biotic effect, it is applied through the USER material linked to its Master Material.</p>
+</li>
+<li>
+<p>If a material doesn’t have a USER material, it will remain in its default state.</p>
+</li>
+<li>
+<p>USER materials are <strong>pre-compiled</strong> for specific Master Materials and are not interchangeable.</p>
+</li>
+<li>
+<p>To find them, search the game’s data for <code>[materialname]_USER</code> and ensure the Class is <code>RvrEffectsMaterialUser</code>.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">MaterialInstanceConstant (aka Material Overrides)</h3><a aria-label="Permalink: MaterialInstanceConstant (aka Material Overrides)" class="anchor" href="#materialinstanceconstant-aka-material-overrides" id="user-content-materialinstanceconstant-aka-material-overrides"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>A MaterialInstanceConstant is an instance of a Master Material (or its USER stack) that allows you to override specific parameters like colour, texture, or shininess without editing the original.</p>
+<ul>
+<li>
+<p>They are more efficient because they reuse the Master Material setup.</p>
+</li>
+<li>
+<p>Example: Different outfit can use a single Master Material but have multiple texture variants, decals, or tint colours.</p>
+</li>
+<li>
+<p><strong>Note:</strong> They can only override properties defined in the Master Material’s Expressions array.</p>
+</li>
+</ul>
+<blockquote>
+<p>Parameters will be expanded on later</p>
+</blockquote>
+<div class="markdown-heading"><h2 class="heading-element">Finding the right material</h2><a aria-label="Permalink: Finding the right material" class="anchor" href="#finding-the-right-material" id="user-content-finding-the-right-material"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Suppose we need a material with these features: <strong>RGB Diffuse</strong> (colored diffuse; some tintable materials use grayscale diffuse for paint overlay), <strong>Normal</strong>, <strong>Roughness</strong>, <strong>Metal</strong>, <strong>Specular</strong>, <strong>Phong</strong>, <strong>Emission</strong>, <strong>Skin Mask</strong> (a masked area tinted by the engine’s skin tone parameter; used for exposed hands/arms in outfits)</p>
+<ul>
+<li>
+<p>Go to <strong>Legendary Explorer</strong> → <strong>Asset Database</strong> → <strong>Materials</strong>, from the <strong>Filter</strong> dropdown → <strong>Filter Materials</strong> → <strong>BoolProperty Filters</strong> → <strong>bUsedWithSkeletalMesh</strong> (this bool does what it says on the tin, we can't use materials that are not set to be used on skeletal meshes on skeletal meshes)</p>
+</li>
+<li>
+<p>Ignore the <code>EffectsMaterials</code>, try to find something that works on materials named like [ASA/HMM/TUR/QRN/DRL...]_*_MAT</p>
+</li>
+<li>
+<p>If you are not familiar with some common materials that are used in the game, you can instead search from the textures. Look for Spec, Spwr and Spec_Stack textures that seem to have some of the maps you are looking for.</p>
+</li>
+<li>
+<p>Let's choose 3 materials and pick apart what they do</p>
+</li>
+</ul>
+<p><strong>Master Material:</strong> <code>DRL_THN_LGTa_ALT_MAT</code></p>
+<p><strong>MaterialInstanceConstant:</strong> <code>DRL_THN_LGTa_ALT_MAT_1a</code></p>
+<table cellpadding="8" cellspacing="0" role="table">
+  <tbody><tr>
+    <th>RGB Diffuse ✔️</th>
+    <th>Normal ✔️</th>
+    <th>Roughness ✔️</th>
+    <th>Specular ✔️</th>
+    <th>Metal ✔️</th>
+  </tr>
+  <tr>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388122-5f118d17-eda6-4e8b-880a-8da30e88c9d3.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODgxMjItNWYxMThkMTctZWRhNi00ZThiLTg4MGEtOGRhMzBlODhjOWQzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTBkYWRmNThmZmJlYWU1MzhjYmU1NjA3NWFiY2FmZGY5YmVlMjlhYjk2ZGJhNTFjZjkxZDIxNzMxNDI5NmVjNjUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.zY86EedyCY15lQL24XrlIWj1dn_Jhl9jJ8IN3Vdee8U" width="200"><br>
+      DRL_THN_LGTa_ALT_Diff – RGB Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388221-1b97bf34-b236-4b6b-916b-39859b8144e6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODgyMjEtMWI5N2JmMzQtYjIzNi00YjZiLTkxNmItMzk4NTliODE0NGU2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTkwMzAxOTZmNmM3NmNmNjIzNjE4MWUxOGNlZmEzZTk5M2I4MGMyMGJlODU2YWIzMWQyM2M1ZDQ0MWI0NDBhZTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.vrLR-z8xcdwmEp-muYZe3cEQa9jW9XdsIC7E88UoiIc" width="200"><br>
+      DRL_THN_LGTa_ALT_Norm – RGB Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388408-ba49fb11-0eb8-46a7-bf59-5d9e6f156091.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODg0MDgtYmE0OWZiMTEtMGViOC00NmE3LWJmNTktNWQ5ZTZmMTU2MDkxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNiZWZmMDEzODVlY2FjMmM0YzBlZDFhNTA1MTdiODE2MjE0NmNjYTNlNzhjMTQ0N2VmOWI1ZTNiNjk0N2QwYzAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.s5dAA6t0fNi10B0ufG6qinzJOPDYd4Fm1b1wdzDuTuw" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Green Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388427-127cc5d1-ff35-49b8-a4c5-8f30681f0c76.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODg0MjctMTI3Y2M1ZDEtZmYzNS00OWI4LWE0YzUtOGYzMDY4MWYwYzc2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNmNmU0ZGQ2OWYxMTk4ZTMyODU3NjZhOWFkM2ZjNjA1NjE0YjBhMTJkNzA4YmNjNjJlZjljMmExOGI4YjZjMzMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Anysst2UmcuOUbb0RJKwHFWq1CrhLnyEuPmbqf7YCf4" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Red Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388442-a37d98b8-1f40-4503-a27b-0d264d78b89f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODg0NDItYTM3ZDk4YjgtMWY0MC00NTAzLWEyN2ItMGQyNjRkNzhiODlmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTg1NWFjZWVmYWEzNjg1ZDYyOTlhYjY1NDVkNzJlOGUxNjZjZTExNDRiY2Y3NDk0NmQ2MGQzNzY1NmNlMzZkNzYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.WrfN2pCsK3ZAbXmoq8EeK1a6rYLfqoFxR7J4dLp-VqM" width="200"><br>
+      DRL_THN_LGTa_ALT_Diff – Alpha Channel
+    </td>
+  </tr>
+  <tr>
+    <th>Phong ❌</th>
+    <th>Emission ✔️</th>
+    <th>Skin Mask ❌</th>
+    <th>Specular Add ➖</th>
+	<th> </th>
+  </tr>
+  <tr>
+    <td>N/A</td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388491-880a6705-0475-4369-b140-44baea62746f.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODg0OTEtODgwYTY3MDUtMDQ3NS00MzY5LWIxNDAtNDRiYWVhNjI3NDZmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTkxMDhjOTgxZDNkOWEzZWYwMDNjZTM5YTQyNDllYTgyMjVlZGFiMTg5ODYxODdjNGY4Nzk5ZDU3YTNmMjJkNDYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.qViCvGBxgh8gEBw_d1SgNlO6Fa7syu8aY9ZS9-K2VGQ" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Alpha Channel
+    </td>
+    <td>N/A</td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531388427-127cc5d1-ff35-49b8-a4c5-8f30681f0c76.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODg0MjctMTI3Y2M1ZDEtZmYzNS00OWI4LWE0YzUtOGYzMDY4MWYwYzc2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNmNmU0ZGQ2OWYxMTk4ZTMyODU3NjZhOWFkM2ZjNjA1NjE0YjBhMTJkNzA4YmNjNjJlZjljMmExOGI4YjZjMzMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.Anysst2UmcuOUbb0RJKwHFWq1CrhLnyEuPmbqf7YCf4" width="200"><br>
+      DRL_THN_LGTa_ALT_Spec – Blue Channel
+    </td>
+	<td> </td>
+  </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
+</tbody></table>
+<p> </p>
+<p><strong>Master Material:</strong> <code>TNT_MASTER_MAT_USER</code></p>
+<p><strong>MaterialInstanceConstant:</strong> <code>HMM_ARM_CTHb_MAT_4a</code></p>
+<table cellpadding="8" cellspacing="0" role="table" width="100%">
+  <tbody><tr>
+    <th width="20%">RGB Diffuse ❌</th>
+    <th width="20%">Normal ✔️</th>
+    <th width="20%">Roughness ✔️</th>
+    <th width="20%">Specular ✔</th>
+    <th width="20%">Metal ❌</th>
+  </tr>
+  <tr>
+    <td>N/A</td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531389924-4ab327b0-6256-4869-885e-57debadeb37a.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODk5MjQtNGFiMzI3YjAtNjI1Ni00ODY5LTg4NWUtNTdkZWJhZGViMzdhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTdjNDQ0ZThlMGEzMGQwN2EwN2MyNWUyOTFjMGQ5ODg5MmM5OWEzNWFkMGE3MTIwNjhlN2E1ZGZhY2MwNzkxOTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.WGaZTsPlClgdzeuSm6vdzjdyXH-7_YsERA0W6Qa4ZfM" width="200"><br>
+      ARM_CTHb_Nav_Norm_Stack – RGB Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531389936-006dd390-7bb8-45d5-bd6f-96d030281fde.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODk5MzYtMDA2ZGQzOTAtN2JiOC00NWQ1LWJkNmYtOTZkMDMwMjgxZmRlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNkYThiOWRiZjA5MTAzZmEzMmMzZWMwNzlkNWZiMzU1YWU3MWVkMDhjN2VjYjIwOGRkOGE4NDQwMTY5ZmEzM2QmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gZtjqQ_HpD5_7AluxcLwokSDD-_7GgLrkOkX4N5RTnI" width="200"><br>
+      ARM_CTHb_Diff – Blue Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531389941-2603e87b-07f5-426a-afe7-7e9f510f3257.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzODk5NDEtMjYwM2U4N2ItMDdmNS00MjZhLWFmZTctN2U5ZjUxMGYzMjU3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE1ZjQ1YmNlNTkxZjYxMTE1MTI5MjZiZDhiYWY0MTk2YTRlZjU5ZThhYmUzYzQ3NWYyNjNhOWQwZTNkNjhmMzcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.ZDCHQSG17bgmtNswpyYQYGtLadJJbwRDFt43TR1gzqg" width="200"><br>
+      ARM_CTHb_Diff – Green Channel
+    </td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <th>Phong ❌</th>
+    <th>Emission ❌</th>
+    <th>Skin Mask ✔</th>
+    <th>Greyscale Diffuse ➖</th>
+    <th>Tint Mask ➖</th>
+  </tr>
+  <tr>
+    <td>N/A</td>
+	<td>N/A</td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531390007-4cedaedc-d8c9-4364-81ef-62957249bc05.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTAwMDctNGNlZGFlZGMtZDhjOS00MzY0LTgxZWYtNjI5NTcyNDliYzA1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTllNDMyNjU4MjQzZTA3NTQxZGVmNTIzOWY1MmNjYWM5ZGE5ZTBlOWQzYmQyMGUxZTY1MTdlZDNiOGE5ODYwNDcmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-_tKj0O9ZNrmZwrr91UINq8nR9zO3HxFD91i0iJ_0Ac" width="200"><br>
+      ARM_CTHb_Diff – Alpha Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531390055-cfdd7591-4c4b-41c0-8d42-829ad9ad3ddd.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTAwNTUtY2ZkZDc1OTEtNGM0Yi00MWMwLThkNDItODI5YWQ5YWQzZGRkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTU4ZmYyM2VmN2YzMGQ5OWY3YmE4MGU4MzY1Nzg3OWUwMWNmMjdiZjU1MzhmZTliMTA2NDY5YzQ1YjM0NzJkZjYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.NIgRPnJK6eafTYhrx19djwJqhk8eRLag9lyANchRlFc" width="200"><br>
+      ARM_CTHb_Diff – Red Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531390270-8c44fc14-f524-4491-b317-fc58db16271c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTAyNzAtOGM0NGZjMTQtZjUyNC00NDkxLWIzMTctZmM1OGRiMTYyNzFjLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc0YzM3OTJjZmM3YjViNjBjZmNkYWIzZTYyZDVmMzcxMGUyYWNjNjkxNWI0NDUwOTI5MzIyM2IzMTVkNjI3NjkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gxNJ4MRxmOUda69qcdH_9w28MT-JUeMGMjkwmHKYoxA" width="200"><br>
+      ARM_CTHb_Tnt_Mask – RGBA Channel
+    </td>
+  </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
+</tbody></table>
+<p><strong>Master Material:</strong> <code>QRN_ARM_TLI_MASTER_MAT</code></p>
+<p><strong>MaterialInstanceConstant:</strong> <code>QRN_TLI_LGT_ALT_MAT</code></p>
+<table cellpadding="8" cellspacing="0" role="table" width="100%">
+  <tbody><tr>
+    <th width="20%">RGB Diffuse ✔️</th>
+    <th width="20%">Normal ✔️</th>
+    <th width="20%">Roughness ✔️</th>
+    <th width="20%">Specular ✔</th>
+    <th width="20%">Metal ✔️</th>
+  </tr>
+  <tr>
+    <td>      
+	  <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531391198-d1a1a9ee-67b7-4f08-9348-92a1d655a776.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTExOTgtZDFhMWE5ZWUtNjdiNy00ZjA4LTkzNDgtOTJhMWQ2NTVhNzc2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWYxZDg3YjFjMWQ3OTRhMDcwMGNlN2JkODQ2YzQ5Zjc0NzA2ODE1NTY4YmRjZWM4NzhlNDQ0YTcwNTBiOGVmZTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.HSVayCfwkf1CL5O4fNOEgZs2N_Q2i5Qglmd8kJ3adsk" width="200"><br>
+      PTY_Tali_Bodyb_Diff - RGB Channel
+	</td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531391802-6f93a7dc-7d1e-48b0-a392-d693074def4e.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTE4MDItNmY5M2E3ZGMtN2QxZS00OGIwLWEzOTItZDY5MzA3NGRlZjRlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTU2YjBmM2YxMmUzMTAxNDNlMjUzNDI3YzU5ZjgwOTkxMTdhNjE1YTAzZjljMTc3ZTI4MmY3ZDdhODNmYmMxMGUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.1KoyEPiKuG8b1ynnXAWZFdvTsX7NRPqcl6c9hdUbYiE" width="200"><br>
+      PTY_Tali_Bodyb_Norm - RGB Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531392020-b292fc12-7e4a-4bee-b12f-c95d51831876.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTIwMjAtYjI5MmZjMTItN2U0YS00YmVlLWIxMmYtYzk1ZDUxODMxODc2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTY5YmFjMDU2NmJkZWIwMDNkNzVjODlkYjc5ZjdkNGUxYTViY2Y2MDU2ZDBmZDMwYzQwZjk0OThlYTdkMmZhMGUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.dz1Z6K9htdng7L7OENxoa6RnEFq5y-ZE1h4BRykzCCQ" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Red Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531392132-123feb96-bdc8-45f4-9533-ddac4c8cf004.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTIxMzItMTIzZmViOTYtYmRjOC00NWY0LTk1MzMtZGRhYzRjOGNmMDA0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWUzODVhZTU4Yjg2NjdmMmFkOTcyMTlkMzNlMjdiMWUwZjM5MjZjMGM2NGEwNzgwMjU2NjRmNzM4Y2RlM2U5ZTUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.O_CbdRi8-TIKeNdlf5d_oI4zGXHK7DMcyGBYlx0DrhY" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Green Channel
+    </td>
+    <td>      
+	  <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531392266-42cf3b81-4b7f-4a7c-8eb0-bd1e065f77bd.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTIyNjYtNDJjZjNiODEtNGI3Zi00YTdjLThlYjAtYmQxZTA2NWY3N2JkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA1OWNiYjhmODcyNGYyNjUwNWNmYWM3MGRiZmM3NDZhNTU1OTIyY2I4Y2I2NWUwOTZmYTFmMDMyYTM0MDMxY2MmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.O5BR7NGvm_GsAR-4n9wErb1Q3mv1YfjCihasjCuAUiI" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Alpha Channel
+	</td>
+  </tr>
+  <tr>
+    <th>Phong ✔️</th>
+    <th>Emission ✔️</th>
+    <th>Skin Mask ❌</th>
+    <th>Speaker Emission ➖</th>
+    <th> </th>
+  </tr>
+  <tr>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531392402-bf3c9a9a-8fb6-48a0-9281-7bad06da6335.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTI0MDItYmYzYzlhOWEtOGZiNi00OGEwLTkyODEtN2JhZDA2ZGE2MzM1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNhZGQyZjc5YTkzMDBkOTNiZWY0MzI1OTc1MGY4MDllMWY1NmQ1NWI1YmZhMDYwZmVlM2I5MzA5ODM5OWZlNGQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.oc5yEL0_2TSQFQworXQ4qELC0orgCj2a_PjrVViMhJ0" width="200"><br>
+      PTY_Tali_Bodyb_Phong - RGB Channel
+    </td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531391501-42dd66c5-8976-4d78-9885-016046946c24.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTE1MDEtNDJkZDY2YzUtODk3Ni00ZDc4LTk4ODUtMDE2MDQ2OTQ2YzI0LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPThhNzkzZDc4ZWU2ZTRhNWU3M2U3N2M0OGYxYTZiZGJhMGZjNmNhZDkzMjE4ZDVlMWU2ZmYxYWE5NGQyN2I0NDQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.A_PmR3MNna2-FRd-BQw_49kILJp512GOATqJgVS9hpM" width="200"><br>
+      PTY_Tali_Bodyb_Diff - Alpha Channel
+    </td>
+	<td>N/A</td>
+    <td>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531392338-31cd4597-8c46-45a3-8d12-afcb8bee10a6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzEzOTIzMzgtMzFjZDQ1OTctOGM0Ni00NWEzLThkMTItYWZjYjhiZWUxMGE2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWM0OTk3NGVjNjZmMWVlYjJkZWZmY2U5YTdjYWMwYmZjNjFkYTg3MTdkNDEwZjcwZjgxMWUxMTczMjdjMmU5ODEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.a5aENwW987MBkNzBBIrw3gU2kIt6h1t9ZJT4orMOGo8" width="200"><br>
+      PTY_Tali_Bodyb_Spec - Blue Channel
+    </td>
+    <td> </td>
+  </tr>
+  <tr>
+    <td colspan="5"></td>
+  </tr>
+</tbody></table>
+<blockquote>
+<p>In certain textures you might find blank channels. They might have a utility that's left empty because the asset doesn't need it but to figure out whether they do anything you'd have to test them manually in-game. Some of those might also need proper material overrides to be set in MaterialInstanceConstant to show up. You can check the master material's <code>Expressions</code> array to get a better idea, however some of those are left as <code>None</code>.</p>
+</blockquote>
+<p>There are no materials in LE2 that has all of these capabilities but the last one seem to have most of it. To make it work, we need to separate the materials in the mesh so the skin part can use seperate material.</p>
+<details>
+<summary><em>(Skip this part if you know how to separate mesh materials)</em></summary>
+<ul>
+<li>
+<p>Open your mesh in Blender.</p>
+</li>
+<li>
+<p>In <strong>Edit Mode</strong>, select the area that has (in this example) skin.</p>
+</li>
+<li>
+<p>Go to <strong>Material Properties</strong> tab and click <code>+</code> to add a new material (name is irrelevant for UDK).</p>
+</li>
+<li>
+<p>With skin area selected, click <strong>Assign</strong>.</p>
+</li>
+<li>
+<p>After importing your new mesh to LEX don't forget to add a new material for it on <strong>Binary Interpreter</strong>'s <code>Materials</code> array</p>
+</li>
+</ul>
+</details>
+<ul>
+<li>
+<p>After setting up your mesh and material in your package, repack the textures you have to the appropriate channels for the material you've selected.</p>
+</li>
+<li>
+<p>In this tutorial it'll be <code>QRN_ARM_TLI_MASTER_MAT</code> which has texture types packed as follows:</p>
+</li>
+</ul>
+<p><strong>Diff:</strong> RGB=Diffuse, Alpha=Emission <br>
+<strong>Norm:</strong> RGB=Normal, Alpha:N/A <br>
+<strong>Spec:</strong> Red=Roughness, Green=Spec, Blue=Speaker Emission, Alpha=Metallic <br>
+<strong>Phong:</strong> RGB=Phong, Alpha=N/A</p>
+<p>Below are examples of how <strong>Specular</strong>, <strong>Roughness</strong>, <strong>Metallic</strong>, and <strong>Phong</strong> values simulate different fabric materials in Mass Effect.</p>
+<table role="table">
+  <tbody><tr>
+    <td align="center">
+      <strong>Leather</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531473118-190a8128-7599-4a1f-bfbc-59f20117ea9d.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzMxMTgtMTkwYTgxMjgtNzU5OS00YTFmLWJmYmMtNTlmMjAxMTdlYTlkLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTEzNzkwMWYyMjc3ZmY3ZDYzM2U0MTc3OTk3YzEzYzcwYjEzNTVmYjU1YWU2ZjdjOTMzNGNkZjEwNDU5NDY4YTYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.5aK5GuGzSa3XK9rmJJoEmGK6Dkx_r-UWZ0ECp33CZiI" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478121-0049b213-d571-436d-835d-3c9d2561b27b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzgxMjEtMDA0OWIyMTMtZDU3MS00MzZkLTgzNWQtM2M5ZDI1NjFiMjdiLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTkyNjcwZmUyYjc0YTg1ZTZiODEzM2I4NTE1NTZhY2IzY2U5NWZkMjRmZmUxZDVlYzBkYjU3MWIwNDgzYjU1NjkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.kR9yhbRuAyVIiD1Ourt6MvmVciYqlgMbSiBrzJ0uj8s" width="250">
+    </td>
+    <td align="center">
+      <strong>Suede</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531474952-e5ef99ee-18ef-491e-868c-5b661b659d49.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzQ5NTItZTVlZjk5ZWUtMThlZi00OTFlLTg2OGMtNWI2NjFiNjU5ZDQ5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWE5NDg4NzZiMTA2NzdjY2YzMWU5YWQ0ZmIwNTgwMzIxNmQyMmUzZTg5NzYzNDQxZTgzODQzMTExMzJjOTQ4ZjYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.2rXRX00oP967HPgq8I9NTpnfmM9BQGlvEukxnGz1bOw" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478195-d6bf8546-afa6-4146-85df-2aa650a671c1.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzgxOTUtZDZiZjg1NDYtYWZhNi00MTQ2LTg1ZGYtMmFhNjUwYTY3MWMxLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWZjODgzMjA5YzU2NTk4ZjllYjkyMWJhYWVlYmRmN2Q3ZWEwZGQwZWRmZTNmYTNiMmY2NTE0YTliMzZiYWJhNWYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.v8x3AiGJnll52JmBS0rsyAAFBR3Tta1NBiq0Yv94GRM" width="250">
+    </td>
+    <td align="center">
+      <strong>Latex</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531475035-149644c9-5f81-4733-848d-c0940db992f6.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzUwMzUtMTQ5NjQ0YzktNWY4MS00NzMzLTg0OGQtYzA5NDBkYjk5MmY2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWVjYzdmYjQxYjg3OWQwOTU2MGM1N2ZkMDdhNGI4Y2RkMTNjODUzZGFkMzRlMGUwY2Q3NDcxNzNmNWJhZjZiZTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.jep7maq70eVT4_PX-51QdnZkfsOxNnjkFmmOPDnd6u0" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478253-0594ffef-fb17-47ee-8d3c-87a570ae4ce9.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzgyNTMtMDU5NGZmZWYtZmIxNy00N2VlLThkM2MtODdhNTcwYWU0Y2U5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWY2YzIyMzVjNWM3NDI1Y2EzZWEwZmQ5OWRmYTdjZjdhZGIwYjY5NWU1ZjQyNTgzYTgwZGNiYjk5OGU1MzFkZWUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.gZklVbpBYjlLbEB18AKbPCyCdN1_SpqtzFA_ceCI3T4" width="250">
+    </td>
+    <td align="center">
+      <strong>Cotton</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531475343-58e8db7d-8362-4bc2-8e9d-e91ce9f8c550.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzUzNDMtNThlOGRiN2QtODM2Mi00YmMyLThlOWQtZTkxY2U5ZjhjNTUwLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTMyMTNkYTU3MTRlY2U2OGIwMzBmNGQ0MDY3MzY3ZmJiMjZhMzM1NjAyMjA4NDUxZmVkZjE0ODgzOWQ1N2EyM2UmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.nFsUAQT0sbuxgXdRkSwj0btguNrOM1wCz6VgZla5ZAE" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478284-cdf09d28-3da4-477f-b70a-be7dccb45399.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzgyODQtY2RmMDlkMjgtM2RhNC00NzdmLWI3MGEtYmU3ZGNjYjQ1Mzk5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQyZTNhYTMyMTYxNjUyMTRlZWZlYmQ1YWQwNDAzOTRiOWFmNTgyMDAzNjViYzgzYzJjN2FlNzQ1YTM2OWI4OTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.2mKjl2_gEj3eVc4SKAsXOoo3o50Leafnps2Zocmm5Vk" width="250">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Velvet</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531475605-6519aade-e318-436f-a75f-798adac40cf2.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzU2MDUtNjUxOWFhZGUtZTMxOC00MzZmLWE3NWYtNzk4YWRhYzQwY2YyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTU5ZmE3YzY5ZTNmMmU1YzY3NzBhNGNmZDFiNGEwNDQxODRkZTg5OTU1NzMxZDk1Mzg3YTAwNzM3YWY2NjZkMjgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.iNVDGViPISJ_qOy_SDsMcCzao7kFIw4drE51ELIFaPk" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478324-6cf7ca17-6943-48b6-b068-45455ab23635.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzgzMjQtNmNmN2NhMTctNjk0My00OGI2LWIwNjgtNDU0NTVhYjIzNjM1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTVhNTg5NjY2Yjg5NTVmZmNhZWY3ODBkYmU2N2FjOTYzNTRiM2FjYzFmOGY4NjRhOTY4NWZkNjY0NGU4NGMxZWYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.f2S-U6MIoN9m296kvIJ_Kcgt0smjpI4Lo6GtL4biwVE" width="250">
+    </td>
+    <td align="center">
+      <strong>Silk</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531476043-c7b0dcb2-b5f3-482b-b178-6d9731952f38.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzYwNDMtYzdiMGRjYjItYjVmMy00ODJiLWIxNzgtNmQ5NzMxOTUyZjM4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWRlNzBiODk3MTFlMDJkNTMxNjNjNDg1OTdlOGFiOWQ0MTA2ZDNmZjRkMWY1ZGI2NWFkZGQ1ZjhiZmM4MWVjN2EmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.ielxTMv6lSqiCjqY8ZddfoFSwX7PcMnNzslAn87U6VM" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478366-bcc05219-0b89-47de-9e39-354bb7dca602.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0NzgzNjYtYmNjMDUyMTktMGI4OS00N2RlLTllMzktMzU0YmI3ZGNhNjAyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTI5M2NlOWVjNzY5MjI2NmMxZjNlYWRmNGMzZTY1YTQ2NDQ2OTc5NzE2MGJjNWQ4MTVmZjc0MTk3YjI4YWFkYjMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.s9D3V4oOxK43-F0grucNMiUb1Z4PpfoLRXTw2MFeAdk" width="250">
+    </td>
+    <td align="center">
+      <strong>Metallic Foil</strong><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478416-b4dedcc5-60d2-46dd-a4c7-5d706097ae57.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0Nzg0MTYtYjRkZWRjYzUtNjBkMi00NmRkLWE0YzctNWQ3MDYwOTdhZTU3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNiNDU2M2FjOWE2MGM2Y2Y2MTgyZGU0MzQyYTIxOTY4NmU3OTc2OTM2Y2RkZWZmZjE2Zjg1ZGM1MWE4MTdhZDAmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.rUr7w0pR2Gzhaoy6Ij3JzhhY8WeO4fYjHA0_Hauvpik" width="250"><br>
+      <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531478495-438df70d-cfdc-4a9b-9519-9dd651a46968.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE0Nzg0OTUtNDM4ZGY3MGQtY2ZkYy00YTliLTk1MTktOWRkNjUxYTQ2OTY4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWYxNzBkMGM0MjI3ZjBjZGNiNWFmNTQ3MmFhZGRhZmM5YTY3OGU1YWRkZDg4ZjAwNzhlYjQ0OTdlZDVhMGFhZTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.SEZHAbY_iyA3SSOa9yXNRTNYEO75nz9VN4QpgtXR00c" width="250">
+    </td>
+    <td></td>
+  </tr>
+</tbody></table>
+<div class="markdown-heading"><h2 class="heading-element">Parameters</h2><a aria-label="Permalink: Parameters" class="anchor" href="#parameters" id="user-content-parameters"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p><code>QRN_ARM_TLI_MASTER_MAT</code> material has the following parameters. Parameter names vary between materials, but overall remain similar enough to understand.</p>
+<div class="markdown-heading"><h3 class="heading-element">Vector Parametres</h3><a aria-label="Permalink: Vector Parametres" class="anchor" href="#vector-parametres" id="user-content-vector-parametres"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Multi-value parameters, usually RGBA (represented as <code>255,255,255,1</code>). They are most often used for colours, tints, or multi-channel values like colour masks or emissive colour.</p>
+<ul>
+<li>
+<code>QRN_ARM_ALL_Emis_Colour_Vector</code>: Colour of the emission. <br>
+</li>
+<li>
+<code>Phong_Spec_Color</code>: Colour of the sheen. <br>
+</li>
+<li>
+<code>Spec_Color</code>: Colour of shine - the change is very weak. <br>
+</li>
+<li>
+<code>cune_map_tint</code>: Tint shift for the cube map. The typo is in the game.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Scalar Parametres</h3><a aria-label="Permalink: Scalar Parametres" class="anchor" href="#scalar-parametres" id="user-content-scalar-parametres"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Single numeric values (floats). They are typically used to control intensity or strength, such as roughness, metallic amount, emissive power, opacity, or blend factors.</p>
+<ul>
+<li>
+<code>QRN_Talk_Scalar</code>: Controls the intensity of the Quarian speaker emission (blue channel of spec stack texture). This effect works with FaceFX and needs to be left 0 unless it's for a quarian. <br>
+</li>
+<li>
+<code>None</code>: Controls the intensity of emission (alpha channel of diffuse texture). <br>
+</li>
+<li>
+<code>Phong_Spwr</code>: Clamps Phong strength. Higher values make the sheen more localised(example image: Velvet); lower values spread it out (example image: Silk). <br>
+</li>
+<li>
+<code>Spec_Add</code>: Adjusts overall specular intensity. Since it affects the entire texture, it’s recommended to leave this at default and modify specular strength in the texture instead. <br>
+</li>
+<li>
+<code>Spec_Pwr</code>: Clamps specular strength. Higher values concentrate shine in folds; lower values spread it more evenly. <br>
+</li>
+<li>
+<code>cube_map_intensity</code>: Controls reflection intensity on metallic parts. <br>
+</li>
+<li>
+<code>fresnel_clamp_value</code>: Fresnel clamp for edge highlights (fake back-lighting). Lower values make edge shine spread out more.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Texture Parameters</h3><a aria-label="Permalink: Texture Parameters" class="anchor" href="#texture-parameters" id="user-content-texture-parameters"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Texture slots that accept texture assets.</p>
+<ul>
+<li>
+<code>QRN_ARM_ALL_Norm_Stack</code>: Normal map <br>
+</li>
+<li>
+<code>QRN_ARM_ALL_Spwr_Stack</code>: Specular stack <br>
+</li>
+<li>
+<code>QRN_ARM_ALL_Diff_Stack</code>: Diffuse stack <br>
+</li>
+<li>
+<code>CubeMap</code>: Cube map</li>
+</ul>
+<blockquote>
+<p><code>Phong</code>: Phong texture is a constant on <em>this material</em>. It can't be edited by MaterialInstanceConstant. To use a unique Phong texture for an outfit, you must create a copy of the Master Material and its USER material. For other materials, texture parameters may be editable via overrides.</p>
+</blockquote>
+<div class="markdown-heading"><h2 class="heading-element">Tintable Materials</h2><a aria-label="Permalink: Tintable Materials" class="anchor" href="#tintable-materials" id="user-content-tintable-materials"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>There are two major tintable Master Materials in <strong>LE2</strong>, each with different capabilities.</p>
+<ul>
+<li>
+<p><code>TNT_ARM_MASTER_MAT</code> - The primary tintable material. It supports <strong>multiple tint channels</strong>, <strong>stripe overlays</strong>, and <strong>skin masking</strong>.</p>
+</li>
+<li>
+<p><code>GTH_TNT_MASTER_MAT</code> - Supports <strong>RGB diffuse</strong>, <strong>emission</strong>, and <strong>stripe overlays</strong>, but is limited to a <strong>single tint channel</strong> and <strong>does not support skin masking</strong>.</p>
+</li>
+</ul>
+<p>In this case, I don't have RGB diffuse so I will choose <code>TNT_ARM_MASTER_MAT</code>. If you have RGB diffuse and only need one tint channel you can use <code>GTH_TNT_MASTER_MAT</code>.</p>
+<ul>
+<li>Its textures are packed as follows:</li>
+</ul>
+<p><strong>Diff:</strong> Red=Diffuse, Green=Specular, Blue=Toughness, Alpha=Skin Mask <br>
+<strong>Norm:</strong> RGB=Normal, Alpha:N/A <br>
+<strong>Tint:</strong> Red=Tint Mask 1, Green=Tint Mask 2, Blue=Tint Mask 3, Alpha=Tint Mask 4
+<strong>Stripe:</strong> Red=Stripe Mask 1, Green=Stripe Mask 2, Blue=Stripe Mask 3, Alpha=Metal</p>
+<p><code>TNT_ARM_MASTER_MAT</code> has following parameters:</p>
+<p><strong>Scalar Parameters</strong></p>
+<ul>
+<li>
+<code>TNT_Desaturation_Scalar</code>: Amplifies desaturation. <br>
+</li>
+<li>
+<code>TNT_Spec_Control</code>: Specular strength. <br>
+</li>
+<li>
+<code>CubeMap_Intensity_Scalar</code>: Cube map intensity.</li>
+</ul>
+<p><strong>Vector Parameters</strong></p>
+<ul>
+<li>
+<code>TNT_Param_01</code>: Which channel of the tint mask the first colour will pull from (i.e. 255,0,0,0 will apply the mask packed in Red channel). <br>
+</li>
+<li>
+<code>TNT_Colour_01</code>: Colour of the area masked by <code>TNT_Param_01</code>. <br>
+</li>
+<li>
+<code>TNT_Param_02</code>: Which channel of the tint mask the second colour will pull from. <br>
+</li>
+<li>
+<code>TNT_Colour_02</code>: Colour of the area masked by <code>TNT_Param_02</code>. <br>
+</li>
+<li>
+<code>TNT_Param_03</code>: Which channel of the tint mask the second colour will pull from. <br>
+</li>
+<li>
+<code>TNT_Colour_03</code>: Colour of the area masked by <code>TNT_Param_03</code>. <br>
+</li>
+<li>
+<code>TNT_Colour_04</code>: Colour of the area masked by tint mask's alpha channel. <br>
+</li>
+<li>
+<code>TNT_Param_Stripe</code>: Which channel of the stripe mask will be used. <br>
+</li>
+<li>
+<code>TNT_Stripe_Colour</code>: Colour of the area masked by <code>TNT_Param_Stripe</code>. <br>
+</li>
+<li>
+<code>TNT_Base_Spec</code>: Specular shine colour. <br>
+</li>
+<li>
+<code>SkinTone</code>: Skin tone colour, remove it from your material override for engine-defined values to apply. <br>
+</li>
+<li>
+<code>SkinLightScattering</code>: Under glow of the skin tone, remove it from your material override for engine-defined values to apply.</li>
+</ul>
+<p><strong>Texture Parameters</strong></p>
+<ul>
+<li>
+<code>TNT_Stripe</code>: Stripe mask texture. <br>
+</li>
+<li>
+<code>TNT_Diff_Stack</code>: Diffuse stack texture. <br>
+</li>
+<li>
+<code>TNT_Tint_Stack</code>: Tint mask texture. <br>
+</li>
+<li>
+<code>CubeMap</code>: Cube map. <br>
+</li>
+<li>
+<code>TNT_Norm_Stack</code>: Normal map texture.</li>
+</ul>
+<p align="center">
+  <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531534775-71cc09c0-98dd-4d9b-98b4-07325b418388.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE1MzQ3NzUtNzFjYzA5YzAtOThkZC00ZDliLTk4YjQtMDczMjViNDE4Mzg4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTU1NTZjNzRiZjBmNGY3OTA4YzY4YTQ3Yjg0NjdjMThjN2Y0ZDE1NDg0Y2MzMmUyNDQ1NjIzZGI2MWM4OWEwMTMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.8lRgisA64r8-v7_YtXgdY3LWe-W7YRL-wVHz9fogd_A" width="48%">
+  <img content-type-secured-asset="image/png" src="https://private-user-images.githubusercontent.com/62650565/531534850-63aeec65-3d64-4dff-90f9-07e9e3ff359c.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3Nzg4OTk0NzEsIm5iZiI6MTc3ODg5OTE3MSwicGF0aCI6Ii82MjY1MDU2NS81MzE1MzQ4NTAtNjNhZWVjNjUtM2Q2NC00ZGZmLTkwZjktMDdlOWUzZmYzNTljLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjA1MTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwNTE2VDAyMzkzMVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWI3Zjg4YmE3NzgwMWQ0ZGM1ZjI5M2ZhNGI0YTE4YTFiM2FmZmVhZjJiMDEzYjk5YzM4NGEzMjdkODYzNDkwM2EmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.VdWUi29SvjAZ9CSKczcWF8Q-i-rIKSbXmkby6DLHKvM" width="48%">
+</p>
+<blockquote>
+<p>Tint is multiplied over the diffuse, and stripe is always applied on top of the tint.</p>
+</blockquote>
+<div class="markdown-heading"><h1 class="heading-element">Get Jiggy With It!</h1><a aria-label="Permalink: Get Jiggy With It!" class="anchor" href="#get-jiggy-with-it" id="user-content-get-jiggy-with-it"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Some materials have special effects that can be used for more advanced setups, these materials won't have diffuse, spec, roughness etc. capabilities and needs the mesh parts to be seperated for use.</p>
+<p>What do I mean?</p>
+<p>If you look at Avina's material <code>VI_ARM_NKD_Master_Mat</code> you'll see that a lot of funky things going on: There a pulsing lights, scrolling text and transparent surfaces. These can be edited and used for your purposes.</p>
+<p>There's a list of some materials in LE2 that can be used with Skeletal Meshes and have special effects: <code>VI_ARM_NKD_Master_Mat</code> <code>DataPadScreen_TEMP_VFX_Mat</code> <code>Visor_Hologram</code> <code>Visor_Alt_Hologram</code></p>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

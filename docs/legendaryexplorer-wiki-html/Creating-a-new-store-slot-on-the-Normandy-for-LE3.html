@@ -1,0 +1,541 @@
+﻿<html>
+
+<head>
+    <title> Creating a new store slot on the Normandy for LE3 - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-a-new-store-slot-on-the-Normandy-for-LE3"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Creating a new store slot on the Normandy for LE3 - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Creating-a-new-store-slot-on-the-Normandy-for-LE3.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Creating-a-new-store-slot-on-the-Normandy-for-LE3</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Thu, 20 Apr 2023 08:23:44 GMT</p></aside>
+        <article id="content">
+            <h1>Creating a new store slot on the Normandy for LE3 - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <p>This tutorial shows you how to setup your own new store. Once you have it setup you can follow this tutorial: <a href="Adding-your-assets-to-the-Store-in-LE3.html" rel="nofollow ugc">Add your assets to the store in LE3</a> to add your items to your new store.</p>
+<p>First thank you to <a href="https://www.nexusmods.com/masseffectlegendaryedition/users/10825753" rel="nofollow ugc">KkJiro</a> and their EGM mod as I wasn't sure what to have as the StoreName in the script in order to make custom stores.</p>
+<div class="markdown-heading"><h1 class="heading-element">What you need for this tutorial</h1><a aria-label="Permalink: What you need for this tutorial" class="anchor" href="#what-you-need-for-this-tutorial" id="user-content-what-you-need-for-this-tutorial"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li><a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2" rel="nofollow ugc">ME3 Tweaks Mod Manager</a></li>
+<li>
+<a href="https://notepad-plus-plus.org/downloads/" rel="nofollow ugc">NotePad ++</a> for any line editing this helps so much</li>
+<li>Legendary Explorer
+<ul>
+<li>Package Editor</li>
+</ul>
+</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element">Creating Our Store PCC</h1><a aria-label="Permalink: Creating Our Store PCC" class="anchor" href="#creating-our-store-pcc" id="user-content-creating-our-store-pcc"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>So first grab my <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/1722" rel="nofollow ugc">new store example</a> mod so you can use its store package to create your own.</p>
+<p>Once downloaded to the mod manager navigate to:
+<code>ME3TweaksModManager\mods\LE3\New Store Example\DLC_MOD_New_Store_Example\CookedPCConsole</code></p>
+<p>Copy <code>SFXGUIData_Store_DLC_MOD_New_Store_Example.pcc</code> to your mod folder.</p>
+<p>Rename the part that says <code>DLC_MOD_New_Store_Example</code> to match your DLC folder <code>DLC_MOD_YOURMODNAME</code> so it has less chance of conflict with another mod. For example copy from your folders name as seen in Figure 01</p>
+<p><img alt="" data-canonical-src="https://imgur.com/nVCTjld.png" src="https://camo.githubusercontent.com/8b702349f12639855d031fbe2b00f3e66df2de801cee5a695ac6eb35f235b0a2/68747470733a2f2f696d6775722e636f6d2f6e5643546a6c642e706e67"></p>
+<p><em><a href="https://imgur.com/nVCTjld.png" rel="nofollow ugc">Figure 01</a></em></p>
+<p>Now let's open the PCC up with Package Editor. We end up with the below in figure 01</p>
+<p><img alt="" data-canonical-src="https://imgur.com/INMsznH.png" src="https://camo.githubusercontent.com/16913847f1c608e83c659a3dbe57e0d04353a391ad91bb7c780771ceb3b6e8f3/68747470733a2f2f696d6775722e636f6d2f494e4d737a6e482e706e67">
+<em><a href="https://imgur.com/INMsznH.png" rel="nofollow ugc">Figure 02</a></em></p>
+<p>So what we want to do is like the package change all instances <code>DLC_MOD_New_Store_Example</code> to the name of your <code>DLC_MOD_YOURMODNAME</code></p>
+<ul>
+<li>this way it is very likely unique. You can name the (Class) which has the green icon at the front and the Default__ to something other than your <code>DLC_MOD_YOURMODNAME</code> just make sure it is unique to your mod. For example for mine I could just remove the DLC_MOD part of the name.</li>
+</ul>
+<p>Like figure 02 change to the meta data tab:</p>
+<p><img alt="" data-canonical-src="https://imgur.com/mizoVo3.png" src="https://camo.githubusercontent.com/c77f04146baba49298ffcbeddf101b9a182e365bb72448dba002f558a49cb4b2/68747470733a2f2f696d6775722e636f6d2f6d697a6f566f332e706e67"></p>
+<p><em><a href="https://imgur.com/mizoVo3.png" rel="nofollow ugc">Figure 03</a></em></p>
+<p>So for <code>SFXGameContentDLC_MOD_New_Store_Example</code> replace the <code>New_Store_Example</code> as seen in Figure 03 or the full text and replace it via copy and paste with your <code>DLC_MOD_YOURMODNAME</code></p>
+<p><img alt="" data-canonical-src="https://imgur.com/w5FUGNK.png" src="https://camo.githubusercontent.com/7347f4064866e0fade432ed7454c7d13a3711999dc09bc94e36aa77dda36717d/68747470733a2f2f696d6775722e636f6d2f77354655474e4b2e706e67"></p>
+<p><em><a href="https://imgur.com/w5FUGNK.png" rel="nofollow ugc">Figure 04</a></em></p>
+<p>Before moving on to the next instance press Enter in the same Object Name field and press Enter on your keyboard. Figure 05 below will then pop up. Press OK</p>
+<p><img alt="" data-canonical-src="https://imgur.com/WFF12AN.png" src="https://camo.githubusercontent.com/5f666261df6b887f013006c155965c7420f6d4ea37bc16eddb2da99ea741e7d4/68747470733a2f2f696d6775722e636f6d2f5746463132414e2e706e67"></p>
+<p><em><a href="https://imgur.com/WFF12AN.png" rel="nofollow ugc">Figure 05</a></em></p>
+<p>Repeat until all three instances have your <code>DLC_MOD_YOURMODNAME</code> or new name.</p>
+<p>So <code>SFXGUIData_Store_DLC_MOD_New_Store_Example</code> and <code>Default__SFXGUIData_Store_DLC_MOD_New_Store_Example</code> can either use your <code>DLC_MOD_YOURMODNAME</code> or a custom name. So by that example I could rename them to;</p>
+<p><code>SFXGUIData_Store_New_Store_Example</code> and <code>Default__SFXGUIData_Store_New_Store_Example</code></p>
+<p>We have now completed prepping your Store package.</p>
+<div class="markdown-heading"><h1 class="heading-element">Editing your DLC TLKs for your Store</h1><a aria-label="Permalink: Editing your DLC TLKs for your Store" class="anchor" href="#editing-your-dlc-tlks-for-your-store" id="user-content-editing-your-dlc-tlks-for-your-store"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>I like to do this before I start on the coalesced files as then I already have these prepped for when I need them for the coalesced files.</p>
+<p>The Highest TLK in base game LE3 is 817979 the very high end is 134217731 so in between these numbers means you should be safe.</p>
+<ul>
+<li>there is no database for what mods use what, however a lot of mod pages have a section in the description or in the articles section that show what tlk, conditionals etc they use for that mod. If you wish to try and not conflict with mods you yourself play with. But also just a forewarning if people report a conflict between your mod and another.</li>
+</ul>
+<ol>
+<li>
+<p>Drag and drop each TLK one by one over the me3tweaks mod manager (batch conversion does not work)</p>
+<ul>
+<li>you need to do them all otherwise your mod won't run for these languages. DEU, ESN, FRA, INT, ITA, JPN, POL, RUS</li>
+<li>you can use an online translator if you wish or just paste your English versions from INT into the others if you prefer not using an online translator</li>
+<li>Or if you know someone willing to translate in one of the other languages that's great too</li>
+</ul>
+</li>
+<li>
+<p>Once done you will have 8 xml's alongside our 8 tlk's (see Figure 06)</p>
+</li>
+</ol>
+<p><img alt="" data-canonical-src="https://imgur.com/KPjthQ0.png" src="https://camo.githubusercontent.com/e50b56e173fe3142d767dd7ce2860281ccb1b160535eda1fc66e055ab4cd8014/68747470733a2f2f696d6775722e636f6d2f4b506a746851302e706e67"></p>
+<p><em><a href="https://imgur.com/KPjthQ0.png" rel="nofollow ugc">Figure 06</a></em></p>
+<ol start="3">
+<li>Open them all in NotePad ++ or program of your choice. Though I advise NotePad ++ as it helps find errors that may pop up</li>
+<li>Go to the one called DLC_MOD_YOURMODNAME_INT.xml this is the international one</li>
+<li>Under the String with the word Male add two new strings (see Figure 07)
+<ul>
+<li>one you will use for the name of your Store and the second for its description</li>
+<li>do not edit any of the other string IDs</li>
+<li>again anything in between 817979 and 134217731 should be safe, anything above will be safe too.</li>
+<li>again some mod pages will list the TLK's they use so you won't clash</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="<String id=&quot;TLK Number goes here&quot;>writing goes here</String>"><pre class="notranslate"><code>&lt;String id="TLK Number goes here"&gt;writing goes here&lt;/String&gt;
+</code></pre></div>
+</blockquote>
+<p><img alt="" data-canonical-src="https://i.imgur.com/coQAjnl.png" src="https://camo.githubusercontent.com/e05060e6e4964193e0eac592eae4ccac179f625e7da48217a3fa0aa684db4ef1/68747470733a2f2f692e696d6775722e636f6d2f636f51416a6e6c2e706e67"></p>
+<p><em><a href="https://i.imgur.com/coQAjnl.png" rel="nofollow ugc">Figure 07</a></em></p>
+<ol start="6">
+<li>
+<p>Copy the lines to each xml under Male in order for your mod to work in those languages.</p>
+<ul>
+<li>again choose whether you translate them with an online translator or leave them in English</li>
+<li>or find someone who may be willing to translate your TLKs into another language</li>
+</ul>
+</li>
+<li>
+<p>Once you have finished adding all the ids you need, repack them. So Drag and drop each xml over me3 tweaks mod manager to repack them into .tlk</p>
+</li>
+<li>
+<p>Congrats your TLKs are now done, if you plan on not adding anymore lines right now you can delete the xml versions or move them somewhere else</p>
+</li>
+</ol>
+<div class="markdown-heading"><h1 class="heading-element">Editing our Coalesced Files</h1><a aria-label="Permalink: Editing our Coalesced Files" class="anchor" href="#editing-our-coalesced-files" id="user-content-editing-our-coalesced-files"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>First unpack your DLC_MOD_YOURMODNAME.bin by dragging and dropping it over me3tweaks mod manager window.</p>
+<div class="markdown-heading"><h2 class="heading-element">BioEngine.xml</h2><a aria-label="Permalink: BioEngine.xml" class="anchor" href="#bioenginexml" id="user-content-bioenginexml"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Open the folder it just created and let's start with the BioEngine.xml</p>
+<p>We want to add below</p>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  	<Property name=&quot;seekfreepcpaths&quot;>
+  		<Value type=&quot;2&quot;>..\..\BIOGame\DLC\DLC_Shared\CookedPCConsole</Value>
+  		<Value type=&quot;2&quot;>..\..\BIOGame\DLC\DLC_MOD_YOURMODNAME\CookedPCConsole</Value>
+  	</Property>
+  </Section>"><pre class="notranslate"><code>  	&lt;Property name="seekfreepcpaths"&gt;
+  		&lt;Value type="2"&gt;..\..\BIOGame\DLC\DLC_Shared\CookedPCConsole&lt;/Value&gt;
+  		&lt;Value type="2"&gt;..\..\BIOGame\DLC\DLC_MOD_YOURMODNAME\CookedPCConsole&lt;/Value&gt;
+  	&lt;/Property&gt;
+  &lt;/Section&gt;
+</code></pre></div>
+</blockquote>
+<p>This section:</p>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  <Section name=&quot;sfxgame.sfxengine&quot;>
+  	<Property name=&quot;dynamicloadmapping&quot;>
+  		<Value type=&quot;3&quot;>(ObjectName=&quot;SFXGameContentDLC_MOD_YOURMODNAME.SFXGUIData_Store_DLC_MOD_YOURMODNAME&quot;,SeekFreePackageName=&quot;SFXGUIData_Store_DLC_MOD_YOURMODNAME&quot;)</Value>
+  	</Property>
+  	<Property name=&quot;sfxuniqueids&quot; type=&quot;2&quot;>
+  	</Property>
+  </Section>"><pre class="notranslate"><code>  &lt;Section name="sfxgame.sfxengine"&gt;
+  	&lt;Property name="dynamicloadmapping"&gt;
+  		&lt;Value type="3"&gt;(ObjectName="SFXGameContentDLC_MOD_YOURMODNAME.SFXGUIData_Store_DLC_MOD_YOURMODNAME",SeekFreePackageName="SFXGUIData_Store_DLC_MOD_YOURMODNAME")&lt;/Value&gt;
+  	&lt;/Property&gt;
+  	&lt;Property name="sfxuniqueids" type="2"&gt;
+  	&lt;/Property&gt;
+  &lt;/Section&gt;
+</code></pre></div>
+</blockquote>
+<p>Then change all instances of DLC_MOD_YOURMODNAME to what you named each section in the package.</p>
+<blockquote>
+<p>ObjectName="SFXGameContentDLC_MOD_YOURMODNAME.SFXGUIData_Store_DLC_MOD_YOURMODNAME"</p>
+</blockquote>
+<p><code>SFXGameContentDLC_MOD_YOURMODNAME</code> is the name you gave your folder in the store package
+<code>SFXGUIData_Store_DLC_MOD_YOURMODNAME</code> is the name you gave the store Class (the one with the Green icon at the front)</p>
+<blockquote>
+<p>SeekFreePackageName="SFXGUIData_Store_DLC_MOD_YOURMODNAME"</p>
+</blockquote>
+<p>This is the name you gave your package.</p>
+<div class="markdown-heading"><h2 class="heading-element">BioUI.xml</h2><a aria-label="Permalink: BioUI.xml" class="anchor" href="#biouixml" id="user-content-biouixml"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol>
+<li>We first need want to change <code>&lt;Sections /&gt;</code>
+</li>
+</ol>
+<p>to as shown in Figure 08 below</p>
+<p><img alt="" data-canonical-src="https://i.imgur.com/A72Z2Zx.png" src="https://camo.githubusercontent.com/a7324b139760c97d7e36087bd5ed8e93968968430767f3233ca09c2677750e4b/68747470733a2f2f692e696d6775722e636f6d2f4137325a325a782e706e67"></p>
+<p><em><a href="https://i.imgur.com/coQAjnl.png" rel="nofollow ugc">Figure 08</a></em></p>
+<ol start="2">
+<li>Then add this section in between those. This section is for adding your store to the Normandy</li>
+</ol>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  <Section name=&quot;sfxgamecontent.sfxgamechoiceguidata_storedata_normandy&quot;>
+  	<Property name=&quot;storeitemarray&quot; type=&quot;3&quot;>(ItemType=TYPE_NESTEDCATEGORY,ItemClassName=&quot;SFXGameContentDLC_MOD_YOURMODNAME.SFXGUIData_Store_DLC_MOD_YOURMODNAME&quot;,PlotUnlockConditionalID=0,ChoiceEntry=(srChoiceName=StoreNameTLKID,srChoiceDescription=StoreDescriptionTLKID),LargeImage=&quot;gui_codex_images.Codex.CDX_Alliance_512x256&quot;)</Property>
+  	<Property name=&quot;storename&quot; type=&quot;0&quot;>Normandy</Property>
+  </Section>"><pre class="notranslate"><code>  &lt;Section name="sfxgamecontent.sfxgamechoiceguidata_storedata_normandy"&gt;
+  	&lt;Property name="storeitemarray" type="3"&gt;(ItemType=TYPE_NESTEDCATEGORY,ItemClassName="SFXGameContentDLC_MOD_YOURMODNAME.SFXGUIData_Store_DLC_MOD_YOURMODNAME",PlotUnlockConditionalID=0,ChoiceEntry=(srChoiceName=StoreNameTLKID,srChoiceDescription=StoreDescriptionTLKID),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256")&lt;/Property&gt;
+  	&lt;Property name="storename" type="0"&gt;Normandy&lt;/Property&gt;
+  &lt;/Section&gt;
+</code></pre></div>
+</blockquote>
+<ol start="3">
+<li>like before change the <code>DLC_MOD_YOURMODNAME</code> to yours.</li>
+</ol>
+<ul>
+<li>
+<code>SFXGameContentDLC_MOD_YOURMODNAME</code> is the name you gave your folder in the store package</li>
+<li>
+<code>SFXGUIData_Store_DLC_MOD_YOURMODNAME</code> is the name you gave the store Class (the one with the Green icon at the front)</li>
+</ul>
+<ol start="4">
+<li>
+<p>change the <code>StoreNameTLKID</code> <code>StoreDescriptionTLKID</code> to the TLK ID's in your tlk's.</p>
+</li>
+<li>
+<p>If you don't want your store auto unlocked from the beginning of the game change the PlotUnlockConditionalID to either one existing in the games or a custom one.</p>
+</li>
+</ol>
+<ul>
+<li>for example if you want the store to unlock just for Femshep have <code>PlotUnlockConditionalID=12</code>
+<ul>
+<li>for mshep <code>PlotUnlockConditionalID=11</code>
+</li>
+</ul>
+</li>
+</ul>
+<ol start="6">
+<li>Now add this new section after the above</li>
+</ol>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  <Section name=&quot;sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_yourmodname&quot;>
+  	<Property name=&quot;defaultimage&quot; type=&quot;0&quot;>gui_codex_images.Store.STO_Store_512x256</Property>
+  	<Property name=&quot;discountpercent&quot; type=&quot;0&quot;>0.1f</Property>
+  	<Property name=&quot;discountunlockid&quot; type=&quot;0&quot;>0</Property>
+  	<Property name=&quot;discoveryid&quot; type=&quot;0&quot;>0</Property>
+  	<Property name=&quot;m_sratext&quot; type=&quot;3&quot;>567685</Property>
+  	<Property name=&quot;m_srbtext&quot; type=&quot;3&quot;>567686</Property>
+  	<Property name=&quot;m_srsubtitle&quot; type=&quot;0&quot;>0</Property>
+  	<Property name=&quot;m_srtitle&quot; type=&quot;3&quot;>StoreNameTLKID</Property>
+  	<Property name=&quot;sroutofstock&quot; type=&quot;0&quot;>569508</Property>
+  	<Property name=&quot;srstoredescription&quot; type=&quot;3&quot;>StoreDescriptionTLKID</Property>
+  	<Property name=&quot;storeitemarray&quot;>
+  		<Value type=&quot;3&quot;>(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage=&quot;gui_codex_images.Codex.CDX_Alliance_512x256&quot;,SmallImage=&quot;GUI_Icons.Notifications.NT_Store_256x1286&quot;)</Value>
+  		<Value type=&quot;3&quot;>(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage=&quot;gui_codex_images.Codex.CDX_Alliance_512x256&quot;,SmallImage=&quot;GUI_Icons.Notifications.NT_Store_256x1286&quot;)</Value>
+  	</Property>
+  	<Property name=&quot;storename&quot; type=&quot;0&quot;>Example</Property>
+  </Section>"><pre class="notranslate"><code>  &lt;Section name="sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_yourmodname"&gt;
+  	&lt;Property name="defaultimage" type="0"&gt;gui_codex_images.Store.STO_Store_512x256&lt;/Property&gt;
+  	&lt;Property name="discountpercent" type="0"&gt;0.1f&lt;/Property&gt;
+  	&lt;Property name="discountunlockid" type="0"&gt;0&lt;/Property&gt;
+  	&lt;Property name="discoveryid" type="0"&gt;0&lt;/Property&gt;
+  	&lt;Property name="m_sratext" type="3"&gt;567685&lt;/Property&gt;
+  	&lt;Property name="m_srbtext" type="3"&gt;567686&lt;/Property&gt;
+  	&lt;Property name="m_srsubtitle" type="0"&gt;0&lt;/Property&gt;
+  	&lt;Property name="m_srtitle" type="3"&gt;StoreNameTLKID&lt;/Property&gt;
+  	&lt;Property name="sroutofstock" type="0"&gt;569508&lt;/Property&gt;
+  	&lt;Property name="srstoredescription" type="3"&gt;StoreDescriptionTLKID&lt;/Property&gt;
+  	&lt;Property name="storeitemarray"&gt;
+  		&lt;Value type="3"&gt;(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")&lt;/Value&gt;
+  		&lt;Value type="3"&gt;(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")&lt;/Value&gt;
+  	&lt;/Property&gt;
+  	&lt;Property name="storename" type="0"&gt;Example&lt;/Property&gt;
+  &lt;/Section&gt;
+</code></pre></div>
+</blockquote>
+<ol start="7">
+<li>
+<code>&lt;Section name="sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_yourmodname"&gt;</code> this bit after the Section name= must be all in lower case.</li>
+</ol>
+<ul>
+<li>
+<code>sfxgamecontentdlc_mod_new_store_example</code> is the name you gave your folder in the store package</li>
+<li>
+<code>sfxguidata_store_dlc_mod_yourmodname</code> is the name you gave the store Class (the one with the Green icon at the front)</li>
+</ul>
+<ol start="8">
+<li>
+<p>change the <code>StoreNameTLKID</code> <code>StoreDescriptionTLKID</code> to the TLK ID's in your tlk's.</p>
+</li>
+<li>
+<p>"discoveryid" type="0"</p>
+</li>
+</ol>
+<ul>
+<li>this is where you would put a plot bool.
+<ul>
+<li>if you want to change this first change type to 3 so <code>"discoveryid" type="3"</code>
+</li>
+</ul>
+</li>
+</ul>
+<p>In this tutorial we won't be editing</p>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  		<Value type=&quot;3&quot;>(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage=&quot;gui_codex_images.Codex.CDX_Alliance_512x256&quot;,SmallImage=&quot;GUI_Icons.Notifications.NT_Store_256x1286&quot;)</Value>
+  		<Value type=&quot;3&quot;>(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage=&quot;gui_codex_images.Codex.CDX_Alliance_512x256&quot;,SmallImage=&quot;GUI_Icons.Notifications.NT_Store_256x1286&quot;)</Value>"><pre class="notranslate"><code>  		&lt;Value type="3"&gt;(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")&lt;/Value&gt;
+  		&lt;Value type="3"&gt;(ItemType=TYPE_QUEST,ArmorID=,BaseCost=0,PlotUnlockConditionalID=,PlotPurchaseID[0]=,ChoiceEntry=(srChoiceName=,srChoiceDescription=),LargeImage="gui_codex_images.Codex.CDX_Alliance_512x256",SmallImage="GUI_Icons.Notifications.NT_Store_256x1286")&lt;/Value&gt;
+</code></pre></div>
+</blockquote>
+<p>To set this part up along with the <code>BioGame.xml</code> please follow this tutorial: <a href="Adding-your-assets-to-the-Store-in-LE3.html" rel="nofollow ugc">Add your assets to the store in LE3</a> to add your items to your new store. You can skip over the parts that are covered here.</p>
+<p>If you already added your items to existing stores but want to change them to a new store follow this tutorial and just change the sections above to those currently in your mods BioUI.</p>
+<div class="markdown-heading"><h1 class="heading-element">Using the Same store across multiple mods</h1><a aria-label="Permalink: Using the Same store across multiple mods" class="anchor" href="#using-the-same-store-across-multiple-mods" id="user-content-using-the-same-store-across-multiple-mods"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading"><h2 class="heading-element">When across your own mods</h2><a aria-label="Permalink: When across your own mods" class="anchor" href="#when-across-your-own-mods" id="user-content-when-across-your-own-mods"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>What each mod requires;</p>
+<ul>
+<li>The Store package
+<ul>
+<li>In my case it would be <code>SFXGUIData_Store_DLC_MOD_New_Store_Example.pcc</code>
+</li>
+</ul>
+</li>
+<li>The TLK's for the Store Name and Store Description
+<ul>
+<li>do not change the TLK ID's</li>
+</ul>
+</li>
+<li>Identical BioUI and BioEngine like we did above
+<ul>
+<li>if you add images to your store items in the BioUI they only need to be added to the mod that uses them</li>
+</ul>
+</li>
+</ul>
+<p>This way people can install each of your mods independently and have the store working but also have them added to the same store if using multiple mods that use the same store.</p>
+<p>And yes keeping the same package name is okay for your store package as this guarantees that the store doesn't duplicate. I am not sure if the store would duplicate if the package name would change but to be on safe side since these are for your custom store anyway I would keep the package name for your store package the same across the mods you want using the same store.</p>
+<p>So the only differences would be what items are in your store for each mod and the store images if you use them.</p>
+<div class="markdown-heading"><h2 class="heading-element">Adding to someone else's store</h2><a aria-label="Permalink: Adding to someone else's store" class="anchor" href="#adding-to-someone-elses-store" id="user-content-adding-to-someone-elses-store"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>So this is based on whether you have permission to add to a store someone else created.</p>
+<p>This is a bit different to the above as you don't need to add the full BioUI sections like above or BioEngine sections like we did in this tutorial instead you will follow the same method as shown in this part of this tutorial <a href="Adding-your-assets-to-the-Store-in-LE3.html#editing-the-biouixml" rel="nofollow ugc">Add your assets to the store in LE3</a> so where in that tutorial you'd normally add <code>&lt;Section name="sfxgamecontent.sfxguidata_store_human"&gt;</code> you'd instead have this bit identical to the new store.</p>
+<p>So for example you'd end up with something like this instead;</p>
+<blockquote>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  <Section name=&quot;sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_new_store_example&quot;>
+  	<Property name=&quot;storeitemarray&quot;>"><pre class="notranslate"><code>  &lt;Section name="sfxgamecontentdlc_mod_new_store_example.sfxguidata_store_dlc_mod_new_store_example"&gt;
+  	&lt;Property name="storeitemarray"&gt;
+</code></pre></div>
+</blockquote>
+<p>and then your items.</p>
+<p>For the store install option you'd make that option require the other mod in order to work by adding to your requireddlc section in your moddesc via moddesc ini editor the name of the DLC mod. The below will use my New Store Example mod as an example for the requirement.</p>
+<p>We do this by right clicking on your DLC mod name in me3tweaks mod manager and going to moddesc.ini editor as shown in Figure 09</p>
+<p><img alt="" data-canonical-src="https://i.imgur.com/97oAThq.png" src="https://camo.githubusercontent.com/45de4bec9920a80624941b0711fb73e401de57965db7a67834b96c4b3a128545/68747470733a2f2f692e696d6775722e636f6d2f39376f415468712e706e67"></p>
+<p><em><a href="https://i.imgur.com/97oAThq.png" rel="nofollow ugc">Figure 09</a></em></p>
+<p>If the store is your only option for your outfits we will add the requirement on the first page of the editor on the Metadata tab as shown in Figure 10</p>
+<p><img alt="" data-canonical-src="https://i.imgur.com/KbOeCCw.png" src="https://camo.githubusercontent.com/b13881c18dc4899a73114e315497fe4b2404d9313e55ec088a52d52f11255fa9/68747470733a2f2f692e696d6775722e636f6d2f4b624f654343772e706e67"></p>
+<p><em><a href="https://i.imgur.com/KbOeCCw.png" rel="nofollow ugc">Figure 10</a></em></p>
+<p>Where we add the name of the DLC_MOD to <code>requireddlc</code></p>
+<p>If we instead have our store option as an AlternateDLC (Custom DLC) we go to that tab and add the DLC_MOD name to <code>DLCRequirements</code> as shown in Figure 11</p>
+<p><img alt="" data-canonical-src="https://i.imgur.com/htpO2Je.png" src="https://camo.githubusercontent.com/d9d026caec3472adb3ff31a064dbb39aa784f1251fa8a2b44f47691b9b7d0510/68747470733a2f2f692e696d6775722e636f6d2f6874704f324a652e706e67"></p>
+<p><em><a href="https://i.imgur.com/htpO2Je.png" rel="nofollow ugc">Figure 11</a></em></p>
+<p>Now when a user installs your mod they require the mod that adds the store to the game so your items will show up in the that store.</p>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

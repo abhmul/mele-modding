@@ -1,0 +1,375 @@
+﻿<html>
+
+<head>
+    <title> UnrealScript in LegendaryExplorer - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/UnrealScript-in-LegendaryExplorer"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UnrealScript in LegendaryExplorer - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="UnrealScript-in-LegendaryExplorer.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/UnrealScript-in-LegendaryExplorer</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Thu, 05 Mar 2026 20:48:50 GMT</p></aside>
+        <article id="content">
+            <h1>UnrealScript in LegendaryExplorer - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <p>There are two good general UnrealScript references:</p>
+<ol>
+<li>The official docs: <a href="https://docs.unrealengine.com/udk/Three/UnrealScriptHome.html" rel="nofollow ugc">docs.unrealengine.com/udk/Three/UnrealScriptHome.html</a>
+</li>
+<li>The wiki: <a href="https://wiki.beyondunreal.com/UnrealScript_reference" rel="nofollow ugc">wiki.beyondunreal.com/UnrealScript_reference</a>
+</li>
+</ol>
+<p>I've often found the wiki to be more illuminating than the official docs, but both contain useful information. If either site is ever down, you can access them through the wayback machine on <a href="https://archive.org" rel="nofollow ugc">archive.org</a></p>
+<p>The UnrealScript that you can write in LegendaryExplorer is a <em>slightly</em> different dialect than the one used in UnrealEd/UDK. In this list of differences, UScript will refer to the UnrealEd/UDK dialect of UnrealScript, and LEXScript will refer to the LegendaryExplorer dialect.</p>
+<ul>
+<li>
+<p>In UScript, class definitions must always include an <code>extends</code> clause. This is optional in LEXScript, leaving it out will implicitly extend <code>Object</code>.</p>
+</li>
+<li>
+<p>LEXScript does not support multiline comments (<code>/* */</code>).</p>
+</li>
+<li>
+<p>In UScript, <code>Inner classes declared with a within clause can access members of the specified outer class without having to qualify the access with the Outer property declared in Object.</code> This is not true in LEXScript. You must access outer class members via the Outer property.</p>
+</li>
+<li>
+<p>In UScript all three statements in a for loop must be present (<code>for (initstatement; loopcondition; updatestatement)</code>), and the <code>updatestatement</code> must be an assignment or function call. In LEXScript, the <code>initstatement</code> and <code>updatestatement</code> are optional, and the <code>updatestatement</code> can be any statement.</p>
+</li>
+<li>
+<p>In UScript, when declaring a dynamic array of delegates or class limiters, you must put a space between the last two right carets, like so: <code> array&lt;delegate&lt;delegatename&gt;&nbsp;&gt; </code> or <code> array&lt;class&lt;classname&gt;&nbsp;&gt; </code>. In LEXScript the space is unnecessary, you can just type <code>array&lt;class&lt;classname&gt;&gt;</code>.</p>
+</li>
+<li>
+<p>In UScript, enum values can be used bare, without a reference to the enum type (similar to c++). In LEXScript, you must qualify all enum values with the the enum type. (UScript: <code>Explosion</code>, LEXScript: <code>EAttackType.Explosion</code>)</p>
+</li>
+<li>
+<p>In LEXScript, you can prefix any identifier with <code>@</code> to disambiguate it from a reserved word. This does not change its actual name, it's purely a hint for the parser. So for example, to access a class member named <code>default</code>, you could do <code>foo.@default</code>.</p>
+</li>
+</ul>
+<div class="markdown-heading"><h1 class="heading-element"><code>defaultproperties</code></h1><a aria-label="Permalink: defaultproperties" class="anchor" href="#defaultproperties" id="user-content-defaultproperties"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>The <code>defaultproperties</code> format in LEXScript has <em>many</em> differences to UScript, so read this section carefully.</p>
+<p>The <code>defaultproperties</code> block is used to specify default values for a class or struct's properties. When used for a struct, the keyword is <code>structdefaultproperties</code> instead. The block can only contain subobject declarations and assignments to class/struct members. Unlike in UScript, it cannot contain dynamic array manipulation operations. In UScript, spaces are discouraged and newlines are significant and restricted in where they can be used. In LEXScript, whitespace and newlines are not significant, so use them (or don't) wherever you want. Semicolons after each assignment statement are optional.</p>
+<p>Every assigned value must be a literal, expressions are not allowed:</p>
+<div class="markdown-heading"><h3 class="heading-element">Structs:</h3><a aria-label="Permalink: Structs:" class="anchor" href="#structs" id="user-content-structs"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>There are no struct literals in regular code, except for special syntax for vectors (<code>vect(0.0, 0.0, 0.0)</code>) and rotators (<code>rot(0, 0, 0)</code>). You cannot use that special syntax in <code>defaultproperties</code>, but there is a general struct literal syntax. You can provide values for some or all properties. Any properties you don't specify will get their values from the struct's defaults.</p>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="StructProp = {X=1,Y=2,Z=0}
+//you can split larger structs onto multiple lines.
+StructProp = {
+               Default = TRUE,
+               GameplayPhysics = TRUE, 
+               EffectPhysics = TRUE, 
+               BlockingVolume = TRUE
+             }"><pre><span class="pl-s1">StructProp</span> <span class="pl-c1">=</span> <span class="pl-kos">{</span><span class="pl-s1">X</span><span class="pl-c1">=</span><span class="pl-c1">1</span><span class="pl-kos">,</span><span class="pl-s1">Y</span><span class="pl-c1">=</span><span class="pl-c1">2</span><span class="pl-kos">,</span><span class="pl-s1">Z</span><span class="pl-c1">=</span><span class="pl-c1">0</span><span class="pl-kos">}</span>
+<span class="pl-c">//you can split larger structs onto multiple lines.</span><span class="pl-kos"></span>
+<span class="pl-s1">StructProp</span> <span class="pl-c1">=</span> <span class="pl-kos">{</span>
+               <span class="pl-s1">Default</span> <span class="pl-c1">=</span> <span class="pl-s1">TRUE</span><span class="pl-kos">,</span>
+               <span class="pl-s1">GameplayPhysics</span> <span class="pl-c1">=</span> <span class="pl-s1">TRUE</span><span class="pl-kos">,</span> 
+               <span class="pl-s1">EffectPhysics</span> <span class="pl-c1">=</span> <span class="pl-s1">TRUE</span><span class="pl-kos">,</span> 
+               <span class="pl-s1">BlockingVolume</span> <span class="pl-c1">=</span> <span class="pl-s1">TRUE</span>
+             <span class="pl-kos">}</span><span class="pl-kos"></span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Static Arrays:</h3><a aria-label="Permalink: Static Arrays:" class="anchor" href="#static-arrays" id="user-content-static-arrays"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>You must assign each index individually. You do not need to assign them all; any you do not specify will have their default value, or inherit from the base class when applicable.</p>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="Prop[0] = 'AName'
+Prop[2] = 'AnotherName'"><pre><span class="pl-s1">Prop</span><span class="pl-kos">[</span><span class="pl-c1">0</span><span class="pl-kos">]</span> <span class="pl-c1">=</span> <span class="pl-s">'AName'</span>
+Prop<span class="pl-kos">[</span><span class="pl-c1">2</span><span class="pl-kos">]</span> <span class="pl-c1">=</span> <span class="pl-s">'AnotherName'</span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Dynamic Arrays:</h3><a aria-label="Permalink: Dynamic Arrays:" class="anchor" href="#dynamic-arrays" id="user-content-dynamic-arrays"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>There are no dynamic array literals in regular code, but there is in <code>defaultproperties</code>. You must assign the whole array literal, you cannot assign to specific indices.</p>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ArrayProp = (5, 9, 23, 87)
+//you can split arrays onto multiple lines. This is especially useful for arrays of structs
+Points = ({InVal = 0.0, OutVal = 0.35, ArriveTangent = 0.0, LeaveTangent = 0.0, InterpMode = EInterpCurveMode.CIM_Linear}, 
+          {InVal = 0.35, OutVal = 0.1, ArriveTangent = 0.0, LeaveTangent = 0.0, InterpMode = EInterpCurveMode.CIM_Linear}, 
+          {InVal = 1.0, OutVal = 0.1, ArriveTangent = 0.0, LeaveTangent = 0.0, InterpMode = EInterpCurveMode.CIM_Linear}, 
+          {InVal = 4.0, OutVal = 0.012, ArriveTangent = 0.0, LeaveTangent = 0.0, InterpMode = EInterpCurveMode.CIM_Linear}
+         )"><pre><span class="pl-s1">ArrayProp</span> <span class="pl-c1">=</span> <span class="pl-kos">(</span><span class="pl-c1">5</span><span class="pl-kos">,</span> <span class="pl-c1">9</span><span class="pl-kos">,</span> <span class="pl-c1">23</span><span class="pl-kos">,</span> <span class="pl-c1">87</span><span class="pl-kos">)</span>
+<span class="pl-c">//you can split arrays onto multiple lines. This is especially useful for arrays of structs</span>
+Points <span class="pl-c1">=</span> <span class="pl-kos">(</span><span class="pl-kos">{</span><span class="pl-s1">InVal</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">OutVal</span> <span class="pl-c1">=</span> <span class="pl-c1">0.35</span><span class="pl-kos">,</span> <span class="pl-s1">ArriveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">LeaveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">InterpMode</span> <span class="pl-c1">=</span> <span class="pl-s1">EInterpCurveMode</span><span class="pl-kos">.</span><span class="pl-s1">CIM_Linear</span><span class="pl-kos">}</span><span class="pl-kos">,</span> 
+          <span class="pl-kos">{</span><span class="pl-s1">InVal</span> <span class="pl-c1">=</span> <span class="pl-c1">0.35</span><span class="pl-kos">,</span> <span class="pl-s1">OutVal</span> <span class="pl-c1">=</span> <span class="pl-c1">0.1</span><span class="pl-kos">,</span> <span class="pl-s1">ArriveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">LeaveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">InterpMode</span> <span class="pl-c1">=</span> <span class="pl-s1">EInterpCurveMode</span><span class="pl-kos">.</span><span class="pl-s1">CIM_Linear</span><span class="pl-kos">}</span><span class="pl-kos">,</span> 
+          <span class="pl-kos">{</span><span class="pl-s1">InVal</span> <span class="pl-c1">=</span> <span class="pl-c1">1.0</span><span class="pl-kos">,</span> <span class="pl-s1">OutVal</span> <span class="pl-c1">=</span> <span class="pl-c1">0.1</span><span class="pl-kos">,</span> <span class="pl-s1">ArriveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">LeaveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">InterpMode</span> <span class="pl-c1">=</span> <span class="pl-s1">EInterpCurveMode</span><span class="pl-kos">.</span><span class="pl-s1">CIM_Linear</span><span class="pl-kos">}</span><span class="pl-kos">,</span> 
+          <span class="pl-kos">{</span><span class="pl-s1">InVal</span> <span class="pl-c1">=</span> <span class="pl-c1">4.0</span><span class="pl-kos">,</span> <span class="pl-s1">OutVal</span> <span class="pl-c1">=</span> <span class="pl-c1">0.012</span><span class="pl-kos">,</span> <span class="pl-s1">ArriveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">LeaveTangent</span> <span class="pl-c1">=</span> <span class="pl-c1">0.0</span><span class="pl-kos">,</span> <span class="pl-s1">InterpMode</span> <span class="pl-c1">=</span> <span class="pl-s1">EInterpCurveMode</span><span class="pl-kos">.</span><span class="pl-s1">CIM_Linear</span><span class="pl-kos">}</span>
+         <span class="pl-kos">)</span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Delegates:</h3><a aria-label="Permalink: Delegates:" class="anchor" href="#delegates" id="user-content-delegates"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="DelegateProp = FunctionName //function is in the same class
+DelegateProp = Class'ClassName'.FunctionName //function is in a different class"><pre><span class="pl-s1">DelegateProp</span> <span class="pl-c1">=</span> <span class="pl-s1">FunctionName</span> <span class="pl-c">//function is in the same class</span>
+DelegateProp <span class="pl-c1">=</span> Class'ClassName'<span class="pl-kos">.</span>FunctionName <span class="pl-c">//function is in a different class</span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Objects:</h3><a aria-label="Permalink: Objects:" class="anchor" href="#objects" id="user-content-objects"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="//for a class, you just give the class name
+ClassProp = Class'ClassName'
+//for any other kind of object, you must give the Instanced Full Path of the object in this file (which can be found in the Metadata tab for that object in Package Editor).
+ObjectProp = SkeletalMesh'BioBaseResources.MissingResources.Missing_Creature_Class'
+//In addition to the normal class literals, you can use the name of a subobject
+ObjectProp = subobjectName"><pre><span class="pl-c">//for a class, you just give the class name</span>
+<span class="pl-s1">ClassProp</span> <span class="pl-c1">=</span> <span class="pl-s1">Class</span>'ClassName'
+<span class="pl-c">//for any other kind of object, you must give the Instanced Full Path of the object in this file (which can be found in the Metadata tab for that object in Package Editor).</span>
+ObjectProp <span class="pl-c1">=</span> SkeletalMesh'BioBaseResources<span class="pl-kos">.</span>MissingResources<span class="pl-kos">.</span>Missing_Creature_Class'
+<span class="pl-c">//In addition to the normal class literals, you can use the name of a subobject</span>
+ObjectProp <span class="pl-c1">=</span> subobjectName</pre></div>
+<div class="markdown-heading"><h3 class="heading-element">SubObjects:</h3><a aria-label="Permalink: SubObjects:" class="anchor" href="#subobjects" id="user-content-subobjects"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>SubObjects can only be declared in <code>defaultproperties</code>, not <code>structdefaultproperties</code>. They may contain other subobjects. Examples:</p>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="Begin Object Class=BioDynamicAnimSet Name=MY_DYN_HMM_BC_SniperSpecial
+    m_nmOrigSetName = 'HMM_BC_SniperSpecial'
+    Sequences = (AnimSequence'BIOG_HMM_BC_A.HMM_BC_SniperSpecial_BC_Start')
+    m_pBioAnimSetData = BioAnimSetData'BIOG_HMM_BC_A.HMM_BC_SniperSpecial_BioAnimSetData'
+End Object
+
+//SubObjects declared with &quot;Begin Template&quot; will use a same-named SubObject in the defaultproperties of the current class's super class as their Archetype
+Begin Template Class=SkeletalMeshComponent Name=SkeletalMeshComponent0
+    Begin Template Class=AnimNodeSequence Name=AnimNodeSeq0
+    End Template
+    Animations = AnimNodeSeq0
+    ReplacementPrimitive = None
+    RBCollideWithChannels = {Pawn = TRUE, Vehicle = TRUE}
+End Template"><pre><span class="pl-s1">Begin</span> <span class="pl-s1">Object</span> Class<span class="pl-c1">=</span><span class="pl-s1">BioDynamicAnimSet</span> Name<span class="pl-c1">=</span><span class="pl-s1">MY_DYN_HMM_BC_SniperSpecial</span>
+    m_nmOrigSetName <span class="pl-c1">=</span> <span class="pl-s">'HMM_BC_SniperSpecial'</span>
+    Sequences <span class="pl-c1">=</span> <span class="pl-kos">(</span><span class="pl-smi">AnimSequence</span>'<span class="pl-s1">BIOG_HMM_BC_A</span><span class="pl-kos">.</span><span class="pl-s1">HMM_BC_SniperSpecial_BC_Start</span>'<span class="pl-kos">)</span>
+    m_pBioAnimSetData <span class="pl-c1">=</span> <span class="pl-s1">BioAnimSetData</span>'<span class="pl-s1">BIOG_HMM_BC_A</span><span class="pl-kos">.</span>HMM_BC_SniperSpecial_BioAnimSetData'
+End Object
+
+<span class="pl-c">//SubObjects declared with "Begin Template" will use a same-named SubObject in the defaultproperties of the current class's super class as their Archetype</span>
+Begin Template Class<span class="pl-c1">=</span>SkeletalMeshComponent Name<span class="pl-c1">=</span>SkeletalMeshComponent0
+    Begin Template Class<span class="pl-c1">=</span>AnimNodeSequence Name<span class="pl-c1">=</span>AnimNodeSeq0
+    End Template
+    Animations <span class="pl-c1">=</span> AnimNodeSeq0
+    ReplacementPrimitive <span class="pl-c1">=</span> None
+    RBCollideWithChannels <span class="pl-c1">=</span> <span class="pl-kos">{</span>Pawn <span class="pl-c1">=</span> TRUE<span class="pl-kos">,</span> Vehicle <span class="pl-c1">=</span> TRUE<span class="pl-kos">}</span>
+End Template</pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Enums:</h3><a aria-label="Permalink: Enums:" class="anchor" href="#enums" id="user-content-enums"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="EnumProp = EnumType.EnumValue"><pre><span class="pl-s1">EnumProp</span> <span class="pl-c1">=</span> <span class="pl-s1">EnumType</span><span class="pl-kos">.</span><span class="pl-s1">EnumValue</span><span class="pl-kos"></span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Names:</h3><a aria-label="Permalink: Names:" class="anchor" href="#names" id="user-content-names"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="NameProp = 'AName'"><pre><span class="pl-s1">NameProp</span> <span class="pl-c1">=</span> <span class="pl-s">'AName'</span><span class="pl-kos"></span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Booleans:</h3><a aria-label="Permalink: Booleans:" class="anchor" href="#booleans" id="user-content-booleans"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="BoolProp = True"><pre><span class="pl-s1">BoolProp</span> <span class="pl-c1">=</span> True</pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Integers and Bytes</h3><a aria-label="Permalink: Integers and Bytes" class="anchor" href="#integers-and-bytes" id="user-content-integers-and-bytes"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Byte literals are the same as int literals, they just have to be in the range 0 to 255</p>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ByteProp = 0xF //numbers starting with 0x are interpreted as hexadecimal
+IntProp = -8903"><pre><span class="pl-s1">ByteProp</span> <span class="pl-c1">=</span> <span class="pl-c1">0xF</span> <span class="pl-c">//numbers starting with 0x are interpreted as hexadecimal</span>
+<span class="pl-s1">IntProp</span> <span class="pl-c1">=</span> <span class="pl-c1">-</span><span class="pl-c1">8903</span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Floats:</h3><a aria-label="Permalink: Floats:" class="anchor" href="#floats" id="user-content-floats"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="FloatProp = 10.43
+FloatProp = -8903
+FloatProp = 1.45e12 //scientific notation can be used"><pre><span class="pl-s1">FloatProp</span> <span class="pl-c1">=</span> <span class="pl-c1">10.43</span>
+<span class="pl-s1">FloatProp</span> <span class="pl-c1">=</span> <span class="pl-c1">-</span><span class="pl-c1">8903</span>
+<span class="pl-s1">FloatProp</span> <span class="pl-c1">=</span> <span class="pl-c1">1.45e12</span> <span class="pl-c">//scientific notation can be used</span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">Strings:</h3><a aria-label="Permalink: Strings:" class="anchor" href="#strings" id="user-content-strings"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="StringProp = &quot;AString&quot;"><pre><span class="pl-s1">StringProp</span> <span class="pl-c1">=</span> <span class="pl-s">"AString"</span><span class="pl-kos"></span></pre></div>
+<div class="markdown-heading"><h3 class="heading-element">StringRef:</h3><a aria-label="Permalink: StringRef:" class="anchor" href="#stringref" id="user-content-stringref"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>string refs are tlk ids</p>
+<div class="highlight highlight-source-cs notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="StringRefProp = $12340"><pre><span class="pl-s1">StringRefProp</span> <span class="pl-c1">=</span> $<span class="pl-c1">12340</span><span class="pl-kos"></span></pre></div>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

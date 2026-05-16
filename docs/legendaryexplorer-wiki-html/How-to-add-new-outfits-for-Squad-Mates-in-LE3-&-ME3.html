@@ -1,0 +1,635 @@
+﻿<html>
+
+<head>
+    <title> How to add new outfits for Squad Mates in LE3 &#38; ME3 - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-outfits-for-Squad-Mates-in-LE3-%26-ME3"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How to add new outfits for Squad Mates in LE3 &#38; ME3 - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="How-to-add-new-outfits-for-Squad-Mates-in-LE3-&-ME3.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-add-new-outfits-for-Squad-Mates-in-LE3-%26-ME3</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Thu, 26 Sep 2024 15:17:02 GMT</p></aside>
+        <article id="content">
+            <h1>How to add new outfits for Squad Mates in LE3 &#38; ME3 - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> 
+              <div class="markdown-body">
+                <p>by <a href="https://munchyfly.carrd.co/" rel="nofollow ugc">munchyfly</a></p>
+<div class="markdown-heading"><h1 class="heading-element">Introduction</h1><a aria-label="Permalink: Introduction" class="anchor" href="#introduction" id="user-content-introduction"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<p>This is an in-depth (or tries to be) &amp; noob friendly (again, tries to be) guide on how to add new outfits for Squad Mates.</p>
+<p>As an example, in this tutorial, I will be adding Tali's Casino outfit which I have already released <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/1292" rel="nofollow ugc">HERE</a>. <strong>Please do not re-upload my mod</strong>.</p>
+<p>Please let me know if any information is lacking or even wrong. I am terrible at writing tutorials (I prefer videos since I'm more of a visual learner sadly).</p>
+<br>
+<div class="markdown-heading"><h1 class="heading-element">Changelog</h1><a aria-label="Permalink: Changelog" class="anchor" href="#changelog" id="user-content-changelog"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<blockquote>
+<p><strong>Thursday, September 26th, 2024:</strong> Added some pertinent information regarding package names.</p>
+</blockquote>
+<blockquote>
+<p><strong>Friday, May 5th, 2023:</strong> Updated to include the new features provided by <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2" rel="nofollow ugc">ME3Tweaks Mod Manager.</a>.</p>
+</blockquote>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">Notes</h2><a aria-label="Permalink: Notes" class="anchor" href="#notes" id="user-content-notes"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>The names used in this tutorial are not required. As I said, this is just an example. You can use any naming convention you want aside from the already imposed rules.</li>
+<li>Big thanks to <a href="https://www.nexusmods.com/masseffectlegendaryedition/users/2462864" rel="nofollow ugc">Mgamerz</a> for the feature and the <a href="https://github.com/ME3Tweaks/ME3TweaksModManager/blob/master/documentation/squadmate_outfit_merge.md" rel="nofollow ugc">documentation</a>.</li>
+<li>I am not aware of any limits to how many armors you can add in one mod. If you wish to stress test this, make sure you have a vanilla backup of your game and your mods.</li>
+</ul>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">This tutorial...</h2><a aria-label="Permalink: This tutorial..." class="anchor" href="#this-tutorial" id="user-content-this-tutorial"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>...is made on LE3. I do not play the original trilogy anymore but I'm told it should work the same way.</li>
+<li>...assumes you have all your meshes and textures ready for use. <a href="https://www.nexusmods.com/masseffectlegendaryedition/users/2651530" rel="nofollow ugc">Padme4000</a> <a href="How-to-get-your-meshes-setup-for-import-into-a-PCC-(PSK-and-FBX-Format).html" rel="nofollow ugc">made an awesome tutorial</a> on how to setup your items for import.</li>
+<li>...does not cover mesh &amp; texture editing.</li>
+<li>...assumes you know how to import meshes and textures. If not, I suggest you read this <a href="Adding-your-outfit-armour-for-Shepard-as-a-new-asset.html" rel="nofollow ugc">tutorial</a> fully or skip to Step 16.</li>
+<li>...assumes you have a backup of your game.</li>
+</ul>
+<br>
+<div class="markdown-heading"><h1 class="heading-element">Making a DLC</h1><a aria-label="Permalink: Making a DLC" class="anchor" href="#making-a-dlc" id="user-content-making-a-dlc"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<p>First off, we need to make a new DLC. For this, you need the <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2" rel="nofollow ugc">ME3Tweaks Mod Manager.</a></p>
+<p>If you don't have developer mod enabled already, go to <em>Actions &gt; Options &gt; Enable Developer Mode</em>.</p>
+<div align="center">
+<a href="https://imgur.com/kbxKl0b" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/kbxKl0b.png" src="https://camo.githubusercontent.com/8e15340b232e52fb2b73e656536a3bdafdaf401e9796b6891ee3c718f7b7536e/68747470733a2f2f692e696d6775722e636f6d2f6b62784b6c30622e706e67" title="source: imgur.com"></a>
+<br>
+<p><a href="https://imgur.com/dMAz8Ko" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/dMAz8Ko.png" src="https://camo.githubusercontent.com/46b6fe76a8583952387d821ca2a790cf693d277f700542b1e05fea99268eec43/68747470733a2f2f692e696d6775722e636f6d2f644d417a384b6f2e706e67" title="source: imgur.com"></a></p>
+</div>
+<br>
+<p>Under <em>Tools</em>, go to <em>Generate new DLC mod (Starter Kit) &gt; Mass Effect 3 (Legendary Edition)</em>.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/oVKGW8o" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/oVKGW8o.png" src="https://camo.githubusercontent.com/74f697cc11c5d728005dc9d461c96ee7b5e688a67265b4c5830190f8815352f9/68747470733a2f2f692e696d6775722e636f6d2f6f564b4757386f2e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>In newer versions of the  Mod Manager, you can now tell it to auto-generate the required files for Squadmate Merge (awesome feature and a time saver!). Simply tick the box for your desired character, as shown below.</p>
+<blockquote>
+<p><em>NOTE: I have not tested if you can do more than one character at the same time. That is outside the scope of this tutorial.</em></p>
+</blockquote>
+<p>Fill out the form with the info you want. Remember to use a unique Mount Number. You can check which Mount Number is in use in the sidebar or through the <a href="https://me3tweaks.com/mods/known_dlc_mods?game=6#dlc_mod_table" rel="nofollow ugc">Known DLC List</a>.</p>
+<br>
+<div align="center">
+<a href="https://i.imgur.com/SDOhtpi.png" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/SDOhtpi.png" src="https://camo.githubusercontent.com/a369e5463aad4379f2476fb8559dd5eff10e09878d542af9d662734e54514ad0/68747470733a2f2f692e696d6775722e636f6d2f53444f687470692e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<div class="markdown-heading"><h1 class="heading-element">The files you need</h1><a aria-label="Permalink: The files you need" class="anchor" href="#the-files-you-need" id="user-content-the-files-you-need"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<div class="markdown-heading"><h3 class="heading-element"><strong>SquadmateMergeInfo.sqm</strong></h3><a aria-label="Permalink: SquadmateMergeInfo.sqm" class="anchor" href="#squadmatemergeinfosqm" id="user-content-squadmatemergeinfosqm"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>This file is the one that will add the outfits for you. It's is a regular JSON file that you can edit in a text editor (like <a href="https://notepad-plus-plus.org/" rel="nofollow ugc">Notepad++</a>, <a href="https://www.sublimetext.com/" rel="nofollow ugc">Sublime</a>, <a href="https://code.visualstudio.com/" rel="nofollow ugc">VSCode</a> etc.).</p>
+<p>I personally recommend <a href="https://notepad-plus-plus.org/" rel="nofollow ugc">Notepad++</a>.</p>
+<p>Open the newly generated <code>SquadmateMergeInfo.sqm</code> in your text editor to view it.</p>
+<p>This is it's structure:</p>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="{
+  &quot;game&quot;: &quot;LE3&quot;,
+  &quot;outfits&quot;: [
+    {
+      &quot;henchname&quot;: &quot;Tali&quot;,
+      &quot;henchpackage&quot;: &quot;BioH_Tali_DLC_MOD_TLI_CSNO_00&quot;,
+      &quot;highlightimage&quot;: &quot;GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0Glow&quot;,
+      &quot;availableimage&quot;: &quot;GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0&quot;,
+      &quot;silhouetteimage&quot;: &quot;GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0_locked&quot;,
+      &quot;deadimage&quot;: &quot;GUI_Henchmen_Images.PlaceHolder&quot;,
+      &quot;descriptiontext0&quot;: 0,
+      &quot;customtoken0&quot;: 0
+    }
+  ]
+}"><pre>{
+  <span class="pl-ent">"game"</span>: <span class="pl-s"><span class="pl-pds">"</span>LE3<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"outfits"</span>: [
+    {
+      <span class="pl-ent">"henchname"</span>: <span class="pl-s"><span class="pl-pds">"</span>Tali<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"henchpackage"</span>: <span class="pl-s"><span class="pl-pds">"</span>BioH_Tali_DLC_MOD_TLI_CSNO_00<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"highlightimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0Glow<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"availableimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"silhouetteimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_Henchmen_Images_DLC_MOD_TLI_CSNO.Tali0_locked<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"deadimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_Henchmen_Images.PlaceHolder<span class="pl-pds">"</span></span>,
+      <span class="pl-ent">"descriptiontext0"</span>: <span class="pl-c1">0</span>,
+      <span class="pl-ent">"customtoken0"</span>: <span class="pl-c1">0</span>
+    }
+  ]
+}</pre></div>
+<br>
+<p><strong>game</strong> = the game you are adding the outfit to. Accepted variables: <em>ME3</em> or <em>LE3</em></p>
+<p><strong>henchname</strong> = the code for the squadmate you want to add the outfit for. The following are accepted:</p>
+<br>
+<div align="center">
+<table role="table">
+<thead>
+<tr>
+<th>Squadmate</th>
+<th align="right">Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>James</td>
+<td align="right">Marine</td>
+</tr>
+<tr>
+<td>Tali</td>
+<td align="right">Tali</td>
+</tr>
+<tr>
+<td>Garrus</td>
+<td align="right">Garrus</td>
+</tr>
+<tr>
+<td>EDI</td>
+<td align="right">EDI</td>
+</tr>
+<tr>
+<td>Liara</td>
+<td align="right">Liara</td>
+</tr>
+<tr>
+<td>Ashley</td>
+<td align="right">Ashley</td>
+</tr>
+<tr>
+<td>Kaidan</td>
+<td align="right">Kaidan</td>
+</tr>
+<tr>
+<td>Javik</td>
+<td align="right">Prothean</td>
+</tr>
+</tbody>
+</table>
+</div>
+<br>
+<p><strong>henchpackage</strong> = The name of the main file where your assets will reside.</p>
+<p><strong>highlightimage</strong> = The image that shows when you select a squadmate. This value is taken from the <code>SFXHenchImages_[MOD FOLDER NAME].pcc</code> (see below for more information). No need to add the PCC name.</p>
+<p><strong>availableimage</strong> = The default image shown during the squad selection screen. This value is taken from the <code>SFXHenchImages_[MOD FOLDER NAME].pcc</code> (see below for more information). No need to add the PCC name.</p>
+<p><strong>silhouetteimage</strong> = The image that shows when your character is unavailable. This value is taken from the <code>SFXHenchImages_[MOD FOLDER NAME].pcc</code> (see below for more information). No need to add the PCC name.</p>
+<p><strong>deadimage</strong> = The image that shows when your character has died during the storyline. This value is taken from the <code>SFXHenchImages_[MOD FOLDER NAME].pcc</code> (see below for more information). No need to add the PCC name.</p>
+<p><strong>descriptiontext[0]</strong> &amp; <strong>customtoken[0]</strong> = are related to strings. I personally don't use any of this so I won't cover it in this tutorial.</p>
+<br>
+<p>Since the mod manager already set up the file for us, there is no need to edit this file UNLESS you change the PCC names. If you want to (just in case someone else has the same name in their mod), you can but remember to update <code>SquadmateMergeInfo.sqm</code> if you do.</p>
+<br>
+<div class="markdown-heading"><h1 class="heading-element">PCC Files</h1><a aria-label="Permalink: PCC Files" class="anchor" href="#pcc-files" id="user-content-pcc-files"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<p>Right-Click on the mod you just created and select <em>Open mod folder</em>.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/tW7Xg4S" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/tW7Xg4S.png" src="https://camo.githubusercontent.com/d5272b3b46e8afa95b4bfb92b6b2bea6ce4b39cdcf2b5211eaf4a23e3ae7617e/68747470733a2f2f692e696d6775722e636f6d2f745737586734532e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Navigate inside your <code>DLC_MOD_TLI_CSNO</code> to the <code>CookedPCConsole</code> folder.</p>
+<br>
+<div align="center">
+<a href="https://i.imgur.com/eEiaiRo.png" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/eEiaiRo.png" src="https://camo.githubusercontent.com/fa0c306e1f41b8bbeee10e8634bb31f1ef849b105a2149635c6105ddd55736c6/68747470733a2f2f692e696d6775722e636f6d2f6545696169526f2e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>As you can see in the image, the Mod Manager has already generated all the necessary files for your mod.</p>
+<ul>
+<li>
+<u><strong>BioH_Tali_DLC_MOD_TLI_CSNO_00</strong></u>: Is used when you are in combat.<br>
+</li>
+<li>
+<u><strong>BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore</strong></u>: Is used when you are outside of combat (holstered weapons etc.) during missions.<br>
+</li>
+<li>
+<u><strong>BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore_LOC_INT</strong></u>: Language files. Even if you play in one specific language, <strong>DO NOT DELETE THE OTHERS</strong>. That will cause issues for other users.</li>
+<li>
+<u><strong>SFXHenchImages_DLC_MOD_TLI_CSNO</strong></u>: Contains the GUI images.</li>
+</ul>
+<p><br><br></p>
+<div class="markdown-heading"><h1 class="heading-element"><g-emoji alias="warning" class="g-emoji">⚠️</g-emoji> Warning <g-emoji alias="warning" class="g-emoji">⚠️</g-emoji></h1><a aria-label="Permalink: :warning: Warning :warning:" class="anchor" href="#warning-warning-warning" id="user-content-warning-warning-warning"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>
+<strong>DO NOT</strong> remove the XX numbering at the end.</li>
+<li>If you want to rename the packages, I suggest limiting yourself to only adding <strong>AFTER</strong> the DLC name and <strong>BEFORE</strong> the XX numbering at the end.</li>
+<li>Alternatively, you can use the XX numbering to identify your armors should you choose to: 00, 01 etc. Always start with 00.</li>
+<li>
+<strong>DO NOT</strong> rename the GUI package.</li>
+</ul>
+<p><br><br></p>
+<div class="markdown-heading"><h1 class="heading-element">Importing your assets</h1><a aria-label="Permalink: Importing your assets" class="anchor" href="#importing-your-assets" id="user-content-importing-your-assets"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<p>Now we are going to import our assets. There are two ways to do this section.</p>
+<br>
+<p>First, open up <code>BioH_Tali_DLC_MOD_TLI_CSNO_00</code>.</p>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">Method 1</h2><a aria-label="Permalink: Method 1" class="anchor" href="#method-1" id="user-content-method-1"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<blockquote>
+<p>This is the longest method.</p>
+</blockquote>
+<br>
+<p>Navigate to <code>BIOG_QRN_ARM_TLI_R</code>. Inside you will find a folder called <code>TLIa</code>.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/hiHJ7D9" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/hiHJ7D9.png" src="https://camo.githubusercontent.com/42c08a8a0db6bb533033d42649bf5042cc2ef53eb22f36d0c8754ed77f3a1a68/68747470733a2f2f692e696d6775722e636f6d2f6869484a3744392e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p><em>Right-click</em> on it &gt; <em>Clone Tree</em></p>
+<br>
+<div align="center">
+<a href="https://imgur.com/0VqJi6N" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/0VqJi6N.png" src="https://camo.githubusercontent.com/ec2dc37fd201ff7b143280cde4d2a1c45c6e05b96781639271b2b5c703d1685f/68747470733a2f2f692e696d6775722e636f6d2f3056714a69364e2e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>You should now have a folder called <code>TLIa_0</code> and it's assets in yellow.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/KfSNBy9" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/KfSNBy9.png" src="https://camo.githubusercontent.com/2b887e3d1da17991e9758effa8fca7dec75cf8fe320d9c45242d9d8a5c7a3639/68747470733a2f2f692e696d6775722e636f6d2f4b66534e4279392e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Now we are going to rename these new assets.</p>
+<p>On the right side, go to the <em>Metadata</em> tab. In the first field, type any name you want, then press <em>ENTER</em>. You will get a prompt to add this new name. Select OK. Then at the bottom, click <em>Save Changes</em>.</p>
+<div align="center">
+<a href="https://imgur.com/1CqiIDs" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/1CqiIDs.png" src="https://camo.githubusercontent.com/120493a5f6e5bf8c0c0c6dbe18e7d226f37e8359ef310396d4a5709bd7549d28/68747470733a2f2f692e696d6775722e636f6d2f314371694944732e706e67" title="source: imgur.com"></a>
+<p><a href="https://imgur.com/fviZZ7b" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/fviZZ7b.png" src="https://camo.githubusercontent.com/ab1367d46deffb836a2ca39bb5897379cec4bbab9a49a6851437cba9835877f1/68747470733a2f2f692e696d6775722e636f6d2f6676695a5a37622e706e67" title="source: imgur.com"></a></p>
+<p><a href="https://imgur.com/Q3FrStN" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/Q3FrStN.png" src="https://camo.githubusercontent.com/91e3ba16f6b594d5db4ed7db7392c456a4293fc1b63b0f082e4eb5540560db63/68747470733a2f2f692e696d6775722e636f6d2f5133467253744e2e706e67" title="source: imgur.com"></a></p>
+</div>
+<br>
+<p>Repeat the process for all of the new assets you just cloned.</p>
+<p>Save your file.</p>
+<p>Now you can import your mesh(es) and texture(s).</p>
+<p>Remember to import the GUI Images. You should also rename these. These, however, are not stored in a TFC, rather they are Package Stored.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/3o5mmfQ" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/3o5mmfQ.png" src="https://camo.githubusercontent.com/5e391c781223e4ece74665aae0261a210a9683dc9a64c9ebba9327f5dd12f2a9/68747470733a2f2f692e696d6775722e636f6d2f336f356d6d66512e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">Referencing the new assets</h2><a aria-label="Permalink: Referencing the new assets" class="anchor" href="#referencing-the-new-assets" id="user-content-referencing-the-new-assets"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<br>
+<p>In order for the game to recognize these new assets, we now need to change the references from the default files to the new ones.</p>
+<p>Inside <code>TLI_CSNO</code>, jot down (wherever you like) the numbers beside the materials (MaterialInstanceConstant) &amp; the mesh (SkeletalMesh).</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/c2bcQZF" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/c2bcQZF.png" src="https://camo.githubusercontent.com/a5de23897723c2d5d3419a4fc9478f38065b8fa42ebab20012ddeec59f6a520e/68747470733a2f2f692e696d6775722e636f6d2f63326263515a462e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Now go inside the <code>TLIa</code> folder.</p>
+<p><em>Right-Click</em> on the first material &gt; <em>Find References</em></p>
+<br>
+<div align="center">
+<a href="https://imgur.com/SdHAcf7" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/SdHAcf7.png" src="https://camo.githubusercontent.com/a1fc27505ee8def16547942e5fff20c0578566914766f2e8990377684121febb/68747470733a2f2f692e696d6775722e636f6d2f536448416366372e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>A pop-up will show, telling you where this assets is being referenced. You can keep the pop-up open and work at the same time.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/kz9xwPd" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/kz9xwPd.png" src="https://camo.githubusercontent.com/925975ddfaac0d3af182e30e8e1aa0db5bb75802cde329cf0bc4c4e0a432353c/68747470733a2f2f692e696d6775722e636f6d2f6b7a39787750642e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>In this case, the material is being referenced in 3 different places. You can ignore the mesh reference as we will be changing that as well.</p>
+<p>Double-click on the first line. It will take you to where the material is being referenced.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/ZpxceoJ" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/ZpxceoJ.png" src="https://camo.githubusercontent.com/9817bafb3b98e9c678701fb46e640527e642ebf1ee116982c88f4108516a2c37/68747470733a2f2f692e696d6775722e636f6d2f5a707863656f4a2e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Go to the <em>Properties</em> tab. Select the line which says <em>Parent</em>. Inside the little box above it, insert the name of the new material you just cloned. So in our case, we input NUMBER, which is the first material and <em>ENTER</em> or press the <em>Set</em> button. The box will now change to reference your new material.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/Flb44Cr" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/Flb44Cr.png" src="https://camo.githubusercontent.com/7c1f40f300f23fcc4b5f0090a5f0c0326502e259c7e14f50273a7ca04a84269d/68747470733a2f2f692e696d6775722e636f6d2f466c62343443722e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Repeat this for the other two lines.</p>
+<p>Now you will repeat this process with the other material &amp; the mesh.</p>
+<p>For the mesh, when you select the reference, under the <em>Properties</em> tab, you will replace the value located under <em>SkeletalMesh</em>.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/rl7ljES" rel="nofollow ugc"><img data-animated-image="" data-canonical-src="https://i.imgur.com/rl7ljES.gif" src="https://camo.githubusercontent.com/e822ad5088d37b4e55a82297e4f721742dfd3b737fe3d8ff502c5f30a288e776/68747470733a2f2f692e696d6775722e636f6d2f726c376c6a45532e676966" title="source: imgur.com"></a>
+</div>
+<br>
+<p>You can tell what you have to replace since it will show you the name &amp; number of the asset.</p>
+<p><a href="#importing-your-assets">Repeat the process</a> for the <code>BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore</code> file. It's good practice to use unique names so, for example, in the Explore file of this tutorial, you can type in <code>TLI_CSNO_EXPLORE</code> and so on.</p>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">Extra (but highly recommended) steps...</h2><a aria-label="Permalink: Extra (but highly recommended) steps..." class="anchor" href="#extra-but-highly-recommended-steps" id="user-content-extra-but-highly-recommended-steps"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p>Once your all done with all that, it's recommended that you pass your mod through the TFC Compactor. This will greatly reduce the size of your mod while maintaining the quality. It's not a required step for your mod to function but it's good practice.</p>
+<br>
+<p>Open the TFC Compactor...</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/6h4SSXF" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/6h4SSXF.png" src="https://camo.githubusercontent.com/efc28c701c537b458366204b81506552aee102c532a20a918ad671d98eddfaff/68747470733a2f2f692e696d6775722e636f6d2f366834535358462e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>...,set the staging folder and navigate to your mod folder, where your CookedPCConsole folder is.</p>
+<br>
+<div align="center">
+<img data-canonical-src="https://i.imgur.com/5HSjttm.png" src="https://camo.githubusercontent.com/de3addc4496f7f89290e74ed24d8b1aeeff5aa234b5f28467e6d204b9794029e/68747470733a2f2f692e696d6775722e636f6d2f3548536a74746d2e706e67" title="source: imgur.com">
+</div>
+<br>
+<div align="center">
+<a href="https://imgur.com/7oJJlSM" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/7oJJlSM.png" src="https://camo.githubusercontent.com/e9949a54ec24f2c66d69baecba11e529d6fa53328a1e3f6dbe84380eec3b885b/68747470733a2f2f692e696d6775722e636f6d2f376f4a4a6c534d2e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Wait for the program to scan the PCCs inside your folder, then click the <code>Compact TFC</code> button at the bottom.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/SlSuu7D" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/SlSuu7D.png" src="https://camo.githubusercontent.com/8594c0c686140350da236019ac16027c147cb42ecb4b0b119e2086c7077ab188/68747470733a2f2f692e696d6775722e636f6d2f536c53757537442e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<p>Once it's done, <em>"TFC Compaction Complete"</em> will show up at the bottom left.</p>
+<br>
+<div align="center">
+<a href="https://imgur.com/w3ozgk2" rel="nofollow ugc"><img data-canonical-src="https://i.imgur.com/w3ozgk2.png" src="https://camo.githubusercontent.com/c932e2fdf908051db74561efc8cf90c7a9bade6764d675d37e9eb03e61ddcbd4/68747470733a2f2f692e696d6775722e636f6d2f77336f7a676b322e706e67" title="source: imgur.com"></a>
+</div>
+<br>
+<blockquote>
+<p><strong>IMPORTANT: If your adding more than one outfit in one mod, you should ALWAYS have all the PCCs inside the CookedPCConsole folder BEFORE running TFC Compactor. The Compactor removes any unused references so if you don't have all the PCCs in the same folder, the TFC will not contain the texture information for those that aren't present.</strong></p>
+</blockquote>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">Method 2</h2><a aria-label="Permalink: Method 2" class="anchor" href="#method-2" id="user-content-method-2"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+
+<blockquote>
+<p>I personally have switched to this method recently but since it's almost the same as the one above, I did not include any images and is WAAAAAAY shorter. This method is quicker, since it basically skips the References part above <strong>UNLESS</strong> you need to add more materials to your mesh. Then you will have to reference them in the pawns, as shown above.</p>
+</blockquote>
+<blockquote>
+<p>If need be, I can try and elaborate this further down the line but, like I said, both methods are almost the same.</p>
+</blockquote>
+<br>
+<ol>
+<li>Navigate to <code>BIOG_QRN_ARM_TLI_R</code>. Inside you will find a folder called <code>TLIa</code>
+</li>
+<li>Rename that folder <strong>AND</strong> the assets inside of it to whatever you want. Example: <code>TLIa_Combat</code>
+</li>
+<li>Replace your assets like above.</li>
+<li>
+<a href="#importing-your-assets">Repeat the process</a> for the <code>BioH_Tali_DLC_MOD_TLI_CSNO_00_Explore</code> file. It's good practice to use unique names so, for example, in the Explore file of this tutorial, you can type in <code>TLIa_Explore</code> and so on.</li>
+</ol>
+<br>
+<blockquote>
+<p>The reason we need to rename the assets is because the game can load the same assets from, let's say, the vanilla files and read those instead of the ones you just replaced. That will lead to the game using the meshes, materials and/or textures from the vanilla file instead of yours. So instead of our new casino outfit showing up, her default purple textures and/or mesh could show up instead.</p>
+</blockquote>
+<p><br><br></p>
+<p>AAAAAANNND, your done! Install your mod and check it in-game to make sure everything is working.</p>
+<p>This has been my TED Talk on Squadmate outfits. I hope it helped! Have fun adding new outfits!</p>
+<br>
+<div class="markdown-heading"><h2 class="heading-element">Also...</h2><a aria-label="Permalink: Also..." class="anchor" href="#also" id="user-content-also"><svg aria-hidden="true" class="octicon octicon-link" data-component="Octicon" height="16" version="1.1" viewBox="0 0 16 16" width="16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul>
+<li>You can add multiple outfits at once! Yes, you read that right. Here is an example from my James New Armors mod (which you can find <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/1292" rel="nofollow ugc">HERE</a>):</li>
+</ul>
+<div class="highlight highlight-source-json notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="{
+	&quot;game&quot;: &quot;LE3&quot;,
+	&quot;outfits&quot;:
+	[
+		{
+			&quot;henchname&quot;: &quot;Marine&quot;,
+			&quot;henchpackage&quot;: &quot;BioH_Marine_DLC_MOD_JNA_BF_00&quot;,
+			&quot;highlightimage&quot;: &quot;GUI_MARINE_BF.James0Glow&quot;,
+			&quot;availableimage&quot;: &quot;GUI_MARINE_BF.James0&quot;,
+			&quot;deadimage&quot;: &quot;GUI_MARINE_BF.James0&quot;,
+			&quot;silhouetteimage&quot;: &quot;GUI_MARINE_BF.James0&quot;,
+			&quot;descriptiontext0&quot;: 204993,
+			&quot;customtoken0&quot;: 25
+		},
+		
+		{
+			&quot;henchname&quot;: &quot;Marine&quot;,
+			&quot;henchpackage&quot;: &quot;BioH_Marine_DLC_MOD_JNA_N7_00&quot;,
+			&quot;highlightimage&quot;: &quot;GUI_MARINE_N7.James0Glow&quot;,
+			&quot;availableimage&quot;: &quot;GUI_MARINE_N7.James0&quot;,
+			&quot;deadimage&quot;: &quot;GUI_MARINE_BF.James0&quot;,
+			&quot;silhouetteimage&quot;: &quot;GUI_MARINE_N7.James0&quot;,
+			&quot;descriptiontext0&quot;: 204993,
+			&quot;customtoken0&quot;: 25
+		}
+	]
+}"><pre>{
+	<span class="pl-ent">"game"</span>: <span class="pl-s"><span class="pl-pds">"</span>LE3<span class="pl-pds">"</span></span>,
+	<span class="pl-ent">"outfits"</span>:
+	[
+		{
+			<span class="pl-ent">"henchname"</span>: <span class="pl-s"><span class="pl-pds">"</span>Marine<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"henchpackage"</span>: <span class="pl-s"><span class="pl-pds">"</span>BioH_Marine_DLC_MOD_JNA_BF_00<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"highlightimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_BF.James0Glow<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"availableimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_BF.James0<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"deadimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_BF.James0<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"silhouetteimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_BF.James0<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"descriptiontext0"</span>: <span class="pl-c1">204993</span>,
+			<span class="pl-ent">"customtoken0"</span>: <span class="pl-c1">25</span>
+		},
+		
+		{
+			<span class="pl-ent">"henchname"</span>: <span class="pl-s"><span class="pl-pds">"</span>Marine<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"henchpackage"</span>: <span class="pl-s"><span class="pl-pds">"</span>BioH_Marine_DLC_MOD_JNA_N7_00<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"highlightimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_N7.James0Glow<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"availableimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_N7.James0<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"deadimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_BF.James0<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"silhouetteimage"</span>: <span class="pl-s"><span class="pl-pds">"</span>GUI_MARINE_N7.James0<span class="pl-pds">"</span></span>,
+			<span class="pl-ent">"descriptiontext0"</span>: <span class="pl-c1">204993</span>,
+			<span class="pl-ent">"customtoken0"</span>: <span class="pl-c1">25</span>
+		}
+	]
+}</pre></div>
+
+              </div>
+
+              <div class="tmp-mt-5 Link--muted wiki-footer" id="wiki-footer">
+                <a class="d-block tmp-p-3 Link--muted text-center border border-dashed rounded-2" href="/m/ME3Tweaks/LegendaryExplorer/wiki/_new?wiki%5Bname%5D=_Footer">
+                  <svg aria-hidden="true" class="octicon octicon-plus mr-1 tmp-mr-1" data-component="Octicon" data-view-component="true" height="16" version="1.1" viewBox="0 0 16 16" width="16">
+    <path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"></path>
+</svg> Add a custom footer
+</a>              </div>
+           <h6>⚠️ **GitHub.com Fallback** ⚠️</h6> </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

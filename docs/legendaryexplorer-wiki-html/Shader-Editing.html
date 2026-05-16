@@ -1,0 +1,250 @@
+﻿<html>
+
+<head>
+    <title> Shader Editing - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Shader-Editing"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shader Editing - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Shader-Editing.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Shader-Editing</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Fri, 16 Jan 2026 04:45:05 GMT</p></aside>
+        <article id="content">
+            <h1>Shader Editing - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#shader-editing-for-legendary-edition" aria-hidden="true" class="anchor" id="shader-editing-for-legendary-edition"></a>Shader Editing for Legendary Edition</h1>
+<p>Shaders are the code that runs on the GPU to draw the different faces of a polygon. They are used to modify the look of items based on the camera angle, lighting, reflectivity, material type, and other properties that compose the look of a graphic on the screen.</p>
+<h2><a href="#tools-youll-need" aria-hidden="true" class="anchor" id="tools-youll-need"></a>Tools you'll need</h2>
+<ul>
+<li>Legendary Explorer Nightly</li>
+<li><a href="https://renderdoc.org/" rel="nofollow ugc">RenderDoc</a>
+<ul>
+<li>DirectX11 Shader Decompiler Plugin for RenderDoc</li>
+</ul>
+</li>
+<li>Windows SDK <a href="https://visualstudio.microsoft.com/downloads/" rel="nofollow ugc">via Visual Studio Optional Components</a> or <a href="https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads" rel="nofollow ugc">Standalone</a></li>
+</ul>
+<h2><a href="#running-renderdoc-to-modify-a-shader" aria-hidden="true" class="anchor" id="running-renderdoc-to-modify-a-shader"></a>Running RenderDoc to modify a shader</h2>
+<p>RenderDoc is an advanced tool that can capture the execution of of a frame being drawn to the screen (or multiple frames, if configured). This drawing process includes the various stages of shader pipelines, a process that is previewable in RenderDoc.</p>
+<p>To begin editing a shader, you must start the game process via RenderDoc, meaning you must launch the game via a DRM-free executable, as it must be able to hook graphics APIs before boot. You can configure the launch path via the <code>Launch Application</code> tab.</p>
+<!-- raw HTML omitted -->
+<p>Once configured, you can launch the game via RenderDoc's launch button. The game will then launch.</p>
+<p>In order to edit a shader, you must have the shader on-screen and drawing that frame as part of the graphics pipeline. You can then use the keyboard commands listed in the top left of the game window, or via RenderDoc's user interface.</p>
+<!-- raw HTML omitted -->
+<p>Once your frame has been captured, you can close the game, as shader preview is done in RenderDoc, not in game. After your capture, your window should look something like this:
+<!-- raw HTML omitted --></p>
+<p>RenderDoc benefits greatly from having a large screen, or multiple displays. For the sake of this guide, neither of these will be true, but feel free to configure the tab layout as you need. We will have the event browser on the left, the Texture Viewer on the bottom right, and the rest of the tabs in their original positions.</p>
+<!-- raw HTML omitted -->
+<p>On the left side of the window, in the Event Browser, you can see each step of the frame generation. If you highlight the first item and hold the down arrow, the texture preview will progressively become closer to the final frame. In the Texture Viewer you will see something akin to this (Mass Effect 1 title screen as an example) - where different parts of the image are being composed together. In the below picture, you can see the inputs and outputs tab to the frame - the inputs may be the textures you see in Package Editor.</p>
+<!-- raw HTML omitted -->
+<p>** To be continued... **</p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

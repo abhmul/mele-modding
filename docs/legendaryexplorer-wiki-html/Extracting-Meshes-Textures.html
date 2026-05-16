@@ -1,0 +1,309 @@
+﻿<html>
+
+<head>
+    <title> Extracting Meshes Textures - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Extracting-Meshes-Textures"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Extracting Meshes Textures - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="Extracting-Meshes-Textures.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Extracting-Meshes-Textures</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Mon, 14 Apr 2025 13:33:16 GMT</p></aside>
+        <article id="content">
+            <h1>Extracting Meshes Textures - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <h1><a href="#introduction" aria-hidden="true" class="anchor" id="introduction"></a>Introduction</h1>
+<p>This guide is a quick guide to go over on how to extract meshes and textures from the game.</p>
+<p>Alternatively this guide <a href="Finding-in-game-assets-quickly-(Asset-Database).html" rel="nofollow ugc">Finding in game assets quickly (Asset Database)</a> will give you a run down of the Asset Database, which we will be using in this guide.</p>
+<h1><a href="#tools-well-be-using" aria-hidden="true" class="anchor" id="tools-well-be-using"></a>Tools We'll Be Using</h1>
+<p>Legendary Explorer</p>
+<ul>
+<li>Asset Database</li>
+</ul>
+<h1><a href="#getting-started" aria-hidden="true" class="anchor" id="getting-started"></a>Getting Started</h1>
+<p>So what we first want to do is open Legendary Explorer and then go to the Utilities tab and click on Asset Database like in the image below:</p>
+<p><img src="https://github.com/user-attachments/assets/a4384a08-fbf0-41d9-9170-ae9e948f29e6" alt="Asset Database" /></p>
+<p>Go to the database drop down and click the game you want to get assets from:</p>
+<p><img src="https://github.com/user-attachments/assets/15425f5d-d97f-41ca-8d45-6adb456fa66c" alt="database" /></p>
+<p>Let the database be created, if you haven't already generated it.</p>
+<p>Using LE1 as an example the image below is what default shows:</p>
+<p><img src="https://github.com/user-attachments/assets/f53eda7b-9b37-42e3-9100-007357111837" alt="LE1 default" /></p>
+<p>For meshes and textures you want to go to their respective tabs.</p>
+<p>Okay so now a quick run down on naming conventions for assets commonly looked for:</p>
+<ul>
+<li>HMM = Human Male</li>
+<li>HMF = Human Female</li>
+<li>TUR = Turian</li>
+<li>SAL = Salarian</li>
+<li>KRO = Krogan</li>
+<li>QRN = Quarian</li>
+<li>HED = Head</li>
+<li>ARM = usually in reference to bodies
+<ul>
+<li>for example HMF_ARM_CTHe_MDL is the overalls like outfit seen in the game.</li>
+</ul>
+</li>
+</ul>
+<h2><a href="#meshes" aria-hidden="true" class="anchor" id="meshes"></a>Meshes</h2>
+<p>Lets break down the mesh tab:</p>
+<ul>
+<li>The left column is the search results</li>
+<li>Ride side is the packages the assets are used in.
+<ul>
+<li>so if you select a mesh in the left column it will show where that mesh is used in the game files on the right</li>
+</ul>
+</li>
+<li>Toggle Mesh Rendering - is the toggle for visually seeing the meshes in the box in the middle.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/867ec1aa-50d3-45f6-8f81-35b959718ed3" alt="meshes tab" /></p>
+<p>Now onto an example extraction, and for this example I am going to extract the base Turian head in LE1.</p>
+<p>TUR_HED_PROBase_MDL</p>
+<p>This little button is the button we use to extract meshes.</p>
+<p><img src="https://github.com/user-attachments/assets/729f282a-7f35-4353-9660-4e4fc3e8e4c0" alt="button" /></p>
+<p>A pop up will next show on where you want to extract the mesh to.</p>
+<p><img src="https://github.com/user-attachments/assets/58ee7a4e-605d-44d7-aebd-483f5550b9b8" alt="popup" /></p>
+<p>Then you will want to select the format you want to export:</p>
+<p><img src="https://github.com/user-attachments/assets/9a41353f-deae-4304-8381-56c5c76d3a36" alt="format" /></p>
+<p>Most commonly people will extract it as just PSK and for a lot of instances this can look perfectly fine once edited in blender and brought back into the game, however;</p>
+<p>You may want to extract it as both psk and gltf</p>
+<ul>
+<li>psk for the armature (skeleton)</li>
+<li>gltf for the mesh itself</li>
+</ul>
+<p>The reason for this is that gltf mesh normals are more correct than the mesh normals on the psk version of the mesh. However the psk armature is the one you want to use, as the gltf one is broken. Which is why we need both formats.</p>
+<h2><a href="#textures" aria-hidden="true" class="anchor" id="textures"></a>Textures</h2>
+<p>Lets break down the textures tab:</p>
+<ul>
+<li>The left column is the search results</li>
+<li>Ride side is the packages the assets are used in.
+<ul>
+<li>so if you select a texture in the left column it will show where that mesh is used in the game files on the right</li>
+</ul>
+</li>
+<li>Toggle Texture Rendering - is the toggle for visually seeing the textures in the box in the middle.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/dae634ff-8d63-4125-9153-78f1896d9001" alt="texture tab" /></p>
+<p>Texture names most commonly follow the same naming as the mesh.</p>
+<p>For example TUR_HED_PROBase_MDL is the mesh and the textures start with the same naming of TUR_HED and then you want TUR_EYE textures as well.</p>
+<p>Once you found the texture you want click on Export to File:</p>
+<p><img src="https://github.com/user-attachments/assets/5e2b2e39-9357-430e-a46b-b8a9b6f70a66" alt="2025-04-14_15h09_01" /></p>
+<p>The next pop up will be where you want to save the texture and in what format:</p>
+<p><img src="https://github.com/user-attachments/assets/4d4aad92-cea4-4318-b730-6d54b79bf019" alt="texture format" /></p>
+<h1><a href="#guide-suggestions" aria-hidden="true" class="anchor" id="guide-suggestions"></a>Guide Suggestions</h1>
+<p>Now you have your meshes and/or textures extracted you can move on to what's possibly next.</p>
+<ul>
+<li><a href="How-to-get-your-meshes-setup-for-import-into-a-PCC-(PSK-and-FBX-Format).html" rel="nofollow ugc">How to get your meshes setup for import into a PCC</a></li>
+<li><a href="A-guide-for-Multiple-Material-Meshes.html" rel="nofollow ugc">A guide for Multiple Material Meshes</a></li>
+<li><a href="A-guide-to-editing-Character-Meshes.html" rel="nofollow ugc">A guide to editing Character Meshes</a></li>
+<li><a href="Adding-your-outfit-armour-for-Shepard-as-a-new-asset.html" rel="nofollow ugc">Adding your outfit armour for Shepard as a new asset</a></li>
+</ul>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>

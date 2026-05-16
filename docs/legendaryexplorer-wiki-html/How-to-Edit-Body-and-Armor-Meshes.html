@@ -1,0 +1,281 @@
+﻿<html>
+
+<head>
+    <title> How to Edit Body and Armor Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki </title>
+    <style>
+        #main {
+            max-width: 38rem;
+            margin: auto;
+            overflow-wrap: break-word;
+            min-width: 0;
+            background-color: white;
+        }
+
+        body {
+            background-image: url('/callToAction.svg');
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #header_button {
+            position: sticky;
+            top: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #header_button p {
+            margin-bottom: 0;
+            margin-top: 10px;
+        }
+
+        #header_info {
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+            font-size: large;
+        }
+
+        #content,
+        #index {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        #footer_info {
+            position: sticky;
+            bottom: 0;
+            padding: 10px;
+            border-style: ridge;
+            border-color: lightgrey;
+            border-width: thin;
+            color: red;
+            font-weight: bold;
+            background-color: honeydew;
+        }
+
+        #footer_info .blocks {
+            background: black;
+            color: white;
+            /* outline: 1px solid blue; */
+            padding: .1em .2em;
+        }
+
+        /* Hide useless-parts of transcluded HTML */
+        .width-full.input-group {
+            display: none;
+        }
+
+        h5:nth-last-child(2) {
+            display: none;
+        }
+
+        .Box-row.wiki-more-pages-link {
+            display: none;
+        }
+
+        .filter-bar {
+            display: none;
+        }
+
+        .Box-title>.octicon {
+            display: none;
+        }
+
+        .anchor {
+            display: none;
+        }
+
+        pre {
+            overflow: auto;
+        }
+
+        #main {
+            word-wrap: break-word;
+        }
+
+        .Counter {
+            background-color: lightgray;
+            border-radius: 20px;
+            padding: 0 10px;
+        }
+
+        table {
+            max-width: 100%;
+            overflow: auto;
+            width: 100%;
+            display: block;
+        }
+
+        .js-wiki-sidebar-toc-toggle-chevron-button {
+            display: none;
+        }
+
+        a.visit_url_original {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2em; /* adjust as needed */
+            max-height: 1.2em; /* should match line-height */
+            display: block;
+        }
+
+        /* White background for span */
+        /* Rounded corners */
+        /* Black border */
+        .visit_url_pillbar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 5px;
+            display: block;
+            border: 1px solid black;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Broken Images */
+        img:before {
+            content: "⚠️ MISSING OR BROKEN IMAGE RENDERING ERROR: PLEASE VIEW ORIGINAL PAGE ON GITHUB.COM ⚠️";
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @font-face {
+            font-family: "color-emoji";
+            src: local("Apple Color Emoji"),
+                local("Segoe UI Emoji"),
+                local("Segoe UI Symbol"),
+                local("Noto Color Emoji");
+        }
+
+        .emoji {
+            font-family: "color-emoji";
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        .visit_url_link {
+            font-size: xx-large;
+        }
+
+        .why_exist {
+            position: relative;
+            text-align: center;
+            /* italics */
+            font-style: italic;
+        }
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Not used, did not want to risk non-indexing. -->
+    <!-- <meta property="og:url" content="https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-Edit-Body-and-Armor-Meshes"> -->
+    <!-- Did not want to risk contaminating content to be indexed. -->
+    <!-- <meta property="og:description" content="not used"> -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How to Edit Body and Armor Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki">
+</head>
+
+<body>
+    <div id="main">
+        <nav id="header_button">
+            <p>Content mirrored for search engine indexing from:</p>
+            <div>
+                <span class="visit_url_pillbar">
+                    <a href="How-to-Edit-Body-and-Armor-Meshes.html" class="visit_url_original">https://github.com/ME3Tweaks/LegendaryExplorer/wiki/How-to-Edit-Body-and-Armor-Meshes</a>
+                </span>
+
+            </div>
+            <div class="why_exist">
+                <a href="/">Why does this service exist?</a>
+            </div>
+        </nav>
+        <aside id="header_info">
+            <!-- Last Modified Date added around here from redirect checker-->
+        <p>📅 Last Modified: Tue, 01 Feb 2022 23:44:00 GMT</p></aside>
+        <article id="content">
+            <h1>How to Edit Body and Armor Meshes - ME3Tweaks/LegendaryExplorer GitHub Wiki</h1>
+            <div id="mirrored"> <p>This guide will cover how to edit body/armor meshes as well as how to import them back into Mass Effect. This guide is using LE3 as an example, but the general principle is the same for LE1 and LE2. You will need the following programs/add-ons for this guide:</p>
+<p>Blender: <a href="https://www.blender.org/" rel="nofollow ugc">https://www.blender.org/</a></p>
+<p>PSK Export: <a href="https://github.com/DarklightGames/io_scene_psk_psa/releases/tag/1.1.0" rel="nofollow ugc">https://github.com/DarklightGames/io_scene_psk_psa/releases/tag/1.1.0</a></p>
+<p>PSK Import: <a href="https://github.com/Befzz/blender3d_import_psk_psa" rel="nofollow ugc">https://github.com/Befzz/blender3d_import_psk_psa</a></p>
+<p>UDK: <a href="https://www.indiedb.com/engines/unreal-development-kit/downloads/february-2015-unreal-development-kit-udk" rel="nofollow ugc">https://www.indiedb.com/engines/unreal-development-kit/downloads/february-2015-unreal-development-kit-udk</a></p>
+<p>ME3Tweaks: <a href="https://www.nexusmods.com/masseffectlegendaryedition/mods/2" rel="nofollow ugc">https://www.nexusmods.com/masseffectlegendaryedition/mods/2</a></p>
+<p>Some experience with Blender is necessary.</p>
+<h3><a href="#exporting-your-meshes" aria-hidden="true" class="anchor" id="exporting-your-meshes"></a>Exporting Your Meshes</h3>
+<hr />
+<p>First you need to locate where your meshes are, do this by using the Legendary Explorer Asset Database (AD). AD allows you to find every instance of a certain mesh, and it will be useful for when you need to import your meshes back into ME. In the meantime, search through AD until you find your desired mesh.
+As a general rule the meshes follow a naming pattern as follows:</p>
+<ul>
+<li>HMM_ARM meshes are body meshes for all male characters // HMF_ARM meshes are body meshes for female characters</li>
+<li>HMM_ARM_CTH are MShep casuals // HMF_ARM_CTH are FemShep casuals</li>
+<li>HMM_ARM_FBD are MShep full body armors // HMF_ARM_FBD are FemShep full body armors</li>
+<li>HMM_ARM_SHP are MShep individual armor parts // HMF_ARM_SHP are FemShep individual armor parts</li>
+</ul>
+<p>Select the mesh you wish to edit, in the Usages tab right click on an instance of the mesh and choose 'Open in Meshplorer'. This will take you to the .pcc file (the actual game file) in Meshplorer that contains the mesh you want to edit.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/1.png" alt="" /></p>
+<p>Then, right click on the mesh on the left and choose 'Export Mesh to PSK.' This is what you will use to import into Blender.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/2.png" alt="" /></p>
+<h3><a href="#working-in-blender" aria-hidden="true" class="anchor" id="working-in-blender"></a>Working in Blender</h3>
+<hr />
+<p>Now import your .psk mesh into Blender; if you do not have experience with Blender, I suggest looking up tutorials to familiarize yourself with the program first.</p>
+<p>Now comes the fun part; actually sculpting your mesh. Enter sculpt mode and enable the Y Symmetry option (unless you intentionally want your mesh to be uneven). I typically use the Elastic Deform tool for my meshes. You can sculpt your meshes however you’d like, but try to keep the mesh itself close to its original position, otherwise you may encounter messed up animations as a result of the mesh being moved away from its bones. This is mostly a problem for the hands and arms, so edit those areas carefully.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/3.png" alt="" /></p>
+<p>Once your mesh is sculpted to your liking, go back to Object mode and select your mesh and bones and shade the mesh smooth so it no longer has the blocky appearance to it (you can also do this sooner if you prefer).</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/4.png" alt="" /></p>
+<p>Navigate to File → Export → Export as FBX. There are a couple of settings you need to mess with before exporting. Make sure you further smooth your mesh upon exporting, you can either choose Face or Edge smoothing. You also want to ensure that “Add Leaf Bones” is turned <strong>off</strong>. If this is not turned off, it will add an extra bone to your mesh and you will be unable to import the mesh back into Mass Effect.</p>
+<p>Here are my export settings for reference:</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/5.png" alt="" /></p>
+<h3><a href="#importing-into-udk" aria-hidden="true" class="anchor" id="importing-into-udk"></a>Importing into UDK</h3>
+<hr />
+<p>You now want to take your fbx file from Blender and import it into UDK. Don’t touch any of the import settings in UDK, the default settings are okay. Do note that if your fbx file has a space in it’s name, UDK will tell you that your package has an invalid character. Just remove the space in the ‘Name’ section. Additionally, UDK may also tell you your fbx file is incompatible and out of date. Disregard the warning, I have not encountered any issues with importing an older version.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/6.png" alt="" /></p>
+<p>Now your mesh should appear in the program’s window. Click on it, right click, choose ‘Save,’ then name and save your mesh. It will now be a upk file and you can import it back into ME.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/7.png" alt="" /></p>
+<h3><a href="#importing-back-into-mass-effect" aria-hidden="true" class="anchor" id="importing-back-into-mass-effect"></a>Importing Back into Mass Effect</h3>
+<hr />
+<p>Now you want to go back to the .pcc file you extracted your mesh from. In my case, it is the BIOG_HMF_ARM_CTH_R.pcc file. Select the original mesh, right click,  choose Replace from UDK, and then select the upk file you saved from UDK. For the SkeletalMesh, you should have only one option to choose from unless you exported from Blender with multiple meshes/armatures. Regardless, select the SkeletalMesh that is named the same as the mesh you saved from UDK.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/8.png" alt="" /></p>
+<p>More than likely you will get a notification saying “The rotation origin of this mesh has changed….These values may need to be adjusted to be accurate.” What this means is that your mesh is flipped on its Yaw axis. Fortunately, it is an easy fix. Right click on your mesh that is now highlighted in yellow and choose ‘Open in Package Editor.’ You will not be using most of the tools in here, but familiarizing yourself with package editor will be useful if you plan on frequently editing meshes.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/9.png" alt="" /></p>
+<p>Your mesh will automatically be selected, open up the Binary Interpreter tab and click Parse Binary. Click on the Rotation Origin row and to the left of it you will see a series of numbers and letters highlighted in yellow. This highlighted section represents the Rotation Origin, and you want all of the values to be set to 0. Simply click on the first non-0 value so it starts blinking in blue, and type a 0 into its place. Once you do that for each non-0 value, click ‘Save Hex Changes’ and the Binary Interpreter will close.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/10.png" alt="" /></p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/11.png" alt="" /></p>
+<p>Navigate to File → Save, and then close out of Package Editor. Back in Meshplorer you will see that the Rotation Origin Yaw value is now set to 0. I suggest exporting your new mesh out of Meshplorer as a upk file so that you do not need to manually edit the Yaw value every single time you import your mesh into Meshplorer.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/12.png" alt="" /></p>
+<h3><a href="#finalizing-your-mesh" aria-hidden="true" class="anchor" id="finalizing-your-mesh"></a>Finalizing your Mesh</h3>
+<hr />
+<p>Depending on what mesh you are editing, you’re done! If your mesh appears in more than one pcc file (as determined through AD), you will need to repeat the process of replacing the original mesh with your new one. But if you are editing Shepard’s casuals or armors, you will only need to replace the mesh in 1 pcc file:
+BIOG_HMM_ARM_CTH_R.pcc or BIOG_HMM_ARM_SHP_R.pcc for MShep casuals or armor respectively, or BIOG_HMF_ARM_CTH_R.pcc or BIOG_HMF_ARM_SHP_R.pcc for FemShep.</p>
+<h2><a href="#if-you-are-editing-a-mesh-that-appears-in-several-files" aria-hidden="true" class="anchor" id="if-you-are-editing-a-mesh-that-appears-in-several-files"></a>If you are Editing a Mesh that Appears in Several Files…</h2>
+<hr />
+<p>Squadmate body/armor meshes, for instance, appear in several locations and you need to ensure that you are replacing all instances of that mesh, otherwise your changes will apply inconsistently.
+If you were to edit James’ casual outfit, you would need to ensure that you replace the mesh in all 8 files that it loads from. You can find all the pcc files that need to be replaced in Asset Database, you can see James’ casuals below as an example.</p>
+<p><img src="https://github.com/Zoraskii/Guides/raw/main/13.png" alt="" /></p>
+ </div>
+        </article>
+        <nav id="index">
+            <a href="_index.html">🗂️ Page Index for this GitHub Wiki</a>
+        </nav>
+    </div>
+</body>
+
+</html>
