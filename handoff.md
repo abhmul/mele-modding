@@ -28,6 +28,12 @@ approves a specific mutation.
 - **E6**: `notes/combat-drone-static-package-findings-2026-05-16.md`
   - Earlier read-only package pass that identified the first death/cleanup
     ordering hypothesis.
+- **E7**: `tests/combat-drone-asi-isolation/combat-drone-asi-isolation-result.md`
+  - User-recorded ASI isolation result: Debug-only stable; no Debug/Function
+    crashed on the second enemy-killed drone.
+- **E8**: `notes/combat-drone-asi-isolation-log-check-2026-05-16.md`
+  - Read-only inspection of the new ME3Tweaks diagnostic, local ASI logs, Event
+    Viewer, WER, and local crash dump locations after the ASI-isolation crash.
 
 ## Problem
 
@@ -35,21 +41,35 @@ Fact: the reported symptom is that PTO's LE1 Combat Drone can freeze or crash
 the game when enemies kill the drone in combat, while timeout despawn is the
 negative control. Evidence: E5 "Symptom".
 
-Fact: the latest recorded test did **not** crash. Timeout was stable, an
-enemy-kill run was stable, and recast-before-timeout was impossible because
-cooldown exceeded drone duration. Evidence: E1 "Run 1", "Run 2", "Run 3"; E2
-"Repro Result".
+Fact: the earlier instrumented runtime test did **not** crash. Timeout was
+stable, an enemy-kill run was stable, and recast-before-timeout was impossible
+because cooldown exceeded drone duration. Evidence: E1 "Run 1", "Run 2", "Run
+3"; E2 "Repro Result".
 
-Fact: the latest stable run differed from the original crash reports because
+Fact: that stable run differed from the original crash reports because
 diagnostic ASIs were active, including Debug Logger and Function Logger.
 Evidence: E1 note after Run 2; E2 "Active ASIs In This Run".
+
+Fact: the newer ASI-isolation test did crash when both Function Logger and Debug
+Logger were disabled. Function-disabled/Debug-enabled runs were stable; with
+both Function Logger and Debug Logger disabled, timeout and the first enemy kill
+were stable, then the second enemy-killed drone crashed the game. Evidence: E7.
+
+Fact: the post-crash diagnostic and local ASI folder showed only AutoTOC,
+Autoload Enabler, Console Extension, and Texture Override active. Debug Logger
+and Function Logger were absent for the crash run. Evidence: E8.
+
+Fact: no post-`00:53:06` `MassEffect1.exe` WER crash event or local crash dump
+was found for the reported `~01:30` to `~01:35` crash window. Local ASI logs for
+the no-Debug/no-Function run stop at startup/mount/texture activity around
+`01:28`, and no hidden Combat Drone script log was found. Evidence: E8.
 
 Inference: the best current problem statement is no longer "enemy-killed drones
 never reach cleanup." It is "enemy-killed cleanup may run too late relative to
 base pawn/squad death handling, or diagnostic ASIs may have changed timing."
 Evidence for the correction: E2 "Enemy-Killed Drones" and "Hypothesis Update";
-E3 "Static Answers". This is still an inference because the latest run was
-stable.
+E3 "Static Answers"; E7/E8. This is still an inference because the crash run has
+no script-level trace.
 
 ## Plain Terms For User-Facing Explanations
 
@@ -77,6 +97,8 @@ These definitions come from E2/E3/E6.
 | Active `Engine.pcc` includes PTO merge artifacts such as `PTOFramework.m3m` and `DLC_MOD_PowerAndTalentOverhaul-2DAMerge.m3da`. | E2 "Load State"; E4 "Basegame Merge Evidence". |
 | Before diagnostic ASIs, active LE1 ASIs were `AutoTOCLE-v2.asi`, `LE1AutoloadEnabler-v12.asi`, and `LE1TextureOverride-v3.asi`. | E5 "Local Evidence". |
 | In the latest stable repro, active ASIs were `AutoTOCLE-v2.asi`, `LE1AutoloadEnabler-v12.asi`, `LE1ConsoleExtension-v3.asi`, `LE1DebugLogger-v8.asi`, `LE1FunctionLogger-v4.asi`, and `LE1TextureOverride-v3.asi`. | E2 "Active ASIs In This Run". |
+| In the newer crashing no-diagnostic run, active ASIs were only `AutoTOCLE-v2.asi`, `LE1AutoloadEnabler-v12.asi`, `LE1ConsoleExtension-v3.asi`, and `LE1TextureOverride-v3.asi`. | E8 "Uploaded Diagnostic Findings". |
+| The no-diagnostic crash did not produce a newer `MassEffect1.exe` Application Error/WER event or local dump in the checked locations. | E8 "Local Log And Crash Artifact Check". |
 | A clean lab install is not currently ready because prior notes observed only about 6.5 GiB free on C: and 9.7 GiB free on D:, while a clean LE install needs roughly 110 GiB plus working room. | E5 "Lab Setup Readiness". |
 
 ### Static Package Facts
@@ -96,7 +118,7 @@ These definitions come from E2/E3/E6.
 
 | Fact | Evidence |
 | --- | --- |
-| Latest recorded setup: `Save 18 - Therum Ruins`, Therum, Vanguard, Tali/Wrex, Rocket Drone, Geth, Insanity. | E1 "Before you Start"; E2 "Repro Result". |
+| Instrumented stable setup: `Save 18 - Therum Ruins`, Therum, Vanguard, Tali/Wrex, Rocket Drone, Geth, Insanity. | E1 "Before you Start"; E2 "Repro Result". |
 | Function Logger confirms six combat drone instances in the stable run. | E2 "Runtime Call-Order Summary". |
 | Timeout drone path: added/joined squad, `OnSpawn`, later `SFXPawn_CombatDrone.OnDurationEnded`, then `BioPawn.Destroyed`; no `ReactToDeath` or `BioAI_CombatDrone.OnDeath` logged for Drone 0. | E2 "Drone 0 - Timeout Control". |
 | Enemy-killed drones took damage, entered `BioPawnBehavior.ReactToDeath`, entered `BioAI_CombatDrone.OnDeath`, and only afterward reached `SFXPawn_CombatDrone.OnDurationEnded`, usually about 0.024-0.034 seconds later. | E2 "Enemy-Killed Drones". |
@@ -104,6 +126,7 @@ These definitions come from E2/E3/E6.
 | In this stable run, enemy-killed cleanup was tick-driven and late relative to first death/squad notifications. | E2 "Enemy-Killed Drones"; this is the note's own conclusion from the listed call order. |
 | Function Logger installed hooks for `UObject::ProcessEvent` and `UObject::ProcessInternal`. | E2 "Active ASIs In This Run". |
 | Event Viewer in the uploaded diagnostic recorded a `2026-05-16 00:53:06` `APPCRASH` with fault module `LE1FunctionLogger-v4.asi`; E2 interprets it as likely exit/detach rather than the original drone-death freeze. | E2 "Active ASIs In This Run". |
+| The later ASI-isolation crash left no corresponding Function Logger or Debug Logger trace because neither ASI was active. Remaining logs only covered startup/mount/texture activity. | E7; E8 "Interpretation". |
 
 ### Noise And Non-Primary Findings
 
@@ -118,8 +141,8 @@ These definitions come from E2/E3/E6.
 
 | Hypothesis | Evidence for | Evidence against or missing | Next discriminator |
 | --- | --- | --- | --- |
-| **Late cleanup / squad death ordering race.** Enemy-killed drones begin base pawn/squad death handling while still squad-associated, and PTO cleanup runs shortly afterward. | E2 call order shows death/squad notifications before `OnDurationEnded`; E3 shows no custom early `Died`/`Destroyed` cleanup and shows squad removal inside `OnDurationEnded`. | The latest run was stable, so the sequence can survive. No crash trace currently captures the failing moment. | Reproduce without invasive diagnostics; if a lab exists, test cleanup before `Super.Died(...)`. |
-| **Diagnostic ASIs masked or changed the bug.** Function Logger or Debug Logger may have altered timing enough to hide a race. | E1 records diagnostic ASIs as the major difference; E2 shows Function Logger active, hooking `ProcessEvent`/`ProcessInternal`, and an Event Viewer crash in `LE1FunctionLogger-v4.asi` at exit. | No direct proof that ASIs prevented the crash. The Event Viewer crash may be unrelated exit/detach behavior. | With approval, disable diagnostic ASIs and rerun the exact E1 setup several times. |
+| **Late cleanup / squad death ordering race.** Enemy-killed drones begin base pawn/squad death handling while still squad-associated, and PTO cleanup runs shortly afterward. | E2 call order shows death/squad notifications before `OnDurationEnded`; E3 shows no custom early `Died`/`Destroyed` cleanup and shows squad removal inside `OnDurationEnded`; E7 shows the no-diagnostic path can crash on repeated enemy kills. | The instrumented run was stable, so the sequence can survive. No crash trace currently captures the failing moment. | Reproduce without invasive diagnostics; if a lab exists, test cleanup before `Super.Died(...)`. |
+| **Diagnostic ASIs masked or changed the bug.** Debug Logger and/or Function Logger may have altered timing enough to hide a race. | E1 records diagnostic ASIs as the major difference; E2 shows Function Logger active, hooking `ProcessEvent`/`ProcessInternal`; E7 shows Debug-only stable but no Debug/Function crashed on the second enemy kill. | Still no direct proof that Debug Logger caused stability rather than the crash being intermittent. The `00:53:06` Function Logger Event Viewer crash may be unrelated exit/detach behavior. | Repeat Debug-only and no-Debug/no-Function runs with exact wall-clock times and kill counts; if a dump is needed, approve a capture setup first. |
 | **Conditional trigger not covered by the Therum run.** The crash may require a different enemy, map, drone rank/evolution, squad state, repeated death pattern, or recast timing. | E5 records the original symptom; E1/E2 record one stable setup. One stable setup does not cover the full matrix. | No specific alternate condition has been isolated. | If no-diagnostic Therum remains stable, vary one factor at a time and record outcomes. |
 | **`bDeleteMe` or destruction-state race.** Cleanup could be skipped if destruction advances before the tick-driven `OnDurationEnded` path. | E3 shows `OnDurationEnded` checks `bDeleteMe` before squad removal. | E2 shows cleanup did run before `BioPawn.Destroyed` in the stable run, so this was not observed. | Only pursue if a failing trace shows `OnDurationEnded` missing or skipped after death starts. |
 | **Explosion branch crash.** Cleanup may crash when the optional explosion power path runs. | E3 shows the branch exists and references `SetCurrentPower` / `AcquireActive`. | E2 found no runtime evidence of `SetCurrentPower`, `AcquireActive`, `BioTeslaBurstSuicide`, or `Combat_Drone_Explode` during inspected deaths. | Keep low priority unless a repro enters the explosion path or a rank/evolution test implicates it. |
@@ -134,31 +157,32 @@ after base death/squad handling had already started.
 
 ### Active Game Stack
 
-These mutate the active game stack by enabling/disabling ASIs. Do them only with
-explicit user approval, and record the affected files/state first. This safety
-requirement comes from `AGENTS.md`; the specific ASI-disabling rationale comes
-from E1/E2.
+The first ASI isolation pass has been performed. Further ASI changes or dump
+capture setup still mutate the active game stack, so get explicit approval and
+record affected files/state first. This safety requirement comes from
+`AGENTS.md`; the ASI-isolation evidence comes from E7/E8.
 
-1. Isolate the diagnostic ASI difference.
-   - Evidence basis: E1 says diagnostic ASIs were the major difference from
-     crashing reports; E2 lists the active ASIs and Function Logger hooks.
-   - Proposed mutation if approved: temporarily disable
-     `LE1FunctionLogger-v4.asi`; consider also disabling
-     `LE1DebugLogger-v8.asi` for the cleanest first repro attempt.
-   - Affected state per E2: files under
+1. Repeat the no-Debug/no-Function setup from E7 and record exact wall-clock
+   timestamps, kill number, and whether the process vanished, froze, or required
+   forced termination.
+   - Affected state if ASIs are already disabled: generated logs and saves only.
+   - Keep LE1 Autoload support enabled; E2/E4 show Autoload is involved in
+     mounting PTO.
+2. Repeat Debug-Logger-only for a larger number of drone deaths.
+   - Evidence basis: E7 says Function-disabled/Debug-enabled did not crash,
+     while no-Debug/no-Function crashed on the second kill.
+   - Affected state: files under
      `D:\games\steamapps\common\Mass Effect Legendary Edition\Game\ME1\Binaries\Win64\ASI`
      and generated logs under `...\Binaries\Win64\Logs`.
-   - Do not disable LE1 Autoload support without verifying impact; E2/E4 show
-     Autoload is involved in mounting PTO.
-2. Rerun the exact E1 setup several times:
-   `Save 18 - Therum Ruins`, Therum, Vanguard, Tali/Wrex, Rocket Drone, Geth,
-   Insanity.
-3. If the crash returns without Function Logger, capture the exact setup and
-   consider one short Debug Logger-only confirmation run before reintroducing
-   Function Logger.
-4. If the no-diagnostic run remains stable, broaden one variable at a time:
-   enemy group, map/location, drone rank/evolution, squad composition, repeated
-   drone deaths, and recast timing.
+3. If a dump is required, approve capture setup first.
+   - Candidate action: configure Windows LocalDumps for `MassEffect1.exe` or
+     attach a process dump tool during the repro.
+   - Why it may help: E8 found no WER event/dump for the no-diagnostic crash.
+   - Affected state: Windows dump configuration or a temporary capture tool,
+     plus generated `.dmp` files. Do not commit generated dumps.
+4. If no-Debug/no-Function remains reproducible and Debug-only remains stable,
+   move the fix test to a lab target rather than patching the active play
+   install.
 
 ### Lab-Only Fix Candidates
 
