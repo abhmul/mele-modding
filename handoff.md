@@ -29,6 +29,18 @@ Communication requirement: the user is not a Mass Effect modder. Explain modding
 - No supported Mod Manager virtual-overlay/profile system was found for content/basegame mods. Use a clean physical target plus Mod Manager backup/restore/target management.
 - Backup/restore can return a physical target to vanilla, but it is not a separate live profile and is a poor fit for swapping the user's personal texture-modded install.
 - Focused note: `notes/combat-drone-isolation-2026-05-15.md`
+- Latest static package note: `notes/combat-drone-static-package-findings-2026-05-16.md`
+
+## Latest Static Package Findings
+
+- Added read-only helper script: `scripts/pcc_readonly_inspect.py`.
+- PTO's custom `SFXGameContent_Powers.BioAI_CombatDrone.OnDeath` in `Startup_MOD_PowerAndTalentOverhaul.pcc` has only 14 bytes of script body and references only `SFXGame.BioAiController.OnDeath` plus the `oKiller` parameter. It appears to hand enemy-killed drone death directly to normal LE1 AI-controller death handling.
+- PTO's safe timeout cleanup path, `SFXGameContent_Powers.SFXPawn_CombatDrone.OnDurationEnded`, is much larger and drone-specific. Embedded script comments and references show it destroys the drone life VFX, guards against double cleanup, removes the drone from the squad, checks drone talent rank, optionally triggers explosion behavior, and chooses death/explosion/despawn VFX and sounds.
+- `BioCombatDroneScript.SpawnDrone` explicitly adds the spawned drone to the squad. The spawned `Combat_Drone` template uses `AIController = SFXGameContent_Powers.BioAI_CombatDrone`, `m_eDefaultClassification = BPC_Party`, and `m_bCombatTargetable = True`.
+- Basegame `SFXGame.pcc` death functions (`BioAiController.OnDeath`, `BioPawn.Died`, `BioPawn.Destroyed`, and `BioPawnBehavior.ReactToDeath`) touch controller pawn, pawn behavior, squad references, death reaction, destroyed cleanup, equipment cleanup, timers, and superclass death/destruction calls.
+- Current strongest hypothesis: enemy damage kills the drone while it is still registered as a squad/party-style BioPawn. PTO's tiny `BioAI_CombatDrone.OnDeath` immediately enters normal LE1 AI/pawn/squad death handling, while the safe timeout path first removes the drone from squad handling and performs drone-specific cleanup.
+- Not proven yet: exact readable UnrealScript has not been decompiled in the Legendary Explorer GUI; runtime call order has not been confirmed with Function Logger or Script Debugger; the Bio2DA binary body was partially inspected but not fully decoded into table rows.
+- Likely fix direction, once tested in a lab/dev copy: make enemy death run the same early cleanup as timeout, or keep the drone out of full party/squad death handling. Do not attempt this directly against the active play install.
 
 ## Verified Local Tooling
 
@@ -63,8 +75,8 @@ The first suspect is therefore not the general ability assignment or cast path. 
 
 The user currently cannot create a lab install but has a save that can quickly test the bug. Start with read-only static inspection, then use the active install only for narrowly scoped repro evidence.
 
-1. Use Legendary Explorer on the active installed packages and ME3Tweaks-managed PTO source to identify the Combat Drone power row/script, spawned pawn/template/class, owner/controller/team setup, and timeout cleanup path.
-2. Compare the timeout path against the enemy-kill path. Look specifically for a bad object reference, missing import/export, wrong class/template, bad team/owner/controller state, bad damage/death handler, or a call into an LE1 native function that cannot be inspected from UnrealScript.
+1. Use Legendary Explorer on the active installed packages and ME3Tweaks-managed PTO source to decompile the narrowed functions into readable script: `BioAI_CombatDrone.OnDeath`, `SFXPawn_CombatDrone.OnDurationEnded`, `SFXPawn_CombatDrone.Tick`, `BioAiController.OnDeath`, `BioPawn.Died`, and `BioPawn.Destroyed`.
+2. Confirm whether the enemy-killed path ever reaches `OnDurationEnded(true)` before normal LE1 AI/pawn/squad death handling. If it does not, focus on why death cleanup is bypassing the safe timeout cleanup.
 3. Use Asset Database or Package Dumper if Package Editor search does not expose the Combat Drone symbols directly.
 4. If static inspection is inconclusive, ask the user to run two active-stack repros from the prepared save: enemy-killed drone and timeout control. Record save, location, Shepard class, squad, enemy type, drone rank, kill-vs-timeout result, and whether the process hangs or exits.
 5. Add diagnostic ASIs to the active install only with explicit user approval and a written affected-state note. Prefer Debug Logger first. Reserve Function Logger for a short repro because it creates large logs. Use Script Debugger only if live variable inspection is specifically needed and account for it being hidden/dev-only in the ASI manifest.
