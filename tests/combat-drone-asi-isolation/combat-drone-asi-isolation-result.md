@@ -35,4 +35,6 @@ Anything else changed:
 ```
 
 No crash for timeout.
-No crash for first kill, but crashed on second kill.
+No crash for first kill, but hung on second kill.
+
+MassEffect1.exe remained visible in Task Manager after the hang.
