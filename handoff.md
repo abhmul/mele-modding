@@ -30,6 +30,7 @@ Communication requirement: the user is not a Mass Effect modder. Explain modding
 - Backup/restore can return a physical target to vanilla, but it is not a separate live profile and is a poor fit for swapping the user's personal texture-modded install.
 - Focused note: `notes/combat-drone-isolation-2026-05-15.md`
 - Latest static package note: `notes/combat-drone-static-followup-2026-05-16.md`
+- Latest runtime repro note: `notes/combat-drone-runtime-repro-analysis-2026-05-16.md`
 
 ## Latest Static Package Findings
 
@@ -69,6 +70,26 @@ This pass was read-only. No active game, ME3Tweaks-managed source, archive, ASI,
 - Active `Powers_Powers` rows confirm `Combat_Drone` uses `BioCombatDroneScript`; attack/rocket/explosion are separate powers; `Combat_Drone_Explode` uses `BioTeslaBurstSuicideScript` with `m_SuicideThreshold`.
 - Active `Talent_TalentEffectLevels` rows confirm `Combat_Drone` duration scales from 18 to 30 seconds, and `Combat_Drone_Explode` has configured damage/EMP/radius plus `m_SuicideThreshold = 1.01` at all ranks.
 - Stronger static answer: enemy-killed drone death appears to bypass `OnDurationEnded(true)` before base LE1 death/squad handling. If `OnDurationEnded` runs later, the `bDeleteMe` guard may skip the squad-removal cleanup that makes timeout safe.
+
+## Runtime Repro Follow-up - 2026-05-16
+
+This pass was read-only. No game install, ME3Tweaks-managed source, archive, ASI, save, log, package, or mod state was changed by the pass. Details are in `notes/combat-drone-runtime-repro-analysis-2026-05-16.md`.
+
+- User repro result from `tests/combat-drone-repro`: timeout control was stable; enemy-kill repro was also stable; recast-existing-drone was impossible because timeout is shorter than cooldown.
+- Test setup: `Save 18 - Therum Ruins`, Therum, Vanguard, Tali/Wrex, Rocket Drone, Geth, Insanity.
+- Major runtime difference from the original crash reports: diagnostic ASIs were active, including `LE1DebugLogger-v8.asi` and `LE1FunctionLogger-v4.asi`.
+- Uploaded and local ASI logs showed PTO installed/mounted normally: PTO mount `10501`, `Startup_MOD_PowerAndTalentOverhaul` mounted, and PTO 1.5 installed.
+- Function Logger produced direct call-order evidence. One timeout drone ran `SFXPawn_CombatDrone.OnDurationEnded` without `ReactToDeath`/`BioAI_CombatDrone.OnDeath`, then destroyed cleanly.
+- Five enemy-killed drones took normal pawn damage, then hit `BioPawnBehavior.ReactToDeath` and `BioAI_CombatDrone.OnDeath`, then reached `SFXPawn_CombatDrone.OnDurationEnded` about 0.024s to 0.034s later, usually on the next `SFXPawn_CombatDrone.Tick`, and destroyed cleanly 1.47s to 2.655s later.
+- This falsifies the absolute version of "enemy death never reaches `OnDurationEnded`" for the instrumented stable run.
+- It supports a refined ordering hypothesis: enemy-kill cleanup is late, not absent. Base pawn/behavior/player-squad death notifications run while the drone is still a squad-associated pawn; only after that does tick-driven `OnDurationEnded` remove it.
+- The `bDeleteMe` guard did not block cleanup in this run. Lower confidence on that sub-hypothesis unless a crashing run shows destruction advancing before the tick cleanup.
+- No Function Logger evidence for `SetCurrentPower`, `AcquireActive`, `BioTeslaBurstSuicide`, or `Combat_Drone_Explode` during the drone deaths. Explosion branch is lower priority for this specific run.
+- Debug Logger showed nine `SFXPawn_CombatDrone_0.SpawnModules` out-of-bounds errors during the stable timeout cleanup. Treat as real PTO script noise, not current enemy-kill proof.
+- Debug Logger also showed very large HUD/PTO handler noise: about 131k `ModHandler_HUD_Enhanced.GetPawnAndPowerInt` array bounds errors. This is worth noting but was not tightly tied to drone death.
+- Event Viewer in the diagnostic showed a `05/16/2026 00:53:06` `APPCRASH` with fault module `LE1FunctionLogger-v4.asi`, apparently on exit/detach after gameplay. Function Logger is therefore invasive enough to be a plausible timing-mask for the no-crash result.
+
+Current best runtime explanation: enemy-killed Combat Drone can survive if a post-death tick quickly runs `OnDurationEnded` before full destruction. The original freeze/crash may require the narrow window where base death/squad handling sees the still-squad-associated temporary pawn, or where tick cleanup does not happen soon enough. Diagnostic ASIs, especially Function Logger, may change that timing.
 
 ## Suggested Tests And Experiments
 
@@ -181,11 +202,12 @@ The first suspect is therefore not the general ability assignment or cast path. 
 The user currently cannot create a lab install but has a save that can quickly test the bug. Static inspection is now strong enough to prioritize the first lab-only fix path. Use the active install only for narrowly scoped repro evidence, and only with explicit approval for any mutation.
 
 1. Do not mutate the active play install for package edits or fix attempts.
-2. When a lab/dev target exists, first test a pawn-level hook: add or patch `SFXPawn_CombatDrone.Died` so it calls `OnDurationEnded(true)` before `Super.Died(...)` if cleanup has not already run.
-3. Re-test timeout, enemy-kill, and recast-over-existing paths in the lab. If enemy-kill still fails, isolate the `Combat_Drone_Explode` branch/rank behavior next.
-4. If runtime confirmation is needed before lab work, ask the user for explicit approval and record the affected state first. The narrow active-stack repro matrix is: timeout control, enemy-kill repro, recast-over-existing control, and rank variation if feasible.
-5. Add diagnostic ASIs only with explicit user approval and a written affected-state note. Prefer Debug Logger first. Reserve Function Logger for short timeout/enemy-kill traces because it creates large logs. Use Script Debugger only if live variable inspection is specifically needed and account for it being hidden/dev-only in the ASI manifest.
-6. Keep the lab-creation paths below as the later isolation plan when storage/time allows. Do not mutate the active game install for lab setup or package fixes until the chosen path and affected state are written down.
+2. Because the stable repro had diagnostic ASIs active, the next active-stack runtime test should isolate the ASI difference if the user approves: temporarily disable diagnostic ASIs, especially `LE1FunctionLogger-v4.asi` and optionally `LE1DebugLogger-v8.asi`, while keeping required LE1 DLC/autoload support intact.
+3. Before disabling ASIs, record the action, why it may help, affected ASI/log paths, and rollback path. Disabling ASIs is an active game-stack mutation.
+4. Re-run the same save/location enemy-kill test without Function Logger. If stable, repeat several enemy-killed drone deaths before broadening to other locations/ranks. If the crash returns, re-enable Debug Logger only before considering Function Logger again.
+5. When a lab/dev target exists, first test a pawn-level hook: add or patch `SFXPawn_CombatDrone.Died` so it calls `OnDurationEnded(true)` before `Super.Died(...)` if cleanup has not already run. Runtime evidence now says this is about moving cleanup before base death/squad notifications, not about adding a cleanup path that never runs.
+6. Re-test timeout, enemy-kill, and recast-over-existing paths in the lab. If enemy-kill still fails, isolate rank/evolution and explosion behavior next.
+7. Keep the lab-creation paths below as the later isolation plan when storage/time allows. Do not mutate the active game install for lab setup or package fixes until the chosen path and affected state are written down.
 
 ## Lab Creation Options
 
