@@ -35,6 +35,10 @@ approves a specific mutation.
 - **E8**: `notes/combat-drone-asi-isolation-log-check-2026-05-16.md`
   - Read-only inspection of the new ME3Tweaks diagnostic, local ASI logs, Event
     Viewer, WER, and local crash dump locations after the ASI-isolation hang.
+- **E9**: `notes/combat-drone-platform-hang-evidence-2026-05-16.md`
+  - Read-only inspection of Steam overlay/process logs, EA App / EASteamProxy
+    logs, temp files, and Windows process evidence channels after the
+    ASI-isolation hang.
 
 ## Problem
 
@@ -65,6 +69,13 @@ Fact: no post-`00:53:06` `MassEffect1.exe` WER crash event or local crash dump
 was found for the reported `~01:30` to `~01:35` hang window. Local ASI logs for
 the no-Debug/no-Function run stop at startup/mount/texture activity around
 `01:28`, and no hidden Combat Drone script log was found. Evidence: E8.
+
+Fact: Steam and EA platform logs did preserve hang-window evidence that
+ME3Tweaks did not collect. Steam overlay connected to `MassEffect1.exe` PID
+`16576` for the `01:27:41` run, then started warning at `01:30:55` local that
+the game had not rendered a frame from the overlay in over 10 seconds. That
+implies a render/present stall no later than about `01:30:45`. Steam/EA detached
+or stopped tracking the run at `01:33:42` to `01:33:45`. Evidence: E9.
 
 Inference: the best current problem statement is no longer "enemy-killed drones
 never reach cleanup." It is "enemy-killed cleanup may run too late relative to
@@ -101,6 +112,8 @@ These definitions come from E2/E3/E6.
 | In the latest stable repro, active ASIs were `AutoTOCLE-v2.asi`, `LE1AutoloadEnabler-v12.asi`, `LE1ConsoleExtension-v3.asi`, `LE1DebugLogger-v8.asi`, `LE1FunctionLogger-v4.asi`, and `LE1TextureOverride-v3.asi`. | E2 "Active ASIs In This Run". |
 | In the newer hanging no-diagnostic run, active ASIs were only `AutoTOCLE-v2.asi`, `LE1AutoloadEnabler-v12.asi`, `LE1ConsoleExtension-v3.asi`, and `LE1TextureOverride-v3.asi`. | E8 "Uploaded Diagnostic Findings". |
 | The no-diagnostic hang did not produce a newer `MassEffect1.exe` Application Error/WER event or local dump in the checked locations; the process remained in Task Manager. | E7; E8 "Local Log And Crash Artifact Check". |
+| Steam overlay logs captured the no-diagnostic hang as a no-frame condition starting by about `01:30:45` local, followed by overlay/process detachment around `01:33:42` to `01:33:45`. | E9 "Key Finding"; E9 "Process And Launcher Timeline". |
+| The no-diagnostic run's process identity was `MassEffect1.exe` PID `16576`, launched from the ME launcher at `01:27:41`. | E9 "Process And Launcher Timeline". |
 | A clean lab install is not currently ready because prior notes observed only about 6.5 GiB free on C: and 9.7 GiB free on D:, while a clean LE install needs roughly 110 GiB plus working room. | E5 "Lab Setup Readiness". |
 
 ### Static Package Facts
@@ -129,6 +142,8 @@ These definitions come from E2/E3/E6.
 | Function Logger installed hooks for `UObject::ProcessEvent` and `UObject::ProcessInternal`. | E2 "Active ASIs In This Run". |
 | Event Viewer in the uploaded diagnostic recorded a `2026-05-16 00:53:06` `APPCRASH` with fault module `LE1FunctionLogger-v4.asi`; E2 interprets it as likely exit/detach rather than the original drone-death freeze. | E2 "Active ASIs In This Run". |
 | The later ASI-isolation hang left no corresponding Function Logger or Debug Logger trace because neither ASI was active. Remaining logs only covered startup/mount/texture activity. | E7; E8 "Interpretation". |
+| For the no-Debug/no-Function hang, Steam's previous overlay log is a useful control: the preceding `01:22` run ended with `Game Exit Event signaled` and no repeated no-frame warnings. | E9 "Key Finding". |
+| Steam/EA exit code `0` should not be treated as proof of a clean game shutdown, because the earlier Function Logger WER crash also appeared as exit code `0` in Steam's process log. | E9 "Process And Launcher Timeline". |
 
 ### Noise And Non-Primary Findings
 
@@ -164,9 +179,14 @@ capture setup still mutate the active game stack, so get explicit approval and
 record affected files/state first. This safety requirement comes from
 `AGENTS.md`; the ASI-isolation evidence comes from E7/E8.
 
-1. Repeat the no-Debug/no-Function setup from E7 and record exact wall-clock
-   timestamps, kill number, and whether the process remains in Task Manager.
-   - Affected state if ASIs are already disabled: generated logs and saves only.
+1. Repeat the no-Debug/no-Function setup from E7 and, if it hangs, capture a
+   live dump before killing `MassEffect1.exe`.
+   - Evidence basis: E7 says the process remains alive; E8 found no WER dump;
+     E9 narrows the hang onset and process end but still lacks a stack.
+   - Candidate action: Task Manager `Create dump file` on `MassEffect1.exe`, or
+     an approved dump tool.
+   - Affected state: generated `.dmp` file, likely large/private. Do not commit
+     generated dumps or raw logs.
    - Keep LE1 Autoload support enabled; E2/E4 show Autoload is involved in
      mounting PTO.
 2. Repeat Debug-Logger-only for a larger number of drone deaths.
@@ -175,13 +195,10 @@ record affected files/state first. This safety requirement comes from
    - Affected state: files under
      `D:\games\steamapps\common\Mass Effect Legendary Edition\Game\ME1\Binaries\Win64\ASI`
      and generated logs under `...\Binaries\Win64\Logs`.
-3. If a dump is required, approve capture setup first.
-   - Candidate action: capture a live process dump from Task Manager or a dump
-     tool while `MassEffect1.exe` is still hung.
-   - Why it may help: E7 says the process remains alive, and E8 found no WER
-     event/dump for the no-diagnostic hang.
-   - Affected state: generated `.dmp` files, and possibly a temporary capture
-     tool. Do not commit generated dumps.
+3. Preserve Steam overlay/process snippets after the next run.
+   - Evidence basis: E9 shows Steam overlay can identify the render-stall onset
+     even when ME3Tweaks and WER do not collect a crash.
+   - Affected state: read-only collection of small sanitized log snippets.
 4. If no-Debug/no-Function remains reproducible and Debug-only remains stable,
    move the fix test to a lab target rather than patching the active play
    install.
