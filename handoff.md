@@ -31,7 +31,8 @@ approves a specific mutation.
 - **E7**: `tests/combat-drone-asi-isolation/combat-drone-asi-isolation-result.md`
   - User-recorded ASI isolation result: Debug-only stable; no Debug/Function
     hung on the second enemy-killed drone, with `MassEffect1.exe` still present
-    in Task Manager.
+    in Task Manager. The same test folder now contains
+    `post-hang-investigation-guide.md` as the practical follow-up runbook.
 - **E8**: `notes/combat-drone-asi-isolation-log-check-2026-05-16.md`
   - Read-only inspection of the new ME3Tweaks diagnostic, local ASI logs, Event
     Viewer, WER, and local crash dump locations after the ASI-isolation hang.
@@ -189,6 +190,8 @@ record affected files/state first. This safety requirement comes from
      generated dumps or raw logs.
    - Keep LE1 Autoload support enabled; E2/E4 show Autoload is involved in
      mounting PTO.
+   - Use `tests/combat-drone-asi-isolation/post-hang-investigation-guide.md`
+     for the detailed repeat-run and evidence-capture procedure.
 2. Repeat Debug-Logger-only for a larger number of drone deaths.
    - Evidence basis: E7 says Function-disabled/Debug-enabled did not crash,
      while no-Debug/no-Function hung on the second kill.

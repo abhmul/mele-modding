@@ -3,6 +3,10 @@
 This is the next recommended player-side test for the PTO Combat Drone
 investigation.
 
+This file predates the recorded no-Debug/no-Function hang. For the post-hang
+evidence timeline, log locations, and next investigation procedure, use
+`post-hang-investigation-guide.md`.
+
 Goal: determine whether diagnostic ASIs, especially Function Logger, changed the
 result of the latest stable enemy-kill test.
 

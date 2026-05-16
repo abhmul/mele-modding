@@ -1,5 +1,8 @@
 # Combat Drone ASI Isolation Result
 
+Follow-up investigation guide for future agents:
+`post-hang-investigation-guide.md`.
+
 ```text
 Save name or timestamp: Save 17 - Therum Ruins
 Location/map: Therum
