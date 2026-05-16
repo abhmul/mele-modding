@@ -29,6 +29,10 @@ def u64(data: bytes | bytearray, offset: int) -> int:
     return struct.unpack_from("<Q", data, offset)[0]
 
 
+def f32(data: bytes | bytearray, offset: int) -> float:
+    return struct.unpack_from("<f", data, offset)[0]
+
+
 def read_unreal_string(data: bytes | bytearray, offset: int) -> tuple[str, int]:
     length = i32(data, offset)
     offset += 4
@@ -288,6 +292,102 @@ def reference_scan(
     return hits
 
 
+def name_scan(
+    package: Package, data: bytes, terms: list[str]
+) -> list[tuple[int, int, str]]:
+    lowered = [term.lower() for term in terms]
+    hits: list[tuple[int, int, str]] = []
+    for offset in range(max(0, len(data) - 3)):
+        value = i32(data, offset)
+        if 0 <= value < package.name_count:
+            name = package.name(value)
+            if any(term in name.lower() for term in lowered):
+                hits.append((offset, value, name))
+    return hits
+
+
+def instanced_name(name: str, number: int) -> str:
+    if number > 0:
+        return f"{name}_{number - 1}"
+    return name
+
+
+def read_name_ref(package: Package, data: bytes, offset: int) -> tuple[str, int]:
+    name_index = i32(data, offset)
+    number = i32(data, offset + 4)
+    return instanced_name(package.name(name_index), number), offset + 8
+
+
+def parse_numbered_bio2da(
+    package: Package, export_uindex: int
+) -> tuple[list[int], list[str], dict[tuple[int, int], str]]:
+    raw = package.export_data(export_uindex)
+    row_count = i32(raw, 28)
+    rows = [i32(raw, 32 + (4 * i)) for i in range(row_count)]
+
+    none_offset = 32 + (4 * row_count)
+    if package.name(i32(raw, none_offset)) != "None":
+        raise RuntimeError(
+            f"Could not find property terminator at 0x{none_offset:x}; "
+            "this helper only supports the observed Bio2DANumberedRows layout"
+        )
+
+    offset = none_offset + 8
+    is_indexed = i32(raw, offset) == 0
+    if is_indexed:
+        offset += 4
+
+    cell_count = i32(raw, offset)
+    offset += 4
+    cells_by_linear_index: dict[int, str] = {}
+    for implicit_index in range(cell_count):
+        if is_indexed:
+            linear_index = i32(raw, offset)
+            offset += 4
+        else:
+            linear_index = implicit_index
+
+        cell_type = raw[offset]
+        offset += 1
+        if cell_type == 0:
+            value = str(i32(raw, offset))
+            offset += 4
+        elif cell_type == 1:
+            value, offset = read_name_ref(package, raw, offset)
+        elif cell_type == 2:
+            value = f"{f32(raw, offset):.6g}"
+            offset += 4
+        else:
+            raise RuntimeError(
+                f"Unknown Bio2DA cell type {cell_type} at 0x{offset - 1:x}"
+            )
+        cells_by_linear_index[linear_index] = value
+
+    if not is_indexed:
+        offset += 4
+
+    column_count = i32(raw, offset)
+    offset += 4
+    columns: list[str] = []
+    for _ in range(column_count):
+        column_name, offset = read_name_ref(package, raw, offset)
+        column_index = i32(raw, offset)
+        offset += 4
+        if column_index != len(columns):
+            raise RuntimeError(
+                f"Unexpected column index {column_index}; expected {len(columns)}"
+            )
+        columns.append(column_name)
+
+    cells: dict[tuple[int, int], str] = {}
+    for linear_index, value in cells_by_linear_index.items():
+        row = linear_index // column_count
+        column = linear_index % column_count
+        cells[(row, column)] = value
+
+    return rows, columns, cells
+
+
 def command_exports(args: argparse.Namespace) -> None:
     package = Package(args.package, args.oodle)
     print(
@@ -330,6 +430,134 @@ def command_function(args: argparse.Namespace) -> None:
                 print(f"ref @{offset:04x}: {value:7d} {path}")
 
 
+def command_scan_functions(args: argparse.Namespace) -> None:
+    package = Package(args.package, args.oodle)
+    function_class = "core.function"
+    printed = 0
+
+    for export in package.exports:
+        class_path = package.object_path(export["class"]).lower()
+        if class_path != function_class:
+            continue
+
+        export_uindex = export["idx"]
+        raw = package.export_data(export_uindex)
+        if len(raw) < 32:
+            continue
+        script, _ = function_script(raw)
+
+        refs = reference_scan(package, script, args.term)
+        strings = [
+            (offset, value)
+            for offset, value in ascii_strings(script, min_length=args.min_string)
+            if any(term.lower() in value.lower() for term in args.term)
+        ]
+        if not refs and not strings:
+            continue
+
+        print(
+            f"\nE{export_uindex:05d} {package.export_path(export_uindex)} "
+            f"script={len(script)}"
+        )
+        for offset, value, path in refs:
+            print(f"ref @{offset:04x}: {value:7d} {path}")
+        for offset, value in strings:
+            print(f"string @{offset:04x}: {value}")
+        printed += 1
+
+    if printed == 0:
+        print("no matching function references or strings")
+
+
+def command_export_data(args: argparse.Namespace) -> None:
+    package = Package(args.package, args.oodle)
+    for suffix in args.export:
+        export_uindex = package.find_export_suffix(suffix)
+        if not export_uindex:
+            print(f"missing: {suffix}")
+            continue
+        export = package.exports[export_uindex - 1]
+        raw = package.export_data(export_uindex)
+        print(
+            f"\nE{export_uindex:05d} {package.export_path(export_uindex)} "
+            f"class={package.object_path(export['class'])} "
+            f"super={package.object_path(export['super'])} raw={len(raw)}"
+        )
+        if args.hex:
+            print(raw[: args.hex].hex(" "))
+        if args.scan:
+            for offset, value, path in reference_scan(package, raw, args.scan):
+                print(f"ref @{offset:04x}: {value:7d} {path}")
+            for offset, value, name in name_scan(package, raw, args.scan):
+                print(f"name @{offset:04x}: {value:7d} {name}")
+        for offset, value in ascii_strings(raw, min_length=args.min_string):
+            if not args.scan or any(
+                term.lower() in value.lower() for term in args.scan
+            ):
+                print(f"string @{offset:04x}: {value}")
+
+
+def command_bio2da(args: argparse.Namespace) -> None:
+    package = Package(args.package, args.oodle)
+    export_uindex = package.find_export_suffix(args.table)
+    if not export_uindex:
+        print(f"missing: {args.table}")
+        return
+
+    rows, columns, cells = parse_numbered_bio2da(package, export_uindex)
+    print(
+        f"{package.export_path(export_uindex)} rows={len(rows)} "
+        f"columns={len(columns)}"
+    )
+    if args.list_columns:
+        for i, column in enumerate(columns):
+            print(f"{i:03d}\t{column}")
+        if not args.term and not args.row:
+            return
+
+    selected_columns: list[int] | None = None
+    if args.columns:
+        selected_columns = []
+        lowered_columns = {column.lower(): i for i, column in enumerate(columns)}
+        for column in args.columns:
+            if column.lower() not in lowered_columns:
+                raise RuntimeError(f"Unknown column: {column}")
+            selected_columns.append(lowered_columns[column.lower()])
+
+    row_terms = {str(row) for row in args.row}
+    terms = [term.lower() for term in args.term]
+    printed = 0
+
+    for row_index, row_name in enumerate(rows):
+        row_values = {
+            columns[column_index]: value
+            for (cell_row, column_index), value in cells.items()
+            if cell_row == row_index
+        }
+        haystack = "\t".join([str(row_name), *row_values.keys(), *row_values.values()])
+        matches_terms = not terms or any(term in haystack.lower() for term in terms)
+        matches_row = not row_terms or str(row_name) in row_terms
+        if not matches_terms or not matches_row:
+            continue
+
+        print(f"\nrow {row_name}")
+        if selected_columns is None:
+            for column_index, column in enumerate(columns):
+                value = row_values.get(column)
+                if value not in (None, ""):
+                    print(f"{column}\t{value}")
+        else:
+            for column_index in selected_columns:
+                column = columns[column_index]
+                print(f"{column}\t{row_values.get(column, '')}")
+        printed += 1
+        if args.limit and printed >= args.limit:
+            break
+
+    if printed == 0 and (terms or row_terms):
+        print("no matching rows")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -356,6 +584,44 @@ def build_parser() -> argparse.ArgumentParser:
         help="Print this many script bytes from the start of each function",
     )
     function.set_defaults(func=command_function)
+
+    scan_functions = subparsers.add_parser(
+        "scan-functions",
+        help="Scan every function export for matching object references or strings",
+    )
+    scan_functions.add_argument("package", type=Path)
+    scan_functions.add_argument("term", nargs="+")
+    scan_functions.add_argument(
+        "--min-string",
+        type=int,
+        default=8,
+        help="Minimum ASCII string length to report",
+    )
+    scan_functions.set_defaults(func=command_scan_functions)
+
+    export_data = subparsers.add_parser(
+        "export-data",
+        help="Inspect raw export data for matching object references, names, or strings",
+    )
+    export_data.add_argument("package", type=Path)
+    export_data.add_argument("export", nargs="+", help="Export path suffix")
+    export_data.add_argument("--scan", nargs="*", help="Reference/name/string terms")
+    export_data.add_argument("--hex", type=int, default=0)
+    export_data.add_argument("--min-string", type=int, default=8)
+    export_data.set_defaults(func=command_export_data)
+
+    bio2da = subparsers.add_parser(
+        "bio2da",
+        help="Inspect Bio2DANumberedRows exports by table suffix and row terms",
+    )
+    bio2da.add_argument("package", type=Path)
+    bio2da.add_argument("table", help="Export path suffix, such as Powers_Powers")
+    bio2da.add_argument("term", nargs="*", help="Terms to match against rows")
+    bio2da.add_argument("--row", nargs="*", type=int, default=[], help="Row IDs to print")
+    bio2da.add_argument("--columns", nargs="*", help="Column names to print")
+    bio2da.add_argument("--list-columns", action="store_true", help="List table columns")
+    bio2da.add_argument("--limit", type=int, default=0, help="Maximum rows to print")
+    bio2da.set_defaults(func=command_bio2da)
 
     return parser
 
