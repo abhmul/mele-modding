@@ -216,6 +216,15 @@ Interpretation rules for this path:
   player-visible failure.
 - Watch log size: E10's `FunctionLogger.log` reached about `4.3 GB` in one
   short session. Do not commit raw Function Logger output or dumps.
+- User asked whether periodic clearing plus relevant-information extraction is
+  possible. No watcher/extractor has been implemented yet. If this becomes
+  useful, prefer a read-only offset-tracking extractor that copies filtered
+  Combat Drone/death-path lines into a small sanitized summary while leaving
+  `FunctionLogger.log` intact during gameplay.
+- Do not truncate or rotate `FunctionLogger.log` while the game is running
+  unless the user explicitly accepts the evidence-loss risk. Clear or rotate the
+  raw log only after the game exits cleanly and any crash/hang tail has been
+  inspected or preserved.
 
 ### Active Game Stack
 
