@@ -40,6 +40,11 @@ approves a specific mutation.
   - Read-only inspection of Steam overlay/process logs, EA App / EASteamProxy
     logs, temp files, and Windows process evidence channels after the
     ASI-isolation hang.
+- **E10**: `notes/combat-drone-function-logger-save20-2026-05-16.md`
+  - Read-only inspection of the user's Save 20 Function-Logger-only run around
+    `14:32` local: multiple enemy-death drone cleanup paths completed without
+    the earlier no-frame hang, while Windows recorded an exit-time
+    `LE1FunctionLogger-v4.asi` APPCRASH.
 
 ## Problem
 
@@ -78,12 +83,23 @@ the game had not rendered a frame from the overlay in over 10 seconds. That
 implies a render/present stall no later than about `01:30:45`. Steam/EA detached
 or stopped tracking the run at `01:33:42` to `01:33:45`. Evidence: E9.
 
+Fact: the newer Save 20 Function-Logger-only run did not reproduce the no-frame
+hang. `LE1FunctionLogger-v4.asi` was active, `LE1DebugLogger-v8.asi` was absent,
+Function Logger recorded at least five full enemy-death drone paths reaching
+`OnDurationEnded` and later `Destroyed`, and Steam overlay did not record the
+repeated no-frame warnings seen in the no-Debug/no-Function hang. Evidence: E10.
+
+Fact: that same Save 20 run still produced a Windows `APPCRASH` at process exit
+with fault module `LE1FunctionLogger-v4.asi`, exception `0xc0000005`, and local
+dump `C:\Users\abhmu\AppData\Local\CrashDumps\MassEffect1.exe.5200.dmp`.
+Evidence: E10.
+
 Inference: the best current problem statement is no longer "enemy-killed drones
 never reach cleanup." It is "enemy-killed cleanup may run too late relative to
 base pawn/squad death handling, or diagnostic ASIs may have changed timing."
 Evidence for the correction: E2 "Enemy-Killed Drones" and "Hypothesis Update";
-E3 "Static Answers"; E7/E8. This is still an inference because the hung run has
-no script-level trace.
+E3 "Static Answers"; E7/E8; E10. This is still an inference because the hung run
+has no script-level trace.
 
 ## Plain Terms For User-Facing Explanations
 
@@ -115,6 +131,8 @@ These definitions come from E2/E3/E6.
 | The no-diagnostic hang did not produce a newer `MassEffect1.exe` Application Error/WER event or local dump in the checked locations; the process remained in Task Manager. | E7; E8 "Local Log And Crash Artifact Check". |
 | Steam overlay logs captured the no-diagnostic hang as a no-frame condition starting by about `01:30:45` local, followed by overlay/process detachment around `01:33:42` to `01:33:45`. | E9 "Key Finding"; E9 "Process And Launcher Timeline". |
 | The no-diagnostic run's process identity was `MassEffect1.exe` PID `16576`, launched from the ME launcher at `01:27:41`. | E9 "Process And Launcher Timeline". |
+| The Save 20 Function-Logger-only run loaded `AutoTOCLE-v2.asi`, `LE1AutoloadEnabler-v12.asi`, `LE1ConsoleExtension-v3.asi`, `LE1FunctionLogger-v4.asi`, and `LE1TextureOverride-v3.asi`; Debug Logger was absent. | E10 "ASI And Process Timeline". |
+| Steam overlay for the Save 20 Function-Logger-only run did not record the repeated no-frame warnings seen in the no-Debug/no-Function hang. | E10 "ASI And Process Timeline". |
 | A clean lab install is not currently ready because prior notes observed only about 6.5 GiB free on C: and 9.7 GiB free on D:, while a clean LE install needs roughly 110 GiB plus working room. | E5 "Lab Setup Readiness". |
 
 ### Static Package Facts
@@ -145,6 +163,10 @@ These definitions come from E2/E3/E6.
 | The later ASI-isolation hang left no corresponding Function Logger or Debug Logger trace because neither ASI was active. Remaining logs only covered startup/mount/texture activity. | E7; E8 "Interpretation". |
 | For the no-Debug/no-Function hang, Steam's previous overlay log is a useful control: the preceding `01:22` run ended with `Game Exit Event signaled` and no repeated no-frame warnings. | E9 "Key Finding". |
 | Steam/EA exit code `0` should not be treated as proof of a clean game shutdown, because the earlier Function Logger WER crash also appeared as exit code `0` in Steam's process log. | E9 "Process And Launcher Timeline". |
+| The Save 20 Function-Logger-only run recorded at least five complete enemy-death Combat Drone cleanup paths: each entered `ReactToDeath` / `BioAI_CombatDrone.OnDeath`, then reached `SFXPawn_CombatDrone.OnDurationEnded` about `0.015` to `0.018` seconds later, then reached `BioPawn.Destroyed`. | E10 "Function Logger Summary". |
+| The Save 20 Function-Logger-only run also recorded two damaged drones that timed out/cleaned up without `ReactToDeath`, and one late spawned drone that had not cleaned up before exit. | E10 "Function Logger Summary". |
+| No `SetCurrentPower`, `AcquireActive`, `BioTeslaBurstSuicide`, or `Combat_Drone_Explode` calls were found in the Save 20 Function Logger search. | E10 "Function Logger Summary". |
+| Windows recorded a `14:33:53` `APPCRASH` with fault module `LE1FunctionLogger-v4.asi` after the Save 20 run, plus a local dump at `C:\Users\abhmu\AppData\Local\CrashDumps\MassEffect1.exe.5200.dmp`. This looks like another Function Logger exit/detach fault, not a gameplay drone-death crash. | E10 "Exit-Time Function Logger Crash". |
 
 ### Noise And Non-Primary Findings
 
@@ -160,7 +182,7 @@ These definitions come from E2/E3/E6.
 | Hypothesis | Evidence for | Evidence against or missing | Next discriminator |
 | --- | --- | --- | --- |
 | **Late cleanup / squad death ordering race.** Enemy-killed drones begin base pawn/squad death handling while still squad-associated, and PTO cleanup runs shortly afterward. | E2 call order shows death/squad notifications before `OnDurationEnded`; E3 shows no custom early `Died`/`Destroyed` cleanup and shows squad removal inside `OnDurationEnded`; E7 shows the no-diagnostic path can hang on repeated enemy kills. | The instrumented run was stable, so the sequence can survive. No hang dump currently captures the failing moment. | Reproduce without invasive diagnostics; if a lab exists, test cleanup before `Super.Died(...)`. |
-| **Diagnostic ASIs masked or changed the bug.** Debug Logger and/or Function Logger may have altered timing enough to hide a race. | E1 records diagnostic ASIs as the major difference; E2 shows Function Logger active, hooking `ProcessEvent`/`ProcessInternal`; E7 shows Debug-only stable but no Debug/Function hung on the second enemy kill. | Still no direct proof that Debug Logger caused stability rather than the hang being intermittent. The `00:53:06` Function Logger Event Viewer crash may be unrelated exit/detach behavior. | Repeat Debug-only and no-Debug/no-Function runs with exact wall-clock times and kill counts; if a dump is needed, approve hang-time process dump capture first. |
+| **Diagnostic ASIs masked or changed the bug.** Debug Logger and/or Function Logger may have altered timing enough to hide a race. | E1 records diagnostic ASIs as the major difference; E2 and E10 show Function Logger active, hooking `ProcessEvent`/`ProcessInternal`; E7 shows Debug-only stable but no Debug/Function hung on the second enemy kill; E10 shows Function-only stable through multiple enemy-death cleanup paths. | Still no direct proof that Debug Logger or Function Logger caused stability rather than the hang being intermittent. The `00:53:06` and `14:33:53` Function Logger APPCRASH events look like exit/detach behavior rather than the original drone-death hang. | Repeat Debug-only, Function-only, and no-Debug/no-Function runs with exact wall-clock times and kill counts; if a no-diagnostic hang occurs, capture a live dump before killing `MassEffect1.exe`. |
 | **Conditional trigger not covered by the Therum run.** The crash may require a different enemy, map, drone rank/evolution, squad state, repeated death pattern, or recast timing. | E5 records the original symptom; E1/E2 record one stable setup. One stable setup does not cover the full matrix. | No specific alternate condition has been isolated. | If no-diagnostic Therum remains stable, vary one factor at a time and record outcomes. |
 | **`bDeleteMe` or destruction-state race.** Cleanup could be skipped if destruction advances before the tick-driven `OnDurationEnded` path. | E3 shows `OnDurationEnded` checks `bDeleteMe` before squad removal. | E2 shows cleanup did run before `BioPawn.Destroyed` in the stable run, so this was not observed. | Only pursue if a failing trace shows `OnDurationEnded` missing or skipped after death starts. |
 | **Explosion branch crash.** Cleanup may crash when the optional explosion power path runs. | E3 shows the branch exists and references `SetCurrentPower` / `AcquireActive`. | E2 found no runtime evidence of `SetCurrentPower`, `AcquireActive`, `BioTeslaBurstSuicide`, or `Combat_Drone_Explode` during inspected deaths. | Keep low priority unless a repro enters the explosion path or a rank/evolution test implicates it. |
